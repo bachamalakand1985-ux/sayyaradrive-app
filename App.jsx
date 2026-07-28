@@ -6897,6 +6897,28 @@ const JOB_TABS = [
   { id: "platforms", label: "Job Platforms", icon: Circle },
 ];
 
+function JobDescription({ text }) {
+  const [expanded, setExpanded] = useState(false);
+  const LIMIT = 90;
+  if (!text) return null;
+  const isLong = text.length > LIMIT;
+  const shown = expanded || !isLong ? text : text.slice(0, LIMIT).trim() + "…";
+  return (
+    <p className="text-[11px] mt-2 leading-relaxed" style={{ color: MUTE }}>
+      {shown}
+      {isLong && (
+        <button
+          onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v); }}
+          className="ml-1 font-semibold"
+          style={{ color: GOLD }}
+        >
+          {expanded ? "Show less" : "Read more"}
+        </button>
+      )}
+    </p>
+  );
+}
+
 function JobsPortal({ goBack, navigate }) {
   const [tab, setTab] = useState("openings");
   const [category, setCategory] = useState("All");
@@ -7153,7 +7175,7 @@ function JobsPortal({ goBack, navigate }) {
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.15)", color: GREEN }}>{j.type}</span>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: BORDER, color: MUTE }}>{j.category}</span>
                 </div>
-                {j.description && <p className="text-[11px] mt-2" style={{ color: MUTE }}>{j.description}</p>}
+                <JobDescription text={j.description} />
                 <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px]" style={{ color: FAINT }}>
                   <span className="flex items-center gap-1"><MapPin size={11} /> {j.location}</span>
                   <span className="flex items-center gap-1"><DollarSign size={11} /> {j.pay}</span>
