@@ -5192,6 +5192,8 @@ function StoreLoginScreen({ goBack, navigate, onLoggedIn }) {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showForgot, setShowForgot] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   async function login() {
     setError("");
@@ -5212,6 +5214,56 @@ function StoreLoginScreen({ goBack, navigate, onLoggedIn }) {
     }
   }
 
+  async function handleForgotPassword() {
+    setError("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Please enter a valid email address above first.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: window.location.origin,
+      });
+      if (resetError) throw resetError;
+      setResetSent(true);
+    } catch (e) {
+      setError(e.message || "Couldn't send reset email. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (showForgot) {
+    return (
+      <div style={{ color: TEXT }}>
+        <Header title="Reset password" onBack={() => { setShowForgot(false); setResetSent(false); setError(""); }} />
+        <div className="px-5">
+          {!resetSent ? (
+            <>
+              <p className="text-sm mb-4" style={{ color: MUTE }}>Enter your store's email — we'll send a password reset link to it.</p>
+              <div className="flex items-center gap-3 rounded-xl px-4 py-3 mb-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
+                <Mail size={14} color={GOLD} />
+                <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Store email" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} autoFocus />
+              </div>
+              {error && <p className="text-[12px] mb-3" style={{ color: "#C0755B" }}>{error}</p>}
+              <button onClick={handleForgotPassword} disabled={loading} className="w-full rounded-full py-3 text-sm font-semibold" style={{ background: loading ? BORDER : GOLD, color: loading ? "#5C736D" : BG }}>
+                {loading ? "Sending…" : "Send reset link"}
+              </button>
+            </>
+          ) : (
+            <div className="flex flex-col items-center text-center py-8">
+              <CheckCircle2 size={44} color={GREEN} />
+              <h2 className="mt-4 text-lg font-semibold">Check your email</h2>
+              <p className="mt-1 text-sm" style={{ color: MUTE }}>We sent a password reset link to {email.trim()}. Follow it to set a new password.</p>
+              <button onClick={() => { setShowForgot(false); setResetSent(false); }} className="w-full mt-6 rounded-full py-3 text-sm font-semibold" style={{ background: BORDER, color: TEXT }}>Back to login</button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ color: TEXT }}>
       <Header title="Store login" onBack={goBack} />
@@ -5226,6 +5278,7 @@ function StoreLoginScreen({ goBack, navigate, onLoggedIn }) {
             <input value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && login()} placeholder="Password" type="password" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
         </div>
+        <button onClick={() => { setShowForgot(true); setError(""); }} className="text-[12px] mb-3" style={{ color: GOLD }}>Forgot password?</button>
         {error && <p className="text-[12px] mb-3" style={{ color: "#C0755B" }}>{error}</p>}
         <button onClick={login} disabled={loading} className="w-full rounded-full py-3 text-sm font-semibold" style={{ background: loading ? BORDER : GOLD, color: loading ? "#5C736D" : BG }}>
           {loading ? "Logging in…" : "Log in"}
@@ -6947,6 +7000,8 @@ function JobsPortal({ goBack, navigate }) {
         phone: r.phone,
         email: r.email,
         description: r.description,
+        source: r.source || "sayyaradrive",
+        externalUrl: r.external_url || null,
       })));
     }
   }
@@ -7085,8 +7140,15 @@ function JobsPortal({ goBack, navigate }) {
                     <p className="text-sm font-semibold leading-tight">{j.title}</p>
                     <p className="text-[12px] mt-0.5" style={{ color: GOLD }}>{j.company}</p>
                   </div>
-                  <button onClick={() => setApplyJob(j)} className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</button>
+                  {j.source === "jooble" ? (
+                    <a href={j.externalUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</a>
+                  ) : (
+                    <button onClick={() => setApplyJob(j)} className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</button>
+                  )}
                 </div>
+                {j.source === "jooble" && (
+                  <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>via Jooble</span>
+                )}
                 <div className="flex flex-wrap gap-1.5 mt-2.5">
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.15)", color: GREEN }}>{j.type}</span>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: BORDER, color: MUTE }}>{j.category}</span>
