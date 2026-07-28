@@ -7140,14 +7140,14 @@ function JobsPortal({ goBack, navigate }) {
                     <p className="text-sm font-semibold leading-tight">{j.title}</p>
                     <p className="text-[12px] mt-0.5" style={{ color: GOLD }}>{j.company}</p>
                   </div>
-                  {j.source === "jooble" ? (
+                  {j.source && j.source !== "sayyaradrive" ? (
                     <a href={j.externalUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</a>
                   ) : (
                     <button onClick={() => setApplyJob(j)} className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</button>
                   )}
                 </div>
-                {j.source === "jooble" && (
-                  <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>via Jooble</span>
+                {j.source && j.source !== "sayyaradrive" && (
+                  <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>via {j.source.charAt(0).toUpperCase() + j.source.slice(1)}</span>
                 )}
                 <div className="flex flex-wrap gap-1.5 mt-2.5">
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.15)", color: GREEN }}>{j.type}</span>
