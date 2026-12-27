@@ -3891,7 +3891,7 @@ function CarRental({ goBack, navigate }) {
                         <p className="text-sm font-semibold shrink-0" style={{ color: prices.length ? TEXT : GOLD }}>{c.price ? `${c.price} SAR/day` : prices.length ? prices[0] : "Contact for price"}</p>
                       </div>
                       {!c.isGeneric && c.label && c.model !== c.label && <p className="text-[11px]" style={{ color: FAINT }}>{c.model}</p>}
-                      <p className="text-[11px] mt-0.5 font-semibold" style={{ color: GOLD }}>{c.provider}</p>
+                      <a href={`https://www.google.com/search?q=${encodeURIComponent(c.provider+" car rental Saudi Arabia app")}`} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} className="text-[11px] mt-0.5 font-semibold block" style={{color:GOLD}}>{c.provider} — Open company app ↗</a>
                       <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.locationLabel}</p>
                       {specs.length > 0 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{specs.join("  ·  ")}</p>}
                       {prices.length > 1 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{prices.join(" · ")}</p>}
