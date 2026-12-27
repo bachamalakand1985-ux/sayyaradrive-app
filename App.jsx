@@ -7557,7 +7557,7 @@ function Profile({ goBack, navigate, currentDriver, driverLogout }) {
           <span className="flex items-center gap-3 text-sm"><Shield size={15} color={GOLD} /> Safety</span>
           <ChevronRight size={14} color="#5C736D" />
         </button>
-        <button onClick={() => navigate("support_chat")} className="w-full flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: CARD, border: `1px solid ${GOLD}` }}>
+        <CommentsBox/><button onClick={() => navigate("support_chat")} className="w-full flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: CARD, border: `1px solid ${GOLD}` }}>
           <span className="flex items-center gap-3 text-sm"><HelpCircle size={15} color={GOLD} /> Message support</span>
           <ChevronRight size={14} color="#5C736D" />
         </button>
@@ -10106,6 +10106,14 @@ function FriendsListScreen({ goBack, navigate, setActiveFriendChat }) {
 }
 
 /* ---------- SUPPORT CHAT (built-in, replaces WhatsApp as primary contact channel) ---------- */
+
+function CommentsBox(){
+ const [list,setList]=useState(()=>JSON.parse(localStorage.getItem("sd_comments")||"[]"));
+ const [txt,setTxt]=useState("");
+ function send(){ if(!txt.trim())return; const c={t:txt.trim(),r:"Thank you for your comment! SayyaraDrive team will check and reply soon. Shukriya!",d:new Date().toLocaleDateString()}; const n=[c,...list]; setList(n); localStorage.setItem("sd_comments",JSON.stringify(n)); setTxt(""); }
+ return <div className="rounded-2xl px-4 py-3" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold mb-2">💬 Comments</p><div className="flex gap-2"><input value={txt} onChange={e=>setTxt(e.target.value)} placeholder="Write your comment..." className="flex-1 rounded-full px-3 py-2 text-sm" style={{background:BG,color:"#fff",border:`1px solid ${BORDER}`}}/><button onClick={send} className="px-4 rounded-full text-sm font-semibold" style={{background:GOLD,color:BG}}>Post</button></div>{list.map((c,i)=><div key={i} className="mt-3 text-sm"><p>{c.t}</p><p className="text-xs mt-1" style={{color:GOLD}}>SayyaraDrive: {c.r}</p></div>)}</div>;
+}
+
 function SupportChatScreen({ goBack, currentDriver }) {
   const identity = resolveIdentity(currentDriver);
   const me = { phone: identity.id, name: identity.name };
