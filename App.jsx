@@ -2868,7 +2868,7 @@ function PartnerRegister({ goBack, type }) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [city, setCity] = useState("Riyadh");
+  const myCity=useMyCity(); const [city, setCity] = useState(localStorage.getItem("sd_food_city")||"Riyadh"); useEffect(()=>{if(myCity&&SAUDI_CITIES[myCity]){setCity(myCity);setDistrict(SAUDI_CITIES[myCity][0]);}},[myCity]);
   const [district, setDistrict] = useState(SAUDI_CITIES["Riyadh"][0]);
   const [details, setDetails] = useState({});
   const [checkedDocs, setCheckedDocs] = useState({});
@@ -3690,6 +3690,9 @@ function rentalPriceLines(c) {
   return [c.price ? `${c.price} SAR/day` : null, c.weeklyPrice ? `${c.weeklyPrice} SAR/week` : null, c.monthlyPrice ? `${c.monthlyPrice} SAR/month` : null].filter(Boolean);
 }
 
+
+function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
+function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
 function CarRental({ goBack, navigate }) {
   const [view, setView] = useState("search");
   const [companyFilter, setCompanyFilter] = useState(null);
@@ -3856,16 +3859,16 @@ function CarRental({ goBack, navigate }) {
         <div className="px-5">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs" style={{ color: FAINT }}>
-              {companyFilter ? companyFilter : can ? `${district}, ${city} · ${pickupDate} → ${returnDate} · ${days} day${days > 1 ? "s" : ""}` : "All available vehicles"}
+              {companyFilter ? companyFilter : can ? `${district}, ${city} · ${pickupDate} → ${returnDate} · ${days} day${days > 1 ? "s" : ""}` : `Cars in ${city}`}
             </p>
             {companyFilter && <button onClick={() => { setCompanyFilter(null); setStage("input"); setView("companies"); }} className="text-[11px]" style={{ color: GOLD }}>Change company</button>}
           </div>
           {!companyFilter && <div className="mb-3" />}
-          {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars).length === 0 && (
+          {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars.filter((c)=>isLocal(c.city,city))).length === 0 && (
             <EmptyState icon={Key} title="No cars listed yet" subtitle="Be the first to list your car for rent, or check back soon." />
           )}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-            {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars).map((c) => {
+            {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars.filter((c)=>isLocal(c.city,city))).map((c) => {
               const isSel = carId === c.id;
               const prices = rentalPriceLines(c);
               const specs = rentalSpecs(c);
@@ -5727,8 +5730,8 @@ function Marketplace({ goBack, navigate }) {
     loadListings();
   }, []);
 
-  const allListings = dbListings;
-  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && [l.title,l.seller,l.location,l.category,l.description].join(" ").toLowerCase().includes(query.toLowerCase()));
+  const allListings = dbListings; const myCity=useMyCity();
+  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? [l.title,l.seller,l.location,l.category,l.description].join(" ").toLowerCase().includes(query.toLowerCase()) : isLocal(l.location,myCity)));
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
@@ -5783,7 +5786,7 @@ function Marketplace({ goBack, navigate }) {
               <ChevronRight size={14} color={GOLD} />
             </button>
           </div>
-          <div className="px-5 mb-3"><div className="flex items-center gap-2 rounded-full px-4 py-2.5" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search listings" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div></div>
+          <div className="px-5 mb-3"><div className="flex items-center gap-2 rounded-full px-4 py-2.5" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search item or city..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div></div>
           <div className="px-5 mb-4 flex gap-2 overflow-x-auto">
             {CATEGORIES.map((c) => <button key={c} onClick={() => setCategory(c)} className="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0" style={{ background: category === c ? GOLD : CARD, color: category === c ? BG : MUTE, border: category === c ? "none" : `1px solid ${BORDER}` }}>{c}</button>)}
           </div>
