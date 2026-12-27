@@ -3694,7 +3694,7 @@ function rentalPriceLines(c) {
 
 const SEARCH_SYN={car:["car","vehicle","sedan","suv"],gari:["car"],khana:["food","restaurant"],burger:["burger","fast food"],pizza:["pizza"],chicken:["chicken","broast","fried"],donut:["donut","doughnut"],job:["job","driver","vacancy"],naukri:["job"],rent:["rent","rental"],mobile:["mobile","phone","iphone","samsung"],phone:["phone","mobile"],sofa:["sofa","furniture"],tv:["tv","television"]};
 function smartMatch(text,q){if(!q)return true;const t=String(text).toLowerCase();return q.toLowerCase().trim().split(/\s+/).every(w=>t.includes(w)||(SEARCH_SYN[w]||[]).some(syn=>t.includes(syn)));}
-function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
+function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
 function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
 function CarRental({ goBack, navigate }) {
   const [view, setView] = useState("search");
@@ -5966,7 +5966,7 @@ function FoodDelivery({ goBack, navigate }) {
       }
     }
     loadRestaurants();
-    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=(d.city||d.locality||"").replace(" Governorate","");if(c){setMyCity(c);setCity(prev=>prev||c);localStorage.setItem("sd_food_city",c);}}catch(e){}},()=>{});}
+    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(c){setMyCity(c);setCity(prev=>prev||c);localStorage.setItem("sd_food_city",c);}}catch(e){}},()=>{});}
   }, []);
 
   const allRestaurants = dbRestaurants;
