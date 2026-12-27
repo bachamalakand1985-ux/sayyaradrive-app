@@ -6000,7 +6000,7 @@ function FoodDelivery({ goBack, navigate }) {
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
   async function confirmOrder() {
-    alert("Food ordering is coming soon. Please contact the restaurant directly.");
+    window.open(openRestaurant?.website||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((openRestaurant?.name||"")+" "+(openRestaurant?.city||"")),"_blank");
     return;
     const ref = `ORDER-${Date.now().toString(36).toUpperCase()}`;
     setSaving(true);
@@ -6167,7 +6167,7 @@ function FoodDelivery({ goBack, navigate }) {
                     <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{m.desc}</p>
                     <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>{Number(m.price) > 0 ? `${Number(m.price).toFixed(2)} SAR` : "Price on request"}</p>
                   </div>
-                  <span className="text-[9px] font-semibold shrink-0" style={{ color: FAINT }}>Ordering<br/>coming soon</span>
+                  <a href={openRestaurant.website||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(openRestaurant.name+" "+openRestaurant.city)}`} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full px-3 py-2 text-[11px] font-bold" style={{background:GOLD,color:BG}}>Order</a>
                 </div>
               ))}
             </div>
