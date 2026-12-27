@@ -3691,6 +3691,9 @@ function rentalPriceLines(c) {
 }
 
 
+
+const SEARCH_SYN={car:["car","vehicle","sedan","suv"],gari:["car"],khana:["food","restaurant"],burger:["burger","fast food"],pizza:["pizza"],chicken:["chicken","broast","fried"],donut:["donut","doughnut"],job:["job","driver","vacancy"],naukri:["job"],rent:["rent","rental"],mobile:["mobile","phone","iphone","samsung"],phone:["phone","mobile"],sofa:["sofa","furniture"],tv:["tv","television"]};
+function smartMatch(text,q){if(!q)return true;const t=String(text).toLowerCase();return q.toLowerCase().trim().split(/\s+/).every(w=>t.includes(w)||(SEARCH_SYN[w]||[]).some(syn=>t.includes(syn)));}
 function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
 function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
 function CarRental({ goBack, navigate }) {
@@ -5731,7 +5734,7 @@ function Marketplace({ goBack, navigate }) {
   }, []);
 
   const allListings = dbListings; const myCity=useMyCity();
-  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? [l.title,l.seller,l.location,l.category,l.description].join(" ").toLowerCase().includes(query.toLowerCase()) : isLocal(l.location,myCity)));
+  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query) : isLocal(l.location,myCity)));
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
@@ -5993,7 +5996,7 @@ function FoodDelivery({ goBack, navigate }) {
   const cartTotal = menu.reduce((s, m) => s + (cart[m.id] || 0) * m.price, 0);
   const cityOptions = Array.from(new Set(allRestaurants.map((r) => r.city)));
   const q=query.trim().toLowerCase();
-  const filteredRestaurants = allRestaurants.filter((r) => q ? ((r.name||"").toLowerCase().includes(q) || (r.cuisine||"").toLowerCase().includes(q) || (r.city||"").toLowerCase().includes(q)) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase())));
+  const filteredRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase())));
 
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
@@ -7027,7 +7030,7 @@ function JobsPortal({ goBack, navigate }) {
   const allJobs = dbJobs;
   const filtered = allJobs.filter((j) =>
     (category === "All" || j.category === category) &&
-    ((j.title||"").toLowerCase().includes(query.toLowerCase()) || (j.company||"").toLowerCase().includes(query.toLowerCase()) || (j.location||"").toLowerCase().includes(query.toLowerCase()) || (j.description||"").toLowerCase().includes(query.toLowerCase()))
+    smartMatch([j.title,j.company,j.location,j.description,j.category].join(" "),query)
   );
 
   async function submitPost() {
