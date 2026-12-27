@@ -6994,7 +6994,7 @@ function JobsPortal({ goBack, navigate }) {
   const postCan = postForm.title.trim() && postForm.company.trim() && postForm.email.trim() && postForm.password.length >= 6;
 
   async function loadJobs() {
-    const { data } = await supabase.from("jobs").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
+    const { data } = await supabase.from("jobs").select("id,title,company,location,pay,job_type,category,created_at,phone,email,description,source,external_url").eq("status", "active").order("created_at", { ascending: false }).limit(40);
     if (data) {
       setDbJobs(data.map((r) => ({
         id: `db-${r.id}`,
