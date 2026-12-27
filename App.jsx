@@ -6994,7 +6994,7 @@ function JobsPortal({ goBack, navigate }) {
   const postCan = postForm.title.trim() && postForm.company.trim() && postForm.email.trim() && postForm.password.length >= 6;
 
   async function loadJobs() {
-    const { data } = await supabase.from("jobs").select("id,title,company,location,pay,job_type,category,created_at,phone,email,description,source,external_url").eq("status", "active").order("created_at", { ascending: false }).limit(40);
+    const { data } = await supabase.from("jobs").select("id,title,company,location,pay,job_type,category,created_at,phone,email,description,source,external_url").eq("status", "active").order("created_at", { ascending: false }).limit(300);
     if (data) {
       setDbJobs(data.map((r) => ({
         id: `db-${r.id}`,
@@ -7027,10 +7027,10 @@ function JobsPortal({ goBack, navigate }) {
   }, [tab]);
 
   const allJobs = dbJobs;
-  const filtered = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
+  const [showCount,setShowCount]=useState(20); const filteredAll = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
     (category === "All" || j.category === category) &&
     smartMatch([j.title,j.company,j.location,j.description,j.category].join(" "),query)
-  );
+  ); const filtered=filteredAll.slice(0,showCount);
 
   async function submitPost() {
     setPostSubmitting(true);
@@ -7133,7 +7133,7 @@ function JobsPortal({ goBack, navigate }) {
                   <button key={c} onClick={() => setCategory(c)} className="px-3 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0" style={{ background: category === c ? GOLD : CARD, color: category === c ? BG : MUTE, border: category === c ? "none" : `1px solid ${BORDER}` }}>{c}</button>
                 ))}
               </div>
-              <span className="text-[11px] ml-3 shrink-0" style={{ color: FAINT }}>{filtered.length} openings</span>
+              <span className="text-[11px] ml-3 shrink-0" style={{ color: FAINT }}>{filteredAll.length} openings</span>
             </div>
           </div>
 
@@ -7170,7 +7170,7 @@ function JobsPortal({ goBack, navigate }) {
                 </div>
               </div>
             ))}
-            {filtered.length === 0 && <p className="text-sm text-center py-8" style={{ color: FAINT }}>No openings match your search.</p>}
+            {filteredAll.length === 0 && <p className="text-sm text-center py-8" style={{ color: FAINT }}>No openings match your search.</p>}{showCount<filteredAll.length && <button onClick={()=>setShowCount(c=>c+20)} className="w-full rounded-full py-3 text-sm font-semibold" style={{background:GOLD,color:BG}}>Show more jobs ({filteredAll.length-showCount} more)</button>}
           </div>
         </>
       )}
