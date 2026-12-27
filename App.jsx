@@ -6,14 +6,14 @@ import {
   Square, Navigation, Zap, Users2, CheckCircle2, PlaneLanding, PlaneTakeoff,
   Calendar, Clock, ArrowRightLeft, Route, Search,
   Plus, Tag, X, Star, ShoppingBag as Bag, Minus,
-  Package, Phone, DollarSign,
+  Package, Phone,
   Mail, LogOut, Power, Sparkles, Send, Bot, Shield, User, Check,
   Link, Globe, Trophy, MessageCircle, Mic, RefreshCw, Flag, Image as ImageIcon, PhoneOff, PhoneCall,
   Settings, LogIn, HelpCircle, Building2, MoreVertical, Download, Info, Smartphone, Wallet, Lock
 } from "lucide-react";
 
 /* ---------- support contact ---------- */
-const SUPPORT_WHATSAPP_NUMBER = "966581965361";
+const SUPPORT_EMAIL = "sayyaradrive.sa@outlook.com";
 
 /* ---------- PWA install prompt (captured early so it isn't missed if Home mounts after the browser fires it) ---------- */
 let capturedInstallPrompt = null;
@@ -570,121 +570,121 @@ const RTL_LANGS = ["ar", "ur"];
 
 const TRANSLATIONS = {
   en: {
-    tagline: "One app. Every way to move, earn, and deliver.",
-    whereTo: "Where to?",
-    bookRideNow: "Book a ride now",
-    bookARide: "Book a ride",
+    tagline: "Driver jobs, car rentals, cargo, food and marketplace listings in Saudi Arabia.",
+    whereTo: "Browse listings",
+    bookRideNow: "Driver jobs in Saudi Arabia",
+    bookARide: "Ride booking coming soon",
     cityTab: "City",
     driverHeader: "Driver",
     goOnline: "Go online",
     onlineLabel: "Online",
     services: "Services",
-    available: "available",
+    available: "listings",
     home: "Home", activity: "Activity", wallet: "Wallet", profile: "Profile",
     ride: "Ride", cityRides: "City rides",
     airport: "Airport", transfers: "Transfers",
     intercity: "Outside city", cityToCity: "City to city",
-    rentals: "Transport", rentACar: "Rent a car",
-    marketplace: "Marketplace", buySell: "Buy & sell",
-    food: "Food", delivery: "Delivery",
-    logistics: "Cargo Delivery", sendParcels: "Send parcels",
-    jobs: "Jobs", driveEarn: "Drive & earn",
+    rentals: "Rentals", rentACar: "Car rental companies",
+    marketplace: "Marketplace", buySell: "Listings · shopping coming soon",
+    food: "Food", delivery: "Restaurants & menus",
+    logistics: "Cargo", sendParcels: "Cargo companies",
+    jobs: "Jobs", driveEarn: "Driver jobs",
     fleet: "Fleet", manageCars: "Manage cars",
     useMyLocation: "Use my current location",
     detecting: "Detecting location…",
   },
   ar: {
-    tagline: "تطبيق واحد. كل وسيلة للتنقل والعمل والتوصيل.",
-    whereTo: "إلى أين؟",
-    bookRideNow: "احجز رحلة الآن",
-    bookARide: "احجز رحلة",
+    tagline: "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق في السعودية.",
+    whereTo: "تصفح القوائم",
+    bookRideNow: "وظائف سائقين في السعودية",
+    bookARide: "حجز الرحلات قريباً",
     cityTab: "المدينة",
     driverHeader: "السائق",
     goOnline: "اتصال",
     onlineLabel: "متصل",
     services: "الخدمات",
-    available: "متاحة",
+    available: "قوائم",
     home: "الرئيسية", activity: "النشاط", wallet: "المحفظة", profile: "الملف",
     ride: "رحلة", cityRides: "رحلات داخل المدينة",
     airport: "المطار", transfers: "نقل",
     intercity: "خارج المدينة", cityToCity: "من مدينة لمدينة",
-    rentals: "تأجير", rentACar: "استأجر سيارة",
-    marketplace: "السوق", buySell: "بيع وشراء",
-    food: "طعام", delivery: "توصيل",
-    logistics: "لوجستيات", sendParcels: "إرسال طرود",
-    jobs: "وظائف", driveEarn: "قد واربح",
+    rentals: "تأجير سيارات", rentACar: "شركات تأجير السيارات",
+    marketplace: "السوق", buySell: "قوائم · التسوق قريباً",
+    food: "طعام", delivery: "مطاعم وقوائم طعام",
+    logistics: "شحن", sendParcels: "شركات الشحن",
+    jobs: "وظائف", driveEarn: "وظائف سائقين",
     fleet: "الأسطول", manageCars: "إدارة السيارات",
     useMyLocation: "استخدم موقعي الحالي",
     detecting: "جارٍ تحديد الموقع…",
   },
   ur: {
-    tagline: "ایک ایپ۔ سفر، کمائی اور ڈیلیوری کا ہر طریقہ۔",
-    whereTo: "کہاں جانا ہے؟",
-    bookRideNow: "ابھی سواری بک کریں",
-    bookARide: "سواری بک کریں",
+    tagline: "سعودی عرب میں ڈرائیور ملازمتیں، کار کرایہ، کارگو، کھانا اور مارکیٹ لسٹنگز۔",
+    whereTo: "لسٹنگز دیکھیں",
+    bookRideNow: "سعودی عرب میں ڈرائیور ملازمتیں",
+    bookARide: "سواری بکنگ جلد آ رہی ہے",
     cityTab: "شہر",
     driverHeader: "ڈرائیور",
     goOnline: "آن لائن ہوں",
     onlineLabel: "آن لائن",
     services: "خدمات",
-    available: "دستیاب",
+    available: "لسٹنگز",
     home: "ہوم", activity: "سرگرمی", wallet: "والٹ", profile: "پروفائل",
     ride: "سواری", cityRides: "شہر کے اندر سواری",
     airport: "ہوائی اڈہ", transfers: "ٹرانسفر",
     intercity: "شہر سے باہر", cityToCity: "شہر سے شہر",
-    rentals: "کرایہ", rentACar: "کار کرائے پر لیں",
-    marketplace: "بازار", buySell: "خرید و فروخت",
-    food: "کھانا", delivery: "ڈیلیوری",
-    logistics: "لاجسٹکس", sendParcels: "پارسل بھیجیں",
-    jobs: "ملازمتیں", driveEarn: "ڈرائیو کریں اور کمائیں",
+    rentals: "کار کرایہ", rentACar: "کار رینٹل کمپنیاں",
+    marketplace: "بازار", buySell: "لسٹنگز · شاپنگ جلد",
+    food: "کھانا", delivery: "ریستوران اور مینو",
+    logistics: "کارگو", sendParcels: "کارگو کمپنیاں",
+    jobs: "ملازمتیں", driveEarn: "ڈرائیور ملازمتیں",
     fleet: "فلیٹ", manageCars: "گاڑیوں کا انتظام",
     useMyLocation: "میرا موجودہ مقام استعمال کریں",
     detecting: "مقام کا پتہ لگایا جا رہا ہے…",
   },
   hi: {
-    tagline: "एक ऐप। चलने, कमाने और डिलीवरी का हर तरीका।",
-    whereTo: "कहाँ जाना है?",
-    bookRideNow: "अभी सवारी बुक करें",
-    bookARide: "सवारी बुक करें",
+    tagline: "सऊदी अरब में ड्राइवर नौकरियां, कार रेंटल, कार्गो, भोजन और मार्केटप्लेस लिस्टिंग।",
+    whereTo: "लिस्टिंग देखें",
+    bookRideNow: "सऊदी अरब में ड्राइवर नौकरियां",
+    bookARide: "राइड बुकिंग जल्द आ रही है",
     cityTab: "शहर",
     driverHeader: "ड्राइवर",
     goOnline: "ऑनलाइन जाएं",
     onlineLabel: "ऑनलाइन",
     services: "सेवाएं",
-    available: "उपलब्ध",
+    available: "लिस्टिंग",
     home: "होम", activity: "गतिविधि", wallet: "वॉलेट", profile: "प्रोफ़ाइल",
     ride: "सवारी", cityRides: "शहर के भीतर सवारी",
     airport: "हवाई अड्डा", transfers: "स्थानांतरण",
     intercity: "शहर के बाहर", cityToCity: "शहर से शहर",
-    rentals: "किराया", rentACar: "कार किराए पर लें",
-    marketplace: "बाज़ार", buySell: "खरीदें और बेचें",
-    food: "भोजन", delivery: "डिलीवरी",
-    logistics: "लॉजिस्टिक्स", sendParcels: "पार्सल भेजें",
-    jobs: "नौकरियां", driveEarn: "ड्राइव करें और कमाएं",
+    rentals: "कार रेंटल", rentACar: "कार रेंटल कंपनियां",
+    marketplace: "बाज़ार", buySell: "लिस्टिंग · शॉपिंग जल्द",
+    food: "भोजन", delivery: "रेस्तरां और मेनू",
+    logistics: "कार्गो", sendParcels: "कार्गो कंपनियां",
+    jobs: "नौकरियां", driveEarn: "ड्राइवर नौकरियां",
     fleet: "फ्लीट", manageCars: "कारों का प्रबंधन",
     useMyLocation: "मेरा वर्तमान स्थान उपयोग करें",
     detecting: "स्थान का पता लगाया जा रहा है…",
   },
   tl: {
-    tagline: "Isang app. Bawat paraan para gumalaw, kumita, at maghatid.",
-    whereTo: "Saan tayo pupunta?",
-    bookRideNow: "Mag-book ng sakay ngayon",
-    bookARide: "Mag-book ng sakay",
+    tagline: "Mga listing ng driver jobs, car rentals, cargo, pagkain at marketplace sa Saudi Arabia.",
+    whereTo: "Tingnan ang listings",
+    bookRideNow: "Driver jobs sa Saudi Arabia",
+    bookARide: "Ride booking, malapit na",
     cityTab: "Lungsod",
     driverHeader: "Driver",
     goOnline: "Mag-online",
     onlineLabel: "Online",
     services: "Mga serbisyo",
-    available: "magagamit",
+    available: "listings",
     home: "Home", activity: "Aktibidad", wallet: "Wallet", profile: "Profile",
     ride: "Sakay", cityRides: "Sakay sa loob ng lungsod",
     airport: "Paliparan", transfers: "Transpers",
     intercity: "Labas ng lungsod", cityToCity: "Lungsod hanggang lungsod",
-    rentals: "Renta", rentACar: "Umarkila ng kotse",
-    marketplace: "Marketplace", buySell: "Bumili at magbenta",
-    food: "Pagkain", delivery: "Delivery",
-    logistics: "Logistics", sendParcels: "Magpadala ng parsela",
-    jobs: "Trabaho", driveEarn: "Magmaneho at kumita",
+    rentals: "Car rentals", rentACar: "Car rental companies",
+    marketplace: "Marketplace", buySell: "Listings · shopping malapit na",
+    food: "Pagkain", delivery: "Restaurants at menu",
+    logistics: "Cargo", sendParcels: "Cargo companies",
+    jobs: "Trabaho", driveEarn: "Driver jobs",
     fleet: "Fleet", manageCars: "Pamahalaan ang mga sasakyan",
     useMyLocation: "Gamitin ang kasalukuyang lokasyon ko",
     detecting: "Hinahanap ang lokasyon…",
@@ -874,7 +874,7 @@ function useEarningsEnabled() {
 function PaymentMethodSelector({ value, onChange }) {
   const earningsEnabled = useEarningsEnabled();
   const METHODS = [
-    { id: "cash", label: "Cash", sub: "Pay on delivery / in person", icon: DollarSign, locked: false },
+    { id: "cash", label: "Cash", sub: "Pay on delivery / in person", icon: Wallet, locked: false },
     { id: "card", label: "Card", sub: "Visa, Mastercard, mada", icon: Key, locked: !earningsEnabled },
     { id: "apple_pay", label: "Apple Pay", sub: "Pay with your iPhone", icon: Smartphone, locked: !earningsEnabled },
     { id: "stc_pay", label: "STC Pay", sub: "Pay with your wallet", icon: Wallet, locked: !earningsEnabled },
@@ -973,11 +973,11 @@ function EmptyState({ icon: Icon, title, subtitle, action }) {
 
 /* ---------- HOME ---------- */
 const SERVICES = [
-  { id: "rentals", label: "Transport", sub: "Rent a car", subKey: "rentACar", icon: Key },
-  { id: "market", label: "Marketplace", sub: "Buy & sell", subKey: "buySell", icon: ShoppingBag },
-  { id: "food", label: "Food", sub: "Delivery", subKey: "delivery", icon: UtensilsCrossed },
-  { id: "logistics", label: "Cargo Delivery", sub: "Send parcels", subKey: "sendParcels", icon: Truck },
-  { id: "jobs", label: "Jobs", sub: "Drive & earn", subKey: "driveEarn", icon: Briefcase },
+  { id: "rentals", label: "Rentals", sub: "Car rental companies", subKey: "rentACar", icon: Key },
+  { id: "market", label: "Marketplace", sub: "Listings", subKey: "buySell", icon: ShoppingBag },
+  { id: "food", label: "Food", sub: "Restaurants & menus", subKey: "delivery", icon: UtensilsCrossed },
+  { id: "logistics", label: "Cargo", sub: "Cargo companies", subKey: "sendParcels", icon: Truck },
+  { id: "jobs", label: "Jobs", sub: "Driver jobs", subKey: "driveEarn", icon: Briefcase },
 ];
 
 /* ---------- identity helper (used by header + profile + app menu) ---------- */
@@ -1052,12 +1052,12 @@ function AppMenu({ onClose, navigate, currentDriver, driverLogout, identity }) {
 
 /* ---------- DASHBOARD SERVICE SLIDESHOW ---------- */
 const SERVICE_SLIDES = [
-  { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Wherever you're headed, we're already on the way", sub: "City rides, airport transfers, and car rentals — one tap away.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Buy it, sell it, find it nearby", sub: "From cars to electronics — your city's marketplace, in your pocket.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Cravings, met in minutes", sub: "Your favorite restaurants, delivered hot to your door.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "logistics", icon: Truck, eyebrow: "CARGO DELIVERY", title: "Send it and forget it", sub: "Parcels picked up and delivered across the Kingdom, same day.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse open positions and apply in minutes, across Saudi Arabia.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Your car, your schedule, your income", sub: "Join SayyaraDrive as a driver and start earning on your own time.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Saudi Arabia", sub: "Browse listings and contact the company directly. Ride booking coming soon.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more. Shopping checkout coming soon.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices. Food ordering coming soon.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "logistics", icon: Truck, eyebrow: "CARGO", title: "Cargo companies", sub: "Browse Saudi cargo and transport companies and contact them directly.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse driver jobs across Saudi Arabia. Never pay a fee to apply.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Driver registration", sub: "Register your interest. Ride booking coming soon.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
 ];
 
 function ServiceSlideshow({ navigate }) {
@@ -1203,10 +1203,10 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
       <div className="max-w-6xl mx-auto">
         <div className="relative flex items-center justify-between px-5 pt-6 pb-2 gap-2">
           <button onClick={() => setShowAppMenu(true)} aria-label="Menu" className="flex items-center gap-1.5 shrink-0">
-            <img src={LOGO_URI} alt="SayyaraDrive" className="h-8 w-auto" style={{ filter: "drop-shadow(0 3px 10px rgba(217,166,83,0.35))" }} />
+            <img loading="lazy" decoding="async" src={LOGO_URI} alt="SayyaraDrive" className="h-8 w-auto" style={{ filter: "drop-shadow(0 3px 10px rgba(217,166,83,0.35))" }} />
             <MoreVertical size={18} color={TEXT} />
           </button>
-          <div className="flex-1 min-w-0 text-center text-[9px] uppercase truncate hidden sm:block" style={{ color: GREEN, letterSpacing: "0.12em" }}>Riyadh, Saudi Arabia</div>
+          <div className="flex-1 min-w-0 text-center text-[9px] uppercase truncate hidden sm:block" style={{ color: GREEN, letterSpacing: "0.12em" }}>Saudi Arabia</div>
           <div className="flex items-center gap-2 shrink-0">
             {showInstallButton && (
               <button onClick={handleInstallClick} aria-label="Install app" className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: GOLD }}>
@@ -1234,7 +1234,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
         {showLangPicker && <LanguagePicker lang={lang} setLang={setLang} onClose={() => setShowLangPicker(false)} />}
 
         <div className="relative px-5 pt-4 pb-1 flex items-center justify-between sm:hidden">
-          <span className="text-[9px] uppercase" style={{ color: GREEN, letterSpacing: "0.12em" }}>Riyadh, Saudi Arabia</span>
+          <span className="text-[9px] uppercase" style={{ color: GREEN, letterSpacing: "0.12em" }}>Saudi Arabia</span>
           <span className="text-xs font-semibold truncate max-w-[140px]" style={{ color: MUTE }}>{identity.name}</span>
         </div>
 
@@ -1245,7 +1245,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
         <div className="lg:grid lg:grid-cols-5 lg:gap-6 lg:px-5 lg:items-start">
           <div className="relative px-5 mb-8 lg:px-0 lg:col-span-2 lg:mb-0">
             <button
-              onClick={() => navigate("ride")}
+              onClick={() => navigate("jobs")}
               className="relative w-full text-left rounded-3xl p-6 overflow-hidden active:scale-[0.99] transition-transform lg:h-full"
               style={{
                 background: `linear-gradient(135deg, ${CARD} 0%, #142347 100%)`,
@@ -1262,7 +1262,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
                   <p className="text-[10px] uppercase tracking-widest" style={{ color: GOLD }}>Welcome, {identity.name?.split(" ")[0] || "there"}</p>
                   <p className="text-[10px] uppercase tracking-widest mt-2.5" style={{ color: GOLD }}>{t("whereTo")}</p>
                   <p className="text-xl font-semibold mt-1.5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t("bookRideNow")}</p>
-                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Arriving in minutes, anywhere in the city</p>
+                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Listings and information · Ride booking & shopping coming soon</p>
                 </div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ background: `linear-gradient(135deg, ${GOLD}, #B8863B)`, boxShadow: "0 6px 16px rgba(217,166,83,0.4)" }}>
                   <ChevronRight size={22} color={BG} style={{ transform: RTL_LANGS.includes(lang) ? "rotate(180deg)" : "none" }} />
@@ -2626,7 +2626,7 @@ function DriverApp({ goBack, navigate, currentDriver, lang, t }) {
           <p className="text-[11px] font-semibold uppercase tracking-widest mb-3" style={{ color: FAINT }}>Quick actions</p>
           <div className="grid grid-cols-2 gap-2">
             <button onClick={() => navigate("driver_trips")} className="rounded-2xl px-4 py-3.5 flex flex-col items-start gap-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-              <DollarSign size={17} color={GOLD} />
+              <Wallet size={17} color={GOLD} />
               <span className="text-xs font-semibold text-left">{todayEarnings.toFixed(0)} SAR today</span>
             </button>
             <button onClick={() => navigate("driver_trips")} className="rounded-2xl px-4 py-3.5 flex flex-col items-start gap-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
@@ -2695,7 +2695,7 @@ function DriverApp({ goBack, navigate, currentDriver, lang, t }) {
                 <p className="text-[11px] flex items-center gap-1" style={{ color: GOLD }}><Route size={11} /> {request._distance.toFixed(1)} km to pickup</p>
               )}
               {request.fare_estimate && (
-                <p className="text-[11px] flex items-center gap-1" style={{ color: GREEN }}><DollarSign size={11} /> ~{request.fare_estimate} SAR</p>
+                <p className="text-[11px] flex items-center gap-1" style={{ color: GREEN }}><Wallet size={11} /> ~{request.fare_estimate} SAR</p>
               )}
             </div>
             {request.scheduled_date && <p className="text-[11px] mt-1" style={{ color: FAINT }}>{request.scheduled_date} {request.scheduled_time}</p>}
@@ -2780,7 +2780,7 @@ const REGISTER_CONFIGS = {
   driver: {
     title: "Driver registration",
     icon: Car,
-    intro: "Join SayyaraDrive as a driver and start earning on your own schedule.",
+    intro: "Register your interest as a driver. Ride booking coming soon.",
     detailFields: [
       { key: "vehicleModel", label: "Vehicle model", placeholder: "e.g. Toyota Camry 2021" },
       { key: "plateNumber", label: "Plate number", placeholder: "e.g. RUH 4021" },
@@ -2791,7 +2791,7 @@ const REGISTER_CONFIGS = {
   rental_owner: {
     title: "List your car",
     icon: Key,
-    intro: "Earn money by renting out your car when you're not using it.",
+    intro: "List your car and let renters contact you directly.",
     detailFields: [
       { key: "vehicleModel", label: "Car model", placeholder: "e.g. Hyundai Elantra 2022" },
       { key: "plateNumber", label: "Plate number", placeholder: "e.g. JED 1122" },
@@ -2816,7 +2816,7 @@ const REGISTER_CONFIGS = {
     icon: UtensilsCrossed,
     intro: "Bring your restaurant onto SayyaraDrive and reach more customers.",
     detailFields: [
-      { key: "restaurantName", label: "Restaurant name", placeholder: "e.g. Najd Kitchen" },
+      { key: "restaurantName", label: "Restaurant name", placeholder: "Restaurant name" },
       { key: "cuisine", label: "Cuisine type", placeholder: "e.g. Arabic, Fast food" },
     ],
     documents: ["Commercial registration", "Municipality license", "National ID / Iqama of owner"],
@@ -3331,7 +3331,7 @@ function PartnerRegister({ goBack, type }) {
               <p className="text-xs font-semibold mb-2" style={{ color: GREEN }}>COMPANY LOGO</p>
               <div className="flex items-center gap-3 mb-6">
                 <button onClick={() => logoInputRef.current?.click()} className="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center shrink-0" style={{ background: CARD, border: `1px dashed ${BORDER}` }}>
-                  {logoPreview ? <img src={logoPreview} alt="Logo" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
+                  {logoPreview ? <img loading="lazy" decoding="async" src={logoPreview} alt="Logo" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
                 </button>
                 <div>
                   <button onClick={() => logoInputRef.current?.click()} className="text-xs font-semibold" style={{ color: GOLD }}>{logoPreview ? "Change logo" : "Upload logo"}</button>
@@ -3345,7 +3345,7 @@ function PartnerRegister({ goBack, type }) {
               <div className="grid grid-cols-3 gap-2 mb-6">
                 {galleryFiles.map((g, i) => (
                   <div key={i} className="relative aspect-square rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                    <img src={g.previewUrl} alt="" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={g.previewUrl} alt="" className="w-full h-full object-cover" />
                     <button onClick={() => removeGalleryPhoto(i)} className="absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "rgba(7,14,31,0.75)" }}>
                       <X size={11} color="#fff" />
                     </button>
@@ -3369,7 +3369,7 @@ function PartnerRegister({ goBack, type }) {
               <div className="grid grid-cols-3 gap-2 mb-6">
                 {galleryFiles.map((g, i) => (
                   <div key={i} className="relative aspect-square rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                    <img src={g.previewUrl} alt="" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={g.previewUrl} alt="" className="w-full h-full object-cover" />
                     <button onClick={() => removeGalleryPhoto(i)} className="absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "rgba(7,14,31,0.75)" }}>
                       <X size={11} color="#fff" />
                     </button>
@@ -3442,16 +3442,6 @@ function PartnerRegister({ goBack, type }) {
 }
 
 /* ---------- CAR RENTAL ---------- */
-const RENTAL_COMPANY_INFO = {
-  "Lumi Rent a Car": { branches: "Riyadh, Jeddah, Dammam", rating: 4.5 },
-  "Theeb Rent a Car": { branches: "All major cities + airports", rating: 4.6 },
-  "Yelo Rent a Car": { branches: "Riyadh, Jeddah, Khobar, Madinah", rating: 4.4 },
-  "Sixt Rent a Car": { branches: "Riyadh, Jeddah + King Khalid & King Abdulaziz airports", rating: 4.7 },
-  "Hanco Rent a Car": { branches: "Riyadh, Jeddah, Dammam, Makkah", rating: 4.3 },
-  "Key Rent a Car": { branches: "Riyadh, Khobar, Dammam", rating: 4.2 },
-  "Budget Saudi Arabia": { branches: "Riyadh, Jeddah + major airports", rating: 4.4 },
-  "Ejar": { branches: "Riyadh, Jeddah, Madinah", rating: 4.3 },
-};
 
 /* ---------- FLEET COMPANIES DIRECTORY ---------- */
 function FleetCompaniesList({ navigate }) {
@@ -3485,18 +3475,18 @@ function FleetCompaniesList({ navigate }) {
             <button key={c.id} onClick={() => setOpenCompany(c)} className="w-full text-left rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-                  {c.logo_url ? <img src={c.logo_url} alt={c.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Users size={16} color={FAINT} />}
+                  {c.logo_url ? <img loading="lazy" decoding="async" src={c.logo_url} alt={c.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Users size={16} color={FAINT} />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold truncate">{c.name}</p>
-                  <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.fleet_size || 0} vehicles · Contact: {c.contact_name}</p>
+                  <p className="text-sm font-bold truncate" style={{ color: "#FFFFFF" }}>{c.name}</p>
+                  <p className="text-[11px] mt-0.5" style={{ color: MUTE }}>{[c.city ? `📍 ${c.city}` : null, c.fleet_size > 0 ? `${c.fleet_size} vehicles` : null, c.contact_name ? `Contact: ${c.contact_name}` : null].filter(Boolean).join(" · ")}</p>
                 </div>
                 <ChevronRight size={14} color={FAINT} />
               </div>
               {Array.isArray(c.photo_urls) && c.photo_urls.length > 0 && (
                 <div className="flex gap-1.5 mt-2.5 overflow-x-auto">
                   {c.photo_urls.slice(0, 6).map((url, i) => (
-                    <img key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
               )}
@@ -3544,7 +3534,7 @@ function CompanyProfileModal({ company, onClose }) {
       <div className="px-5 pb-8">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            {company.logo_url ? <img src={company.logo_url} alt={company.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Users size={22} color={FAINT} />}
+            {company.logo_url ? <img loading="lazy" decoding="async" src={company.logo_url} alt={company.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Users size={22} color={FAINT} />}
           </div>
           <div>
             <p className="text-base font-semibold">{company.name}</p>
@@ -3568,11 +3558,13 @@ function CompanyProfileModal({ company, onClose }) {
               <Bot size={13} /> WhatsApp
             </a>
           )}
+          {info.email && <a href={`mailto:${info.email}`} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Email</a>}
+          {info.website && <a href={info.website} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Website</a>}
         </div>
 
         {loading ? (
           <div className="flex justify-center py-10"><SearchingAnimation /></div>
-        ) : (
+        ) : vehicles.length === 0 ? null : (
           <>
             <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>FLEET — {vehicles.length} VEHICLE{vehicles.length !== 1 ? "S" : ""}</p>
             {Object.keys(categoryCounts).length === 0 ? (
@@ -3593,7 +3585,7 @@ function CompanyProfileModal({ company, onClose }) {
                 <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>PHOTOS</p>
                 <div className="grid grid-cols-3 gap-2 mb-6">
                   {allPhotos.map((url, i) => (
-                    <img key={i} src={url} alt="" className="aspect-square rounded-lg object-cover" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" key={i} src={url} alt="" className="aspect-square rounded-lg object-cover" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
               </>
@@ -3624,6 +3616,80 @@ function CompanyProfileModal({ company, onClose }) {
   );
 }
 
+
+/* Rental provider encoding (backward-compatible, no schema change needed):
+   "<Company> || branch:<branch/area> || category:<category> || transmission:<...> || seats:<n> || fuel:<...> || source:<...> || checked:<YYYY-MM-DD> || note:<text without ||>"
+   All segments after the company are optional, any order, keys case-insensitive.
+   Legacy plain provider text (no "||") is treated as the company name only.
+   Real columns (city, label/category, transmission, seats, fuel, branch/address/area,
+   source, checked, description/note) always take precedence over encoded values. */
+function parseRentalProvider(providerRaw) {
+  const raw = String(providerRaw || "").trim();
+  if (!raw) return { company: null };
+  const parts = raw.split("||").map((x) => x.trim());
+  const out = { company: parts[0] || null };
+  for (const seg of parts.slice(1)) {
+    const i = seg.indexOf(":");
+    if (i < 1) continue;
+    const key = seg.slice(0, i).trim().toLowerCase();
+    const value = seg.slice(i + 1).trim();
+    if (!value) continue;
+    if (key === "branch" || key === "area") out.branch = value;
+    else if (key === "category") out.category = value;
+    else if (key === "transmission") out.transmission = value;
+    else if (key === "fuel") out.fuel = value;
+    else if (key === "source") out.source = value;
+    else if (key === "note") out.note = value;
+    else if (key === "checked" && /^\d{4}-\d{2}-\d{2}$/.test(value)) out.checked = value;
+    else if (key === "seats") { const n = parseInt(value, 10); if (Number.isFinite(n) && n > 0) out.seats = n; }
+  }
+  return out;
+}
+function rentalPriceOrNull(v) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
+function mapRentalRow(r) {
+  // Details may be encoded in owner_name (provider stays plain company so the
+  // live old app never shows raw encoding); provider encoding also supported.
+  const encOwner = parseRentalProvider(r.owner_name);
+  const enc = { ...encOwner, ...parseRentalProvider(r.provider) };
+  if (!enc.company) enc.company = encOwner.company;
+  const gallery = [];
+  const addImg = (u) => { const t = typeof u === "string" ? u.trim() : ""; if (t && !gallery.includes(t)) gallery.push(t); };
+  addImg(r.image_url);
+  if (Array.isArray(r.gallery_urls)) r.gallery_urls.forEach(addImg);
+  const city = (r.city && String(r.city).trim()) || null;
+  const branch = (r.branch && String(r.branch).trim()) || (r.address && String(r.address).trim()) || (r.area && String(r.area).trim()) || enc.branch || null;
+  const seatsRaw = r.seats != null && r.seats !== "" ? parseInt(r.seats, 10) : enc.seats;
+  const model = (r.model && String(r.model).trim()) || "Car rental — contact company";
+  return {
+    id: `db-${r.id}`,
+    label: enc.category || (r.label && String(r.label).trim()) || (r.category && String(r.category).trim()) || null,
+    model,
+    isGeneric: /^car rental\b/i.test(model),
+    price: rentalPriceOrNull(r.price_per_day),
+    provider: enc.company || "Rental company",
+    ownerName: enc.company || null,
+    city, branch,
+    locationLabel: city ? `📍 ${city}${branch ? ` — ${branch}` : ""}` : "📍 Saudi Arabia — contact company for branch",
+    transmission: (r.transmission && String(r.transmission).trim()) || enc.transmission || null,
+    seats: Number.isFinite(seatsRaw) && seatsRaw > 0 ? seatsRaw : null,
+    fuel: (r.fuel && String(r.fuel).trim()) || enc.fuel || null,
+    img: gallery[0] || null,
+    gallery,
+    ownerPhone: r.owner_phone || null,
+    weeklyPrice: rentalPriceOrNull(r.weekly_price),
+    monthlyPrice: rentalPriceOrNull(r.monthly_price),
+    source: (r.source && String(r.source).trim()) || enc.source || null,
+    checked: (r.checked && /^\d{4}-\d{2}-\d{2}$/.test(String(r.checked).trim()) ? String(r.checked).trim() : null) || enc.checked || null,
+    note: (r.description && String(r.description).trim()) || (r.note && String(r.note).trim()) || enc.note || null,
+  };
+}
+function rentalSpecs(c) {
+  return [c.transmission ? `⚙ ${c.transmission}` : null, c.seats ? `👤 ${c.seats} seats` : null, c.fuel ? `⛽ ${c.fuel}` : null].filter(Boolean);
+}
+function rentalPriceLines(c) {
+  return [c.price ? `${c.price} SAR/day` : null, c.weeklyPrice ? `${c.weeklyPrice} SAR/week` : null, c.monthlyPrice ? `${c.monthlyPrice} SAR/month` : null].filter(Boolean);
+}
+
 function CarRental({ goBack, navigate }) {
   const [view, setView] = useState("search");
   const [companyFilter, setCompanyFilter] = useState(null);
@@ -3641,29 +3707,17 @@ function CarRental({ goBack, navigate }) {
     async function loadRentalListings() {
       const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false });
       if (data) {
-        setDbCars(data.map((r) => ({
-          id: `db-${r.id}`,
-          label: r.label || "Sedan",
-          model: r.model,
-          price: r.price_per_day || 0,
-          provider: r.provider || `Private owner — ${r.owner_name}`,
-          transmission: r.transmission || "Automatic",
-          seats: r.seats || 5,
-          fuel: r.fuel || "Petrol",
-          img: r.image_url || "https://images.pexels.com/photos/3786091/pexels-photo-3786091.jpeg?auto=compress&cs=tinysrgb&w=600",
-          ownerPhone: r.owner_phone || null,
-          weeklyPrice: r.weekly_price || null,
-          monthlyPrice: r.monthly_price || null,
-        })));
+        setDbCars(data.map(mapRentalRow));
       }
     }
     loadRentalListings();
   }, []);
 
   const allCars = dbCars;
-  const realCompanies = Array.from(new Set(allCars.map((c) => c.provider))).map((name) => ({
-    name, count: allCars.filter((c) => c.provider === name).length,
-  }));
+  const realCompanies = Array.from(new Set(allCars.map((c) => c.provider))).map((name) => {
+    const rows = allCars.filter((c) => c.provider === name);
+    return { name, count: rows.length, cities: Array.from(new Set(rows.map((c) => c.city).filter(Boolean))) };
+  });
   useEffect(() => {
     if (!carId && allCars.length > 0) setCarId(allCars[0].id);
   }, [allCars.length]);
@@ -3673,6 +3727,8 @@ function CarRental({ goBack, navigate }) {
   const canReserve = !!chosen && renterName.trim() && renterPhone.trim();
 
   async function confirmReservation() {
+    alert("Online reservation is not open yet. Please contact the rental company directly using the listing contact.");
+    return;
     const ref = `RENTAL-${Date.now().toString(36).toUpperCase()}`;
     setSaving(true);
     try {
@@ -3699,7 +3755,7 @@ function CarRental({ goBack, navigate }) {
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
-        <img src="https://images.pexels.com/photos/3786091/pexels-photo-3786091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Car rental" className="absolute inset-0 w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/3786091/pexels-photo-3786091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Car rental" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${BG} 0%, rgba(7,14,31,0.85) 45%, rgba(7,14,31,0.25) 100%)` }} />
         <div className="relative px-5 pt-6">
           <button onClick={goBack} aria-label="Go back" className="w-9 h-9 rounded-full flex items-center justify-center mb-4" style={{ background: "rgba(255,255,255,0.12)" }}>
@@ -3709,7 +3765,7 @@ function CarRental({ goBack, navigate }) {
             <Car size={26} color={GOLD} />
           </div>
           <h1 className="text-[26px] font-bold text-white leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Car rental</h1>
-          <p className="text-xs mt-1.5 max-w-[260px] leading-snug" style={{ color: "rgba(255,255,255,0.75)" }}>Earn money by renting out your car when you're not using it.</p>
+          <p className="text-xs mt-1.5 max-w-[260px] leading-snug" style={{ color: "rgba(255,255,255,0.75)" }}>Browse car rental listings and contact the company directly.</p>
         </div>
       </div>
 
@@ -3748,7 +3804,7 @@ function CarRental({ goBack, navigate }) {
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold">{co.name}</p>
-                <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{co.count} vehicle{co.count > 1 ? "s" : ""} available</p>
+                <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{co.count} listing{co.count > 1 ? "s" : ""}{co.cities.length ? ` · 📍 ${co.cities.join(", ")}` : " · 📍 Saudi Arabia"}</p>
               </div>
               <ChevronRight size={14} color={FAINT} />
             </button>
@@ -3804,9 +3860,6 @@ function CarRental({ goBack, navigate }) {
             </p>
             {companyFilter && <button onClick={() => { setCompanyFilter(null); setStage("input"); setView("companies"); }} className="text-[11px]" style={{ color: GOLD }}>Change company</button>}
           </div>
-          {companyFilter && RENTAL_COMPANY_INFO[companyFilter] && (
-            <p className="text-[11px] mb-3 flex items-center gap-1" style={{ color: FAINT }}><MapPin size={11} color={GOLD} /> {RENTAL_COMPANY_INFO[companyFilter].branches} · ★ {RENTAL_COMPANY_INFO[companyFilter].rating}</p>
-          )}
           {!companyFilter && <div className="mb-3" />}
           {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars).length === 0 && (
             <EmptyState icon={Key} title="No cars listed yet" subtitle="Be the first to list your car for rent, or check back soon." />
@@ -3814,36 +3867,52 @@ function CarRental({ goBack, navigate }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
             {(companyFilter ? allCars.filter((c) => c.provider === companyFilter) : allCars).map((c) => {
               const isSel = carId === c.id;
-              const hasPrice = c.price > 0;
+              const prices = rentalPriceLines(c);
+              const specs = rentalSpecs(c);
+              const title = c.isGeneric ? c.model : (c.label || c.model);
+              const waText = encodeURIComponent(`Hi, I found ${c.isGeneric ? "your car rental listing" : c.model} from ${c.provider}${c.city ? ` in ${c.city}` : ""} on SayyaraDrive. Please share price and availability.`);
               return (
                 <div key={c.id} className="rounded-xl px-3 py-3" style={{ background: isSel ? BORDER : CARD, border: isSel ? `1px solid ${GOLD}` : `1px solid ${BORDER}` }}>
-                  <button onClick={() => setCarId(c.id)} className="w-full flex items-center gap-3 text-left">
-                    <img src={c.img} alt={c.model} loading="lazy" className="w-16 h-14 rounded-lg object-cover shrink-0" style={{ background: BORDER }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                  <button onClick={() => setCarId(c.id)} className="w-full flex items-start gap-3 text-left">
+                    {c.img ? (
+                      <img src={c.img} alt={c.model} loading="lazy" className="w-16 h-14 rounded-lg object-cover shrink-0" style={{ background: BORDER }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    ) : (
+                      <div className="w-16 h-14 rounded-lg shrink-0 flex items-center justify-center" style={{ background: BORDER }}><Car size={22} color={GOLD} /></div>
+                    )}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm font-semibold">{c.label}</p>
-                        <p className="text-sm font-semibold shrink-0" style={{ color: hasPrice ? TEXT : GOLD }}>{hasPrice ? `${c.price} SAR/day` : "Contact for price"}</p>
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-sm font-semibold">{title}</p>
+                        <p className="text-sm font-semibold shrink-0" style={{ color: prices.length ? TEXT : GOLD }}>{c.price ? `${c.price} SAR/day` : prices.length ? prices[0] : "Contact for price"}</p>
                       </div>
-                      <p className="text-[11px]" style={{ color: FAINT }}>{c.model}</p>
-                      <p className="text-[10px] mt-0.5 flex items-center gap-2" style={{ color: FAINT }}><span>⚙ {c.transmission}</span><span>👤 {c.seats}</span><span>⛽ {c.fuel}</span></p>
-                      {(c.weeklyPrice || c.monthlyPrice) && (
+                      {!c.isGeneric && c.label && c.model !== c.label && <p className="text-[11px]" style={{ color: FAINT }}>{c.model}</p>}
+                      <p className="text-[11px] mt-0.5 font-semibold" style={{ color: GOLD }}>{c.provider}</p>
+                      <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.locationLabel}</p>
+                      {specs.length > 0 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{specs.join("  ·  ")}</p>}
+                      {prices.length > 1 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{prices.join(" · ")}</p>}
+                      {c.note && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{c.note}</p>}
+                      {(c.source || c.checked) && (
                         <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>
-                          {c.weeklyPrice ? `${c.weeklyPrice} SAR/week` : ""}{c.weeklyPrice && c.monthlyPrice ? " · " : ""}{c.monthlyPrice ? `${c.monthlyPrice} SAR/month` : ""}
+                          {c.source ? `Source: ${c.source}` : ""}{c.source && c.checked ? " · " : ""}{c.checked ? `Checked: ${c.checked}` : ""} · Verify price & availability with company
                         </p>
                       )}
-                      <p className="text-[10px] mt-0.5" style={{ color: GOLD }}>{c.provider}</p>
                     </div>
                   </button>
+                  {c.gallery.length > 1 && (
+                    <div className="flex gap-1.5 mt-2 overflow-x-auto">
+                      {c.gallery.slice(0, 6).map((url, i) => (
+                        <img key={i} src={url} alt={`${c.model} photo ${i + 1}`} loading="lazy" className="w-14 h-11 rounded-md object-cover shrink-0" style={{ background: BORDER }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                      ))}
+                    </div>
+                  )}
                   {c.ownerPhone && (
-                    <a
-                      href={`https://wa.me/${c.ownerPhone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I'm interested in renting your ${c.model} listed on SayyaraDrive.`)}`}
-                      target="_blank" rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="mt-2.5 flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] font-semibold"
-                      style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}
-                    >
-                      <Bot size={12} /> Contact owner on WhatsApp
-                    </a>
+                    <div className="flex gap-2 mt-2.5">
+                      <a href={`tel:${c.ownerPhone}`} onClick={(e) => e.stopPropagation()} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>
+                        <Phone size={12} /> Call company
+                      </a>
+                      <a href={`https://wa.me/${c.ownerPhone.replace(/\D/g, "")}?text=${waText}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>
+                        <Bot size={12} /> WhatsApp
+                      </a>
+                    </div>
                   )}
                 </div>
               );
@@ -3851,12 +3920,44 @@ function CarRental({ goBack, navigate }) {
           </div>
           {chosen && (
             <>
+              <div className="rounded-2xl px-4 py-4 mt-4" style={{ background: CARD, border: `1px solid ${GOLD}` }}>
+                <p className="text-[10px] font-semibold tracking-wide" style={{ color: GOLD }}>LISTING DETAILS</p>
+                {chosen.gallery.length > 0 ? (
+                  <div className="flex gap-2 mt-2 overflow-x-auto">
+                    {chosen.gallery.slice(0, 6).map((url, i) => (
+                      <img key={i} src={url} alt={`${chosen.model} photo ${i + 1}`} loading="lazy" className="h-36 w-56 max-w-[80%] rounded-xl object-cover shrink-0" style={{ background: BORDER }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="h-24 rounded-xl mt-2 flex items-center justify-center" style={{ background: BORDER }}><Car size={30} color={GOLD} /></div>
+                )}
+                <p className="text-base font-semibold mt-3">{chosen.isGeneric ? chosen.model : (chosen.label || chosen.model)}</p>
+                {!chosen.isGeneric && chosen.label && chosen.model !== chosen.label && <p className="text-xs" style={{ color: FAINT }}>{chosen.model}</p>}
+                <p className="text-xs mt-1 font-semibold" style={{ color: GOLD }}>{chosen.provider}</p>
+                <p className="text-xs mt-0.5" style={{ color: FAINT }}>{chosen.locationLabel}</p>
+                {rentalSpecs(chosen).length > 0 && <p className="text-xs mt-1" style={{ color: FAINT }}>{rentalSpecs(chosen).join("  ·  ")}</p>}
+                <p className="text-sm font-semibold mt-2" style={{ color: rentalPriceLines(chosen).length ? TEXT : GOLD }}>
+                  {rentalPriceLines(chosen).length ? rentalPriceLines(chosen).join(" · ") : "Contact for price"}
+                </p>
+                {chosen.note && <p className="text-xs mt-1" style={{ color: FAINT }}>{chosen.note}</p>}
+                {(chosen.source || chosen.checked) && (
+                  <p className="text-[11px] mt-1" style={{ color: FAINT }}>
+                    {chosen.source ? `Source: ${chosen.source}` : ""}{chosen.source && chosen.checked ? " · " : ""}{chosen.checked ? `Checked: ${chosen.checked}` : ""} · Verify price & availability with company
+                  </p>
+                )}
+                {chosen.ownerPhone && (
+                  <div className="flex gap-2 mt-3">
+                    <a href={`tel:${chosen.ownerPhone}`} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}><Phone size={13} /> Call company</a>
+                    <a href={`https://wa.me/${chosen.ownerPhone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found ${chosen.isGeneric ? "your car rental listing" : chosen.model} from ${chosen.provider}${chosen.city ? ` in ${chosen.city}` : ""} on SayyaraDrive. Please share price and availability.`)}`} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}><Bot size={13} /> WhatsApp</a>
+                  </div>
+                )}
+              </div>
               <div className="rounded-2xl px-4 py-2 mt-4 mb-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
                 <div className="flex items-center gap-3 py-3" style={{ borderBottom: `1px solid ${BORDER}` }}><User size={14} color={GREEN} /><input value={renterName} onChange={(e) => setRenterName(e.target.value)} placeholder="Your full name" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div>
                 <div className="flex items-center gap-3 py-3"><Phone size={14} color={GOLD} /><input value={renterPhone} onChange={(e) => setRenterPhone(e.target.value)} placeholder="Your mobile number" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div>
               </div>
               <button onClick={() => canReserve && !saving && confirmReservation()} disabled={!canReserve || saving} className="w-full mt-2 rounded-full py-3 text-sm font-semibold" style={{ background: canReserve && !saving ? GOLD : BORDER, color: canReserve && !saving ? BG : "#5C736D" }}>
-                {saving ? "Reserving..." : chosen.price > 0 ? (days > 0 ? `Reserve — ${chosen.price * days} SAR total` : `Reserve — ${chosen.price} SAR/day`) : "Request reservation"}
+                {saving ? "Reserving..." : chosen.price ? (days > 0 ? `Reserve — ${chosen.price * days} SAR total` : `Reserve — ${chosen.price} SAR/day`) : "Request reservation"}
               </button>
             </>
           )}
@@ -3899,13 +4000,13 @@ function CarRental({ goBack, navigate }) {
 }
 
 /* ---------- MARKETPLACE ---------- */
-const CATEGORIES = ["All", "Cars", "Electronics", "Furniture", "Fashion", "Spare parts"];
+const CATEGORIES = ["All", "Cars", "Electronics", "Furniture", "Fashion", "Spare parts", "Other"];
 const PARTNER_PLATFORMS = [
   { name: "Haraj Cars", url: "https://haraj.com.sa", icon: Car, tag: "Most Popular", tagColor: "#F0A868", gradient: "linear-gradient(135deg, #8C4A1E, #4A2410)", description: "Saudi Arabia's largest classifieds for used cars and more." },
   { name: "Syarah", url: "https://syarah.com", icon: Key, tag: "Inspected", tagColor: "#3FD1D1", gradient: "linear-gradient(135deg, #0E6E6E, #0A3D3D)", description: "Buy & sell cars online — inspection reports included." },
-  { name: "OLX Saudi Arabia", url: "https://saudi.olx.com", icon: Tag, tag: "Free Listings", tagColor: "#E8C34A", gradient: "linear-gradient(135deg, #8C6E14, #4A3908)", description: "Free classifieds for cars, electronics & more." },
+  { name: "OLX Saudi Arabia", url: "https://saudi.olx.com", icon: Tag, tag: "Listings", tagColor: "#E8C34A", gradient: "linear-gradient(135deg, #8C6E14, #4A3908)", description: "Classified listings for cars, electronics & more." },
   { name: "Opensooq", url: "https://opensooq.com", icon: Globe, tag: "Arab Market", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #14453F, #0B2320)", description: "Arab world classifieds — cars, property, general." },
-  { name: "Motory", url: "https://motory.com", icon: Car, tag: "Verified", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Trusted verified car marketplace across KSA." },
+  { name: "Motory", url: "https://motory.com", icon: Car, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Trusted verified car marketplace across KSA." },
   { name: "CarSwitch", url: "https://ksa.carswitch.com/en", icon: CheckCircle2, tag: "Certified", tagColor: "#A78BFA", gradient: "linear-gradient(135deg, #4C3D8C, #2A2255)", description: "Certified pre-owned cars with 200-point inspections." },
 ];
 
@@ -3920,7 +4021,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("Electronics");
   const [description, setDescription] = useState("");
-  const [location, setLocation] = useState("Riyadh");
+  const [location, setLocation] = useState("");
   const [photos, setPhotos] = useState([]); // { file, previewUrl }
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -4019,7 +4120,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
       <div className="px-5">
         <div className="rounded-xl px-4 py-3 mb-4 flex items-center gap-3" style={{ background: "rgba(217,166,83,0.1)", border: `1px solid ${BORDER}` }}>
           <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-            {store.logo_url ? <img src={store.logo_url} alt="" className="w-full h-full object-cover" /> : <ShoppingBag size={15} color={FAINT} />}
+            {store.logo_url ? <img loading="lazy" decoding="async" src={store.logo_url} alt="" className="w-full h-full object-cover" /> : <ShoppingBag size={15} color={FAINT} />}
           </div>
           <p className="text-xs flex-1" style={{ color: MUTE }}>Posting as <span style={{ color: GOLD, fontWeight: 600 }}>{store.store_name}</span></p>
           <button onClick={() => navigate("store_dashboard")} className="text-[10px] font-semibold shrink-0" style={{ color: GOLD }}>Dashboard →</button>
@@ -4029,7 +4130,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
         <div className="grid grid-cols-3 gap-2 mb-4">
           {photos.map((p, i) => (
             <div key={i} className="relative aspect-square rounded-xl overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-              <img src={p.previewUrl} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={p.previewUrl} alt="" className="w-full h-full object-cover" />
               <button onClick={() => removePhoto(i)} className="absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "rgba(7,14,31,0.75)" }}>
                 <X size={11} color="#fff" />
               </button>
@@ -4051,7 +4152,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (e.g. iPhone 15 Pro, 256GB)" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
           <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            <DollarSign size={14} color={GOLD} />
+            <Wallet size={14} color={GOLD} />
             <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Price (SAR)" inputMode="numeric" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
           <div className="rounded-xl px-4 py-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
@@ -4195,7 +4296,7 @@ function StoreRegister({ goBack, navigate, onLoggedIn }) {
         <p className="text-xs mb-2 font-semibold" style={{ color: GREEN }}>STORE LOGO (REQUIRED)</p>
         <div className="flex items-center gap-3 mb-5">
           <button onClick={() => logoInputRef.current?.click()} className="w-20 h-20 rounded-2xl overflow-hidden flex items-center justify-center shrink-0" style={{ background: CARD, border: `1px dashed ${logoPreview ? GOLD : BORDER}` }}>
-            {logoPreview ? <img src={logoPreview} alt="Logo" className="w-full h-full object-cover" /> : <ImageIcon size={22} color={FAINT} />}
+            {logoPreview ? <img loading="lazy" decoding="async" src={logoPreview} alt="Logo" className="w-full h-full object-cover" /> : <ImageIcon size={22} color={FAINT} />}
           </button>
           <div>
             <button onClick={() => logoInputRef.current?.click()} className="text-xs font-semibold" style={{ color: GOLD }}>{logoPreview ? "Change logo" : "Upload logo"}</button>
@@ -4334,7 +4435,7 @@ function StoreDashboard({ goBack, navigate, currentStore, onLogout }) {
       <div className="px-5">
         <div className="rounded-2xl px-4 py-4 mb-5 flex items-center gap-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
           <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-            {store.logo_url ? <img src={store.logo_url} alt={store.store_name} className="w-full h-full object-cover" /> : <ShoppingBag size={20} color={FAINT} />}
+            {store.logo_url ? <img loading="lazy" decoding="async" src={store.logo_url} alt={store.store_name} className="w-full h-full object-cover" /> : <ShoppingBag size={20} color={FAINT} />}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate">{store.store_name}</p>
@@ -4362,7 +4463,7 @@ function StoreDashboard({ goBack, navigate, currentStore, onLogout }) {
               <div className="flex flex-col gap-2 pb-6">
                 {items.map((it) => (
                   <div key={it.id} className="rounded-xl px-4 py-3 flex items-center gap-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-                    <img src={it.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600"} alt={it.title} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" src={it.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600"} alt={it.title} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold truncate">{it.title}</p>
                       <p className="text-[11px]" style={{ color: GOLD }}>{it.price} SAR · <span style={{ color: FAINT }}>{it.status}</span></p>
@@ -4611,7 +4712,7 @@ function AdminEarningsToggle({ goBack }) {
             </span>
           </div>
           <p className="text-[12px] leading-relaxed mb-4" style={{ color: MUTE }}>
-            When this is off, checkout only offers <b>Cash</b> — the app is completely free, exactly as it is today. Turning this on unlocks the Card, Apple Pay, and STC Pay options across every checkout screen platform-wide.
+            When this is off, checkout only offers <b>Cash</b> — payments stay cash-only for now. Turning this on unlocks the Card, Apple Pay, and STC Pay options across every checkout screen platform-wide.
           </p>
           <div className="flex items-start gap-2.5 rounded-xl px-4 py-3 mb-4" style={{ background: "rgba(217,166,83,0.10)", border: `1px solid rgba(217,166,83,0.3)` }}>
             <Info size={14} color={GOLD} className="shrink-0 mt-0.5" />
@@ -4795,7 +4896,7 @@ function BusinessDashboard({ goBack, navigate, currentBusiness, onLogout }) {
       <div className="px-5">
         <div className="rounded-2xl px-4 py-4 mb-5 flex items-center gap-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
           <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-            {profile.logo_url ? <img src={profile.logo_url} alt="" className="w-full h-full object-cover" /> : (isRestaurant ? <UtensilsCrossed size={20} color={FAINT} /> : <Truck size={20} color={FAINT} />)}
+            {profile.logo_url ? <img loading="lazy" decoding="async" src={profile.logo_url} alt="" className="w-full h-full object-cover" /> : (isRestaurant ? <UtensilsCrossed size={20} color={FAINT} /> : <Truck size={20} color={FAINT} />)}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate">{profile[nameField]}</p>
@@ -4818,7 +4919,7 @@ function BusinessDashboard({ goBack, navigate, currentBusiness, onLogout }) {
                 {menuItems.map((m) => (
                   <div key={m.id} className="rounded-xl px-4 py-3 flex items-center gap-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
                     {m.photo_url ? (
-                      <img src={m.photo_url} alt={m.name} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                      <img loading="lazy" decoding="async" src={m.photo_url} alt={m.name} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     ) : (
                       <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ background: BORDER }}><UtensilsCrossed size={16} color={FAINT} /></div>
                     )}
@@ -4891,7 +4992,7 @@ function BusinessDashboard({ goBack, navigate, currentBusiness, onLogout }) {
                     {cargoVehicles.map((v) => (
                       <div key={v.id} className="rounded-xl px-4 py-3 flex items-center gap-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
                         {v.photo_urls?.[0] ? (
-                          <img src={v.photo_urls[0]} alt={v.plate_number} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                          <img loading="lazy" decoding="async" src={v.photo_urls[0]} alt={v.plate_number} className="w-12 h-12 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                         ) : (
                           <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ background: BORDER }}><Truck size={16} color={FAINT} /></div>
                         )}
@@ -5050,7 +5151,7 @@ function MenuItemFormModal({ restaurantId, item, onClose, onSaved }) {
 
         <div className="flex items-center gap-3 mb-4">
           <button onClick={() => photoInputRef.current?.click()} className="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center shrink-0" style={{ background: BG, border: `1px dashed ${BORDER}` }}>
-            {photoPreview ? <img src={photoPreview} alt="" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
+            {photoPreview ? <img loading="lazy" decoding="async" src={photoPreview} alt="" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
           </button>
           <button onClick={() => photoInputRef.current?.click()} className="text-xs font-semibold" style={{ color: GOLD }}>{photoPreview ? "Change photo" : "Add photo"}</button>
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoSelected} />
@@ -5148,7 +5249,7 @@ function CargoVehicleFormModal({ logisticsCompanyId, vehicle, onClose, onSaved }
 
         <div className="flex items-center gap-3 mb-4">
           <button onClick={() => photoInputRef.current?.click()} className="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center shrink-0" style={{ background: BG, border: `1px dashed ${BORDER}` }}>
-            {photoPreview ? <img src={photoPreview} alt="" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
+            {photoPreview ? <img loading="lazy" decoding="async" src={photoPreview} alt="" className="w-full h-full object-cover" /> : <ImageIcon size={18} color={FAINT} />}
           </button>
           <button onClick={() => photoInputRef.current?.click()} className="text-xs font-semibold" style={{ color: GOLD }}>{photoPreview ? "Change photo" : "Add photo"}</button>
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoSelected} />
@@ -5323,7 +5424,7 @@ function RegisteredStoresList({ navigate }) {
           {stores.map((s) => (
             <button key={s.id} onClick={() => setOpenStore(s)} className="w-full text-left flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-                {s.logo_url ? <img src={s.logo_url} alt={s.store_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <ShoppingBag size={16} color={FAINT} />}
+                {s.logo_url ? <img loading="lazy" decoding="async" src={s.logo_url} alt={s.store_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <ShoppingBag size={16} color={FAINT} />}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold truncate">{s.store_name}</p>
@@ -5484,7 +5585,7 @@ function StoreProfileModal({ store, onClose }) {
       <div className="px-5" style={{ paddingBottom: cartCount > 0 ? 90 : 32 }}>
         <div className="flex items-center gap-3 mb-4">
           <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            {store.logo_url ? <img src={store.logo_url} alt={store.store_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <ShoppingBag size={22} color={FAINT} />}
+            {store.logo_url ? <img loading="lazy" decoding="async" src={store.logo_url} alt={store.store_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <ShoppingBag size={22} color={FAINT} />}
           </div>
           <div>
             <p className="text-base font-semibold">{store.store_name}</p>
@@ -5544,7 +5645,7 @@ function StoreProfileModal({ store, onClose }) {
                   const qty = cart[item.id] || 0;
                   return (
                     <div key={item.id} className="rounded-xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-                      <img src={item.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600"} alt={item.title} className="w-full h-24 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                      <img loading="lazy" decoding="async" src={item.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600"} alt={item.title} className="w-full h-24 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                       <div className="p-2.5">
                         <p className="text-xs font-semibold truncate">{item.title}</p>
                         <p className="text-xs mt-0.5" style={{ color: GOLD }}>{item.price} SAR</p>
@@ -5605,17 +5706,19 @@ function Marketplace({ goBack, navigate }) {
       if (data) {
         setDbListings(data.map((r) => ({
           id: `db-${r.id}`,
-          title: r.title,
-          price: r.price || 0,
-          category: r.category || "Cars",
-          location: r.location || "Riyadh",
+          title: r.title || "Listing",
+          price: Number(r.price) > 0 ? Number(r.price) : null,
+          category: r.category || "Other",
+          location: cleanListingText(r.location) || "Saudi Arabia — contact seller for city",
+          description: cleanListingText(r.description),
+          sourceUrl: r.source_url || r.external_url || r.website || firstUrlIn(r.description),
           tag: r.tag || null,
           condition: r.condition || null,
           year: r.year || null,
           km: r.km || null,
-          seller: r.seller_name || "Individual seller",
+          seller: cleanListingText(r.seller_name) || "Seller — contact for details",
           phone: r.seller_phone || null,
-          img: r.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600",
+          img: r.image_url || (Array.isArray(r.image_urls) ? r.image_urls[0] : null) || null,
           photoCount: Array.isArray(r.image_urls) ? r.image_urls.length : 0,
           storeId: r.store_id || null,
         })));
@@ -5625,11 +5728,11 @@ function Marketplace({ goBack, navigate }) {
   }, []);
 
   const allListings = dbListings;
-  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && l.title.toLowerCase().includes(query.toLowerCase()));
+  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && [l.title,l.seller,l.location,l.category,l.description].join(" ").toLowerCase().includes(query.toLowerCase()));
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
-        <img src="https://images.pexels.com/photos/3786091/pexels-photo-3786091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Marketplace" className="absolute inset-0 w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/3786091/pexels-photo-3786091.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Marketplace" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${BG} 0%, rgba(7,14,31,0.85) 45%, rgba(7,14,31,0.25) 100%)` }} />
         <div className="relative px-5 pt-6">
           <div className="flex items-center justify-between mb-5">
@@ -5638,9 +5741,9 @@ function Marketplace({ goBack, navigate }) {
             </button>
           </div>
           <h1 className="text-[26px] font-bold text-white leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Buy. <span style={{ color: GOLD }}>Sell.</span> Discover.
+            Marketplace <span style={{ color: GOLD }}>listings.</span>
           </h1>
-          <p className="text-xs mt-1.5 max-w-[260px] leading-snug" style={{ color: "rgba(255,255,255,0.75)" }}>Find great deals on cars, electronics, furniture and more.</p>
+          <p className="text-xs mt-1.5 max-w-[260px] leading-snug" style={{ color: "rgba(255,255,255,0.75)" }}>Browse cars, electronics, furniture and more. Shopping checkout coming soon — contact the seller directly.</p>
         </div>
       </div>
 
@@ -5658,7 +5761,7 @@ function Marketplace({ goBack, navigate }) {
           <ShoppingBag size={12} /> Registered Stores
         </button>
         <button onClick={() => setView("platforms")} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold" style={{ background: view === "platforms" ? GOLD : CARD, color: view === "platforms" ? BG : MUTE, border: view === "platforms" ? "none" : `1px solid ${BORDER}` }}>
-          <Globe size={12} /> Partner Platforms
+          <Globe size={12} /> External Marketplaces
         </button>
       </div>
 
@@ -5688,7 +5791,7 @@ function Marketplace({ goBack, navigate }) {
             {filtered.map((l) => (
               <div key={l.id} onClick={() => l.storeId && openStore(l.storeId)} className="rounded-2xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}`, cursor: l.storeId ? "pointer" : "default" }}>
                 <div className="h-36 relative" style={{ background: BORDER }}>
-                  <img src={l.img} alt={l.title} loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                  {l.img ? <img src={l.img} alt={l.title} loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <div className="w-full h-full flex items-center justify-center"><ShoppingBag size={28} color={GOLD} /></div>}
                   {l.tag && <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-semibold flex items-center gap-1" style={{ background: GOLD, color: BG }}><Star size={9} /> {l.tag}</span>}
                   {l.condition && <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.85)", color: "#fff" }}>{l.condition}</span>}
                   {l.photoCount > 1 && (
@@ -5704,7 +5807,9 @@ function Marketplace({ goBack, navigate }) {
                 </div>
                 <div className="p-3.5">
                   <p className="text-sm font-semibold leading-tight">{l.title}</p>
-                  <p className="text-[11px] mt-1 flex items-center gap-1" style={{ color: FAINT }}><MapPin size={10} /> {l.location} · {l.seller}</p>
+                  <p className="text-[11px] mt-1" style={{ color: MUTE }}>📍 {l.location}</p>
+                  <p className="text-[11px] mt-0.5 font-semibold" style={{ color: GOLD }}>{l.seller} · {l.category}</p>
+                  {l.description && <p className="text-[11px] mt-1" style={{ color: FAINT }}>{l.description.slice(0, 110)}{l.description.length > 110 ? "…" : ""}</p>}
 
                   {(l.year || l.km) && (
                     <div className="flex gap-2 mt-2.5">
@@ -5713,7 +5818,7 @@ function Marketplace({ goBack, navigate }) {
                     </div>
                   )}
 
-                  <p className="text-base font-semibold mt-2.5 flex items-center gap-1" style={{ color: GOLD }}><Tag size={13} /> {l.price.toLocaleString()} SAR</p>
+                  <p className="text-base font-semibold mt-2.5 flex items-center gap-1" style={{ color: GOLD }}><Tag size={13} /> {l.price ? `${l.price.toLocaleString("en-SA", { maximumFractionDigits: 2 })} SAR` : "Contact for price"}</p>
 
                   {l.phone && (
                     <div className="flex items-center gap-1.5 mt-2 text-xs" style={{ color: MUTE }}>
@@ -5722,13 +5827,13 @@ function Marketplace({ goBack, navigate }) {
                   )}
 
                   <div className="flex gap-2 mt-3">
-                    <button
-                      onClick={(e) => { e.stopPropagation(); setContactListing(l); }}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold"
-                      style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}
-                    >
+                    {l.phone ? (
+                    <a href={`https://wa.me/${String(l.phone).replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>
                       <MessageCircle size={13} /> Contact Seller
-                    </button>
+                    </a>) : l.sourceUrl ? (
+                    <a href={l.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="flex-1 flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>View at source</a>
+                    ) : (
+                    <span className="flex-1 flex items-center justify-center rounded-full py-2.5 text-xs font-semibold" style={{ background: CARD, border: `1px dashed ${BORDER}`, color: FAINT }}>Shopping coming soon</span>)}
                     <button
                       onClick={(e) => { e.stopPropagation(); setReportListing(l); }}
                       aria-label="Report listing"
@@ -5741,6 +5846,7 @@ function Marketplace({ goBack, navigate }) {
                 </div>
               </div>
             ))}
+            {filtered.length === 0 && <p className="text-sm text-center py-8" style={{ color: FAINT }}>No listings match your search.</p>}
           </div>
         </>
       )}
@@ -5770,8 +5876,8 @@ function Marketplace({ goBack, navigate }) {
 
       {view === "platforms" && (
         <div className="px-5">
-          <h2 className="text-lg font-bold text-center" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Partner Platforms</h2>
-          <p className="text-xs text-center mt-1.5 mb-5" style={{ color: MUTE }}>Browse the biggest buy & sell sites in KSA.</p>
+          <h2 className="text-lg font-bold text-center" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>External Marketplaces</h2>
+          <p className="text-xs text-center mt-1.5 mb-5" style={{ color: MUTE }}>External sites are not partners of SayyaraDrive. Verify listings and prices there.</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {PARTNER_PLATFORMS.map((s) => {
               const Icon = s.icon;
@@ -5802,175 +5908,15 @@ function Marketplace({ goBack, navigate }) {
   );
 }
 
-/* ---------- FOOD DELIVERY ---------- */
-const RESTAURANTS = [
-  { id: 1, name: "Najd Kitchen", cuisine: "Arabic", rating: 4.7, eta: "25-35 min", city: "Riyadh", hours: "10:00–23:59", foodCategory: "rice", galleryUrls: ["https://images.pexels.com/photos/17650198/pexels-photo-17650198.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 2, name: "Burger Point", cuisine: "Fast food", rating: 4.4, eta: "15-25 min", city: "Riyadh", hours: "11:00–02:00", foodCategory: "burger", galleryUrls: ["https://images.pexels.com/photos/27703379/pexels-photo-27703379.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 3, name: "Green Bowl", cuisine: "Healthy", rating: 4.8, eta: "20-30 min", city: "Jeddah", hours: "09:00–22:00", foodCategory: "rice", galleryUrls: ["https://images.pexels.com/photos/17597408/pexels-photo-17597408.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 4, name: "Sweet Dates", cuisine: "Desserts", rating: 4.6, eta: "20-30 min", city: "Dammam", hours: "12:00–00:00", foodCategory: "dessert", galleryUrls: ["https://images.pexels.com/photos/15526782/pexels-photo-15526782.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 5, name: "Qahwa House", cuisine: "Cafe", rating: 4.5, eta: "10-20 min", city: "Riyadh", hours: "07:00–23:00", foodCategory: "dessert", galleryUrls: ["https://images.pexels.com/photos/6867/beverage-cappuccino-coffee-drink.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 6, name: "Al Baik Express", cuisine: "Fast food", rating: 4.9, eta: "15-20 min", city: "Jeddah", hours: "10:00–01:00", foodCategory: "butter-chicken", galleryUrls: ["https://images.pexels.com/photos/31596401/pexels-photo-31596401.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 7, name: "Mandi House", cuisine: "Arabic", rating: 4.7, eta: "30-40 min", city: "Makkah", hours: "11:00–23:00", foodCategory: "rice", galleryUrls: ["https://images.pexels.com/photos/37417607/pexels-photo-37417607.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 8, name: "Pasta Bella", cuisine: "Italian", rating: 4.6, eta: "25-35 min", city: "Riyadh", hours: "12:00–23:59", foodCategory: "pasta", galleryUrls: ["https://images.pexels.com/photos/34636452/pexels-photo-34636452.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-  { id: 9, name: "Sushi Zen", cuisine: "Japanese", rating: 4.8, eta: "20-30 min", city: "Dammam", hours: "13:00–23:00", foodCategory: "rice", galleryUrls: ["https://images.pexels.com/photos/2098134/pexels-photo-2098134.jpeg?auto=compress&cs=tinysrgb&w=900"] },
-];
-const MENU = {
-  1: [
-    { id: "m1", category: "Grilled Chicken", name: "Half Grilled Chicken", desc: "Marinated overnight and flame-grilled", price: 28 },
-    { id: "m2", category: "Grilled Chicken", name: "Full Grilled Chicken", desc: "Whole chicken with garlic sauce", price: 52 },
-    { id: "m3", category: "Grilled Chicken", name: "Chicken Tikka", desc: "Skewered chicken with spices", price: 32 },
-    { id: "m4", category: "Rice & Mandi", name: "Kabsa Chicken", desc: "Spiced rice with tender chicken", price: 42 },
-    { id: "m5", category: "Rice & Mandi", name: "Mandi Lamb", desc: "Slow-cooked lamb over saffron rice", price: 58 },
-    { id: "m6", category: "BBQ Platters", name: "Mixed Grill Platter", desc: "Chicken, kebab, and kofta for 2", price: 75 },
-    { id: "m1-7", category: "BBQ Platters", name: "Lamb Kofta Skewers", desc: "Grilled minced lamb skewers with herbs", price: 40 },
-    { id: "m1-8", category: "Starters", name: "Hummus Plate", desc: "Creamy hummus with olive oil and pita", price: 16 },
-    { id: "m1-9", category: "Starters", name: "Fattoush Salad", desc: "Fresh greens with toasted bread and sumac", price: 18 },
-    { id: "m1-10", category: "Drinks", name: "Saudi Champagne", desc: "Apple, mint, and soda mocktail", price: 12 },
-    { id: "m1-11", category: "Desserts", name: "Basbousa", desc: "Sweet semolina cake with syrup", price: 14 },
-  ],
-  2: [
-    { id: "m7", category: "Burgers", name: "Classic Beef Burger", desc: "Beef patty, cheddar, house sauce", price: 28 },
-    { id: "m8", category: "Burgers", name: "Chicken Crispy Burger", desc: "Crispy fried chicken, pickles, mayo", price: 26 },
-    { id: "m9", category: "Burgers", name: "Double Smash Burger", desc: "Two smashed patties, double cheese", price: 36 },
-    { id: "m10", category: "Sides", name: "Fries", desc: "Crispy golden fries", price: 12 },
-    { id: "m11", category: "Sides", name: "Onion Rings", desc: "Crunchy battered onion rings", price: 14 },
-    { id: "m2-12", category: "Burgers", name: "Mushroom Swiss Burger", desc: "Sauteed mushrooms, swiss cheese", price: 34 },
-    { id: "m2-13", category: "Burgers", name: "BBQ Bacon Burger", desc: "Smoky BBQ sauce, crispy beef bacon", price: 38 },
-    { id: "m2-14", category: "Sides", name: "Loaded Fries", desc: "Fries topped with cheese sauce and jalapenos", price: 20 },
-    { id: "m2-15", category: "Sides", name: "Coleslaw", desc: "Creamy shredded cabbage salad", price: 10 },
-    { id: "m2-16", category: "Drinks", name: "Milkshake", desc: "Vanilla, chocolate, or strawberry", price: 16 },
-    { id: "m2-17", category: "Drinks", name: "Soft Drink", desc: "Chilled can, various flavors", price: 6 },
-  ],
-  3: [
-    { id: "m12", category: "Bowls", name: "Grilled Chicken Bowl", desc: "Grilled chicken, greens, tahini dressing", price: 34 },
-    { id: "m13", category: "Bowls", name: "Quinoa Salad", desc: "Quinoa, roasted veg, lemon dressing", price: 30 },
-    { id: "m14", category: "Bowls", name: "Falafel Bowl", desc: "Crispy falafel, hummus, pickled veg", price: 28 },
-    { id: "m15", category: "Juices", name: "Fresh Orange Juice", desc: "Cold-pressed, no sugar added", price: 14 },
-    { id: "m3-18", category: "Bowls", name: "Salmon Poke Bowl", desc: "Fresh salmon, avocado, edamame, rice", price: 44 },
-    { id: "m3-19", category: "Bowls", name: "Mediterranean Bowl", desc: "Grilled halloumi, olives, tabbouleh", price: 32 },
-    { id: "m3-20", category: "Salads", name: "Caesar Salad", desc: "Romaine, parmesan, grilled chicken", price: 30 },
-    { id: "m3-21", category: "Salads", name: "Greek Salad", desc: "Feta, cucumber, tomato, olives", price: 26 },
-    { id: "m3-22", category: "Juices", name: "Green Detox Juice", desc: "Kale, apple, celery, lemon", price: 16 },
-    { id: "m3-23", category: "Snacks", name: "Protein Energy Balls (3pc)", desc: "Dates, oats, and nut butter", price: 12 },
-  ],
-  4: [
-    { id: "m16", category: "Desserts", name: "Kunafa Slice", desc: "Crispy kunafa with sweet cheese", price: 18 },
-    { id: "m17", category: "Desserts", name: "Date Cake", desc: "Moist cake with Saudi dates", price: 15 },
-    { id: "m18", category: "Desserts", name: "Umm Ali", desc: "Warm bread pudding with nuts", price: 20 },
-    { id: "m4-24", category: "Desserts", name: "Baklava Box (6pc)", desc: "Layered pastry with pistachios and honey", price: 25 },
-    { id: "m4-25", category: "Desserts", name: "Chocolate Lava Cake", desc: "Warm cake with molten chocolate center", price: 22 },
-    { id: "m4-26", category: "Desserts", name: "Cheesecake Slice", desc: "Classic New York style cheesecake", price: 19 },
-    { id: "m4-27", category: "Date Treats", name: "Stuffed Dates (8pc)", desc: "Dates filled with almonds and cream cheese", price: 24 },
-    { id: "m4-28", category: "Date Treats", name: "Date Maamoul (6pc)", desc: "Traditional date-filled cookies", price: 20 },
-    { id: "m4-29", category: "Drinks", name: "Arabic Coffee", desc: "Traditional qahwa with cardamom", price: 10 },
-    { id: "m4-30", category: "Drinks", name: "Saffron Milk", desc: "Warm milk infused with saffron and rose", price: 14 },
-  ],
-  5: [
-    { id: "m19", category: "Hot Drinks", name: "Arabic Coffee (pot)", desc: "Traditional qahwa with cardamom", price: 20 },
-    { id: "m20", category: "Hot Drinks", name: "Cardamom Latte", desc: "Espresso, steamed milk, cardamom", price: 16 },
-    { id: "m21", category: "Cold Drinks", name: "Iced Karak", desc: "Chilled spiced milk tea", price: 15 },
-    { id: "m5-31", category: "Hot Drinks", name: "Turkish Coffee", desc: "Rich and strong, served with dates", price: 14 },
-    { id: "m5-32", category: "Hot Drinks", name: "Spanish Latte", desc: "Sweetened condensed milk espresso", price: 17 },
-    { id: "m5-33", category: "Cold Drinks", name: "Iced Spanish Latte", desc: "Chilled sweet espresso with milk", price: 18 },
-    { id: "m5-34", category: "Cold Drinks", name: "Mango Smoothie", desc: "Fresh mango blended with yogurt", price: 20 },
-    { id: "m5-35", category: "Pastries", name: "Croissant", desc: "Buttery, flaky, freshly baked", price: 10 },
-    { id: "m5-36", category: "Pastries", name: "Cheese Manakish", desc: "Warm flatbread with melted cheese", price: 14 },
-    { id: "m5-37", category: "Pastries", name: "Chocolate Muffin", desc: "Rich double chocolate chip muffin", price: 12 },
-  ],
-  6: [
-    { id: "m22", category: "Fried Chicken", name: "Broasted Chicken Meal", desc: "3pc broasted chicken with rice", price: 24 },
-    { id: "m23", category: "Fried Chicken", name: "Chicken Strips (5pc)", desc: "Crispy strips with dipping sauce", price: 22 },
-    { id: "m24", category: "Extras", name: "Garlic Sauce Extra", desc: "Signature garlic dip", price: 5 },
-    { id: "m6-38", category: "Fried Chicken", name: "9pc Family Bucket", desc: "9 pieces of broasted chicken", price: 65 },
-    { id: "m6-39", category: "Fried Chicken", name: "Spicy Chicken Sandwich", desc: "Crispy spicy fillet, pickles, mayo", price: 20 },
-    { id: "m6-40", category: "Sides", name: "Mashed Potatoes", desc: "Creamy potatoes with gravy", price: 12 },
-    { id: "m6-41", category: "Sides", name: "Coleslaw Cup", desc: "Fresh and creamy side salad", price: 8 },
-    { id: "m6-42", category: "Sides", name: "Dinner Roll (2pc)", desc: "Soft warm bread rolls", price: 6 },
-    { id: "m6-43", category: "Extras", name: "Ketchup Packets", desc: "Pack of 5", price: 2 },
-    { id: "m6-44", category: "Drinks", name: "Soft Drink (Large)", desc: "Chilled fountain drink", price: 8 },
-  ],
-  7: [
-    { id: "m25", category: "Mandi", name: "Mandi Chicken", desc: "Slow-smoked chicken over rice", price: 45 },
-    { id: "m26", category: "Mandi", name: "Mandi Lamb (large)", desc: "Full lamb shoulder, serves 3", price: 78 },
-    { id: "m27", category: "Sides", name: "Saudi Salad", desc: "Fresh tomato, cucumber, onion", price: 10 },
-    { id: "m7-45", category: "Mandi", name: "Mandi Camel Meat", desc: "Traditional slow-cooked camel meat over rice", price: 85 },
-    { id: "m7-46", category: "Mandi", name: "Mandi Mixed (Chicken & Lamb)", desc: "Combo platter for sharing", price: 68 },
-    { id: "m7-47", category: "Sides", name: "Grilled Vegetables", desc: "Seasonal vegetables charred over open flame", price: 16 },
-    { id: "m7-48", category: "Sides", name: "White Rice", desc: "Plain steamed basmati rice", price: 8 },
-    { id: "m7-49", category: "Soups", name: "Lentil Soup", desc: "Traditional Saudi red lentil soup", price: 12 },
-    { id: "m7-50", category: "Drinks", name: "Laban", desc: "Chilled savory yogurt drink", price: 8 },
-    { id: "m7-51", category: "Desserts", name: "Luqaimat (8pc)", desc: "Sweet fried dumplings with date syrup", price: 16 },
-  ],
-  8: [
-    { id: "m28", category: "Pasta", name: "Spaghetti Bolognese", desc: "Slow-cooked beef ragu", price: 38 },
-    { id: "m29", category: "Pasta", name: "Fettuccine Alfredo", desc: "Creamy parmesan sauce", price: 42 },
-    { id: "m30", category: "Pasta", name: "Penne Arrabbiata", desc: "Spicy tomato and garlic", price: 34 },
-    { id: "m8-52", category: "Pasta", name: "Lasagna", desc: "Layered pasta with beef and bechamel", price: 45 },
-    { id: "m8-53", category: "Pasta", name: "Carbonara", desc: "Creamy egg sauce with beef bacon", price: 40 },
-    { id: "m8-54", category: "Pizza", name: "Margherita Pizza", desc: "Tomato, mozzarella, fresh basil", price: 36 },
-    { id: "m8-55", category: "Pizza", name: "Pepperoni Pizza", desc: "Classic pepperoni with mozzarella", price: 40 },
-    { id: "m8-56", category: "Starters", name: "Garlic Bread", desc: "Toasted bread with garlic butter", price: 14 },
-    { id: "m8-57", category: "Starters", name: "Bruschetta", desc: "Toasted bread with tomato and basil", price: 18 },
-    { id: "m8-58", category: "Desserts", name: "Tiramisu", desc: "Classic Italian coffee-flavored dessert", price: 22 },
-  ],
-  9: [
-    { id: "m31", category: "Sushi", name: "Salmon Sushi Set", desc: "8pc fresh salmon nigiri & rolls", price: 55 },
-    { id: "m32", category: "Sushi", name: "California Roll (8pc)", desc: "Crab, avocado, cucumber", price: 32 },
-    { id: "m33", category: "Sushi", name: "Spicy Tuna Roll (8pc)", desc: "Tuna, spicy mayo, sesame", price: 36 },
-    { id: "m9-59", category: "Sushi", name: "Dragon Roll (8pc)", desc: "Eel, avocado, cucumber, eel sauce", price: 48 },
-    { id: "m9-60", category: "Sushi", name: "Rainbow Roll (8pc)", desc: "Assorted fish over California roll", price: 52 },
-    { id: "m9-61", category: "Starters", name: "Edamame", desc: "Steamed soybeans with sea salt", price: 14 },
-    { id: "m9-62", category: "Starters", name: "Gyoza (6pc)", desc: "Pan-fried chicken dumplings", price: 22 },
-    { id: "m9-63", category: "Soups", name: "Miso Soup", desc: "Traditional Japanese soybean soup", price: 10 },
-    { id: "m9-64", category: "Mains", name: "Chicken Teriyaki", desc: "Grilled chicken with teriyaki glaze and rice", price: 38 },
-    { id: "m9-65", category: "Drinks", name: "Japanese Green Tea", desc: "Hot or iced sencha tea", price: 10 },
-  ],
-};
-
-/* Generates a reasonable default menu for restaurants that don't have a hand-built one yet (e.g. newly added in Admin) */
-function getMenuForRestaurant(restaurant) {
-  if (!restaurant) return [];
-  if (MENU[restaurant.id]) return MENU[restaurant.id];
-  const cat = restaurant.foodCategory || "rice";
-  const base = [
-    { id: `${restaurant.id}-1`, category: "Chef's Picks", name: "House Special", desc: "Our most popular dish, chef's recommendation", price: 35 },
-    { id: `${restaurant.id}-2`, category: "Chef's Picks", name: "Signature Platter", desc: "A generous sharing platter for 2", price: 60 },
-    { id: `${restaurant.id}-3`, category: "Mains", name: `${restaurant.cuisine || "House"} Classic`, desc: "A well-loved classic done right", price: 28 },
-    { id: `${restaurant.id}-4`, category: "Mains", name: "Chef's Choice Platter", desc: "Rotating seasonal selection", price: 32 },
-    { id: `${restaurant.id}-5`, category: "Mains", name: "Grilled Special", desc: "Charcoal-grilled house favorite", price: 34 },
-    { id: `${restaurant.id}-6`, category: "Sides", name: "Side of the Day", desc: "Ask your driver what's fresh today", price: 12 },
-    { id: `${restaurant.id}-7`, category: "Sides", name: "Fresh Salad", desc: "Seasonal greens with house dressing", price: 15 },
-    { id: `${restaurant.id}-8`, category: "Starters", name: "Soup of the Day", desc: "Warm and comforting, changes daily", price: 14 },
-    { id: `${restaurant.id}-9`, category: "Desserts", name: "Dessert of the Day", desc: "A sweet finish to your meal", price: 16 },
-    { id: `${restaurant.id}-10`, category: "Drinks", name: "Soft Drink", desc: "Chilled can, various flavors", price: 6 },
-  ];
-  return base;
-}
-
+/* ---------- FOOD LISTINGS (database only; no demo restaurants or menus) ---------- */
 /* ---------- FOOD PHOTO (real, category-matched images from a live food-photo API) ---------- */
-function FoodPhoto({ category, alt, className, style }) {
-  const [src, setSrc] = useState(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    setSrc(null);
-    setFailed(false);
-    fetch(`https://foodish-api.com/api/images/${category}`)
-      .then((res) => res.json())
-      .then((data) => { if (!cancelled && data?.image) setSrc(data.image); else if (!cancelled) setFailed(true); })
-      .catch(() => { if (!cancelled) setFailed(true); });
-    return () => { cancelled = true; };
-  }, [category]);
-
-  if (failed || !src) {
-    return (
-      <div className={className} style={{ ...style, background: BORDER, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <UtensilsCrossed size={18} color={FAINT} />
-      </div>
-    );
-  }
-  return <img src={src} alt={alt} className={className} style={style} />;
+function FoodPhoto({ category, className, style, label }) {
+  return (
+    <div className={className} style={{ ...style, background: BORDER, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 4 }}>
+      <UtensilsCrossed size={22} color={GOLD} />
+      {label && <span className="text-[10px] font-semibold" style={{ color: MUTE }}>{label}</span>}
+    </div>
+  );
 }
 
 function FoodDelivery({ goBack, navigate }) {
@@ -5996,12 +5942,15 @@ function FoodDelivery({ goBack, navigate }) {
           id: `db-${r.id}`,
           dbId: r.id,
           name: r.name,
-          cuisine: r.cuisine || "Restaurant",
-          rating: r.rating || 4.5,
-          eta: r.eta || "20-30 min",
-          city: r.city || "Riyadh",
-          hours: r.hours || "10:00–23:00",
-          foodCategory: r.food_category || "rice",
+          cuisine: r.cuisine || "Food listing",
+          phone: r.owner_phone || null,
+          email: r.email || null,
+          website: r.website || r.website_url || r.source_url || null,
+          rating: r.rating || null,
+          eta: r.eta || null,
+          city: r.city || "Saudi Arabia",
+          hours: r.hours || null,
+          foodCategory: r.food_category || "food",
           logoUrl: r.logo_url || null,
           galleryUrls: Array.isArray(r.gallery_urls) ? r.gallery_urls : [],
           lat: r.lat || null,
@@ -6014,7 +5963,7 @@ function FoodDelivery({ goBack, navigate }) {
     loadRestaurants();
   }, []);
 
-  const allRestaurants = [...dbRestaurants, ...RESTAURANTS];
+  const allRestaurants = dbRestaurants;
   const [realMenu, setRealMenu] = useState([]);
   const [menuLoading, setMenuLoading] = useState(false);
   useEffect(() => {
@@ -6033,7 +5982,7 @@ function FoodDelivery({ goBack, navigate }) {
   }, [openRestaurant?.id]);
   function addItem(item) { setCart((c) => ({ ...c, [item.id]: (c[item.id] || 0) + 1 })); }
   function removeItem(item) { setCart((c) => { const n = { ...c }; if (n[item.id] > 1) n[item.id]--; else delete n[item.id]; return n; }); }
-  const menu = openRestaurant?.isReal ? realMenu : getMenuForRestaurant(openRestaurant);
+  const menu = realMenu;
   const menuByCategory = menu.reduce((acc, m) => { (acc[m.category] = acc[m.category] || []).push(m); return acc; }, {});
   const cartItems = menu.filter((m) => cart[m.id]);
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
@@ -6041,12 +5990,14 @@ function FoodDelivery({ goBack, navigate }) {
   const cityOptions = ["All Cities", ...Array.from(new Set(allRestaurants.map((r) => r.city)))];
   const filteredRestaurants = allRestaurants.filter((r) =>
     (city === "All Cities" || r.city === city) &&
-    (r.name.toLowerCase().includes(query.toLowerCase()) || r.cuisine.toLowerCase().includes(query.toLowerCase()))
+    ((r.name||"").toLowerCase().includes(query.toLowerCase()) || (r.cuisine||"").toLowerCase().includes(query.toLowerCase()) || (r.city||"").toLowerCase().includes(query.toLowerCase()))
   );
 
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
   async function confirmOrder() {
+    alert("Food ordering is coming soon. Please contact the restaurant directly.");
+    return;
     const ref = `ORDER-${Date.now().toString(36).toUpperCase()}`;
     setSaving(true);
     try {
@@ -6128,7 +6079,7 @@ function FoodDelivery({ goBack, navigate }) {
               <p className="text-sm font-semibold" style={{ color: MUTE }}>Total</p>
               <p className="text-lg font-semibold" style={{ color: GOLD }}>{cartTotal} SAR</p>
             </div>
-            <button onClick={() => customerName.trim() && customerPhone.trim() && !saving && confirmOrder()} disabled={!customerName.trim() || !customerPhone.trim() || saving} className="w-full rounded-full py-3.5 text-sm font-semibold" style={{ background: customerName.trim() && customerPhone.trim() && !saving ? GOLD : BORDER, color: customerName.trim() && customerPhone.trim() && !saving ? BG : "#5C736D" }}>{saving ? "Placing order..." : "Checkout"}</button>
+            <button onClick={() => customerName.trim() && customerPhone.trim() && !saving && confirmOrder()} disabled={!customerName.trim() || !customerPhone.trim() || saving} className="w-full rounded-full py-3.5 text-sm font-semibold" style={{ background: customerName.trim() && customerPhone.trim() && !saving ? GOLD : BORDER, color: customerName.trim() && customerPhone.trim() && !saving ? BG : "#5C736D" }}>Ordering coming soon</button>
           </>
         )}
       </div>
@@ -6155,10 +6106,18 @@ function FoodDelivery({ goBack, navigate }) {
         <p className="text-xs" style={{ color: GOLD }}>{openRestaurant.cuisine}</p>
         <div className="flex flex-wrap items-center gap-3 mt-1.5 text-[11px]" style={{ color: FAINT }}>
           <span className="flex items-center gap-1"><MapPin size={11} /> {openRestaurant.city}</span>
-          <span className="flex items-center gap-1"><Clock size={11} /> {openRestaurant.hours}</span>
-          <span className="flex items-center gap-1"><Star size={11} color={GOLD} /> {openRestaurant.rating}</span>
-          <span className="flex items-center gap-1"><Truck size={11} color={GREEN} /> Delivery available</span>
+          {openRestaurant.hours && <span className="flex items-center gap-1"><Clock size={11} /> {openRestaurant.hours}</span>}
+          {openRestaurant.rating && <span className="flex items-center gap-1"><Star size={11} color={GOLD} /> {openRestaurant.rating}</span>}
+          <span className="flex items-center gap-1"><Truck size={11} color={GREEN} /> Ordering coming soon</span>
         </div>
+        <div className="flex flex-wrap gap-2 mt-3">
+          {openRestaurant.phone && <a href={`tel:${openRestaurant.phone}`} className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>Call restaurant</a>}
+          {openRestaurant.phone && <a href={`https://wa.me/${String(openRestaurant.phone).replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>WhatsApp</a>}
+          {openRestaurant.email && <a href={`mailto:${openRestaurant.email}`} className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Email</a>}
+          {openRestaurant.website && <a href={openRestaurant.website} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Menu / website</a>}
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${openRestaurant.name} ${openRestaurant.address || openRestaurant.city} Saudi Arabia`)}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>📍 Google Maps</a>
+        </div>
+        {openRestaurant.address && <p className="text-[11px] mt-2" style={{ color: MUTE }}>📍 {openRestaurant.address}</p>}
       </div>
 
       {openRestaurant.isReal && openRestaurant.lat && openRestaurant.lng && (
@@ -6195,24 +6154,16 @@ function FoodDelivery({ goBack, navigate }) {
               {items.map((m) => (
                 <div key={m.id} className="flex items-center gap-3 rounded-xl px-3 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
                   {m.photoUrl ? (
-                    <img src={m.photoUrl} alt={m.name} className="w-14 h-14 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" src={m.photoUrl} alt={m.name} className="w-14 h-14 rounded-lg object-cover shrink-0" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ) : (
                     <FoodPhoto category={openRestaurant.foodCategory} alt={m.name} className="w-14 h-14 rounded-lg object-cover shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold">{m.name}</p>
                     <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{m.desc}</p>
-                    <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>{m.price.toFixed(2)} SAR</p>
+                    <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>{Number(m.price) > 0 ? `${Number(m.price).toFixed(2)} SAR` : "Price on request"}</p>
                   </div>
-                  {cart[m.id] ? (
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button onClick={() => removeItem(m)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: BORDER }}><Minus size={12} color={TEXT} /></button>
-                      <span className="text-sm w-3 text-center">{cart[m.id]}</span>
-                      <button onClick={() => addItem(m)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: GOLD }}><Plus size={12} color={BG} /></button>
-                    </div>
-                  ) : (
-                    <button onClick={() => addItem(m)} className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: GOLD }}><Plus size={15} color={BG} /></button>
-                  )}
+                  <span className="text-[9px] font-semibold shrink-0" style={{ color: FAINT }}>Ordering<br/>coming soon</span>
                 </div>
               ))}
             </div>
@@ -6236,16 +6187,16 @@ function FoodDelivery({ goBack, navigate }) {
 
   return (
     <div style={{ color: TEXT }}>
-      <Header title="Food delivery" onBack={goBack} />
+      <Header title="Food listings" onBack={goBack} />
 
       {/* Hero */}
       <div className="px-5 mb-6 text-center">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-4" style={{ background: "rgba(217,166,83,0.14)", border: `1px solid rgba(217,166,83,0.3)` }}>
           <UtensilsCrossed size={11} color={GOLD} />
-          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Food delivery</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Food listings</span>
         </div>
-        <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Order food you love</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Discover restaurants near you and get your meal delivered in minutes.</p>
+        <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Restaurants & menus</h2>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Saudi Arabia. Food ordering coming soon.</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           <button onClick={() => navigate("register_food")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>
             <UtensilsCrossed size={13} /> List your restaurant
@@ -6285,28 +6236,28 @@ function FoodDelivery({ goBack, navigate }) {
           <button key={r.id} onClick={() => openMenu(r)} className="text-left rounded-2xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <div className="relative" style={{ height: 130 }}>
               {r.galleryUrls?.[0] ? (
-                <img src={r.galleryUrls[0]} alt={r.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                <img loading="lazy" decoding="async" src={r.galleryUrls[0]} alt={r.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
               ) : (
                 <FoodPhoto category={r.foodCategory} alt={r.name} className="w-full h-full object-cover" />
               )}
               <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-semibold flex items-center gap-1" style={{ background: "rgba(91,143,212,0.85)", color: "#fff" }}>
-                <Truck size={9} /> Delivery
+                <UtensilsCrossed size={9} /> Menu
               </span>
               <div className="absolute -bottom-5 left-3 w-11 h-11 rounded-xl overflow-hidden" style={{ border: `2px solid ${CARD}` }}>
                 {r.logoUrl ? (
-                  <img src={r.logoUrl} alt="" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                  <img loading="lazy" decoding="async" src={r.logoUrl} alt="" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
                 ) : (
                   <FoodPhoto category={r.foodCategory} alt="" className="w-full h-full object-cover" />
                 )}
               </div>
             </div>
             <div className="pt-7 pb-3 px-3.5">
-              <p className="text-sm font-semibold">{r.name}</p>
+              <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>{r.name}</p>
               <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{r.cuisine}</p>
               <div className="flex items-center gap-3 mt-2 text-[10px]" style={{ color: FAINT }}>
                 <span className="flex items-center gap-1"><MapPin size={10} /> {r.city}</span>
-                <span className="flex items-center gap-1"><Clock size={10} /> {r.hours}</span>
-                <span className="flex items-center gap-1"><Star size={10} color={GOLD} /> {r.rating}</span>
+                {r.hours && <span className="flex items-center gap-1"><Clock size={10} /> {r.hours}</span>}
+                {r.rating && <span className="flex items-center gap-1"><Star size={10} color={GOLD} /> {r.rating}</span>}
               </div>
               <div className="flex items-center gap-2 mt-3">
                 <span className="flex-1 text-center rounded-full py-2 text-xs font-semibold" style={{ background: GOLD, color: BG }}>View menu</span>
@@ -6325,16 +6276,46 @@ function FoodDelivery({ goBack, navigate }) {
 
 /* ---------- LOGISTICS ---------- */
 const PARCEL_SIZES = [{ id: "small", label: "Small", sub: "Up to 5kg", price: 20 }, { id: "medium", label: "Medium", sub: "Up to 20kg", price: 40 }, { id: "large", label: "Large", sub: "Needs a van", price: 90 }];
-const COURIER_PARTNERS = [
-  { name: "Aramex", coverage: "220+ countries · full KSA coverage", tiers: [{ label: "Standard", eta: "2-3 days", price: 20 }, { label: "Express", eta: "Next day", price: 28 }] },
-  { name: "SMSA Express", coverage: "Nationwide, strong last-mile network", tiers: [{ label: "Standard", eta: "1-2 days", price: 25 }, { label: "Express", eta: "Same day (select cities)", price: 38 }] },
-  { name: "Naqel Express", coverage: "Nationwide, backed by Saudi Post", tiers: [{ label: "Standard", eta: "2 days", price: 22 }, { label: "Express", eta: "Next day", price: 32 }] },
-  { name: "Zajil Express", coverage: "Riyadh–Jeddah–Dammam corridor specialist", tiers: [{ label: "Standard", eta: "1-2 days", price: 18 }, { label: "Super Express", eta: "Next day AM", price: 45 }] },
-  { name: "Barq Express", coverage: "Hyperlocal same-day in Riyadh & Jeddah", tiers: [{ label: "2-Hour Delivery", eta: "Within 2 hours", price: 35 }, { label: "Same Day", eta: "By end of day", price: 25 }] },
-  { name: "Saudi Post (SPL)", coverage: "Official postal service, all of KSA", tiers: [{ label: "Economy", eta: "3-5 days", price: 15 }, { label: "Express", eta: "1-2 days", price: 30 }] },
-];
-
 /* ---------- CARGO COMPANIES STRIP (shown on the cargo landing page) ---------- */
+
+/* Cargo service_area encoding (existing rows): "branches | services | website | email"
+   Enriched rows may add: "| address:<...> | maps:<url> | vehicles:<a; b> | logo:<url>"
+   Parser also accepts real columns logo_url/email/address/maps_link/vehicle_types if present. */
+function parseCargoCompany(c) {
+  const out = { branches: null, services: typeof c.services === "string" ? c.services.split(";").map((x) => x.trim()).filter(Boolean) : (Array.isArray(c.services) ? c.services : []), website: c.website || null, email: c.email || null, address: c.address || null, maps: c.maps_link || null, vehicles: [], logo: c.logo_url || null };
+  const parts = String(c.service_area || "").split("|").map((x) => x.trim()).filter(Boolean);
+  const plain = [];
+  for (const part of parts) {
+    const m = part.match(/^(address|maps|vehicles|vehicle_types|logo|website|email|branches|services)\s*:\s*(.+)$/i);
+    if (m) {
+      const k = m[1].toLowerCase(), v = m[2].trim();
+      if (k === "address") out.address = out.address || v;
+      else if (k === "maps") out.maps = out.maps || v;
+      else if (k === "vehicles" || k === "vehicle_types") out.vehicles = v.split(";").map((x) => x.trim()).filter(Boolean);
+      else if (k === "logo") out.logo = out.logo || v;
+      else if (k === "website") out.website = out.website || v;
+      else if (k === "email") out.email = out.email || v;
+      else if (k === "branches") out.branches = out.branches || v;
+      else if (k === "services") out.services = v.split(";").map((x) => x.trim()).filter(Boolean);
+    } else if (/^https?:\/\//i.test(part)) out.website = out.website || part;
+    else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(part)) out.email = out.email || part;
+    else plain.push(part);
+  }
+  if (!out.branches && plain[0]) out.branches = plain[0];
+  if (!out.services.length && plain[1]) out.services = plain[1].split(";").map((x) => x.trim()).filter(Boolean);
+  if (Array.isArray(c.vehicle_types)) out.vehicles = c.vehicle_types;
+  else if (typeof c.vehicle_types === "string" && c.vehicle_types.trim()) out.vehicles = c.vehicle_types.split(";").map((x) => x.trim()).filter(Boolean);
+  if (!out.maps && (out.address || c.city)) out.maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.company_name || ""} ${out.address || c.city || ""} Saudi Arabia`)}`;
+  return out;
+}
+function CargoLogo({ company, info, size = 44 }) {
+  return (
+    <div className="rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ width: size, height: size, background: info.logo ? "#FFFFFF" : BORDER, border: `1px solid ${BORDER}` }}>
+      {info.logo ? <img loading="lazy" decoding="async" src={info.logo} alt={company.company_name} className="w-full h-full object-contain p-1" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Truck size={Math.round(size * 0.45)} color={GOLD} />}
+    </div>
+  );
+}
+
 function CargoCompaniesStrip({ navigate, setView }) {
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -6366,8 +6347,8 @@ function CargoCompaniesStrip({ navigate, setView }) {
         <div className="flex overflow-x-auto gap-2 pb-1" style={{ scrollbarWidth: "none" }}>
           {companies.map((c) => (
             <button key={c.id} onClick={() => setView("companies")} className="shrink-0 w-40 text-left rounded-xl px-3 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-              <p className="text-xs font-semibold truncate">{c.company_name}</p>
-              <p className="text-[10px] mt-1 truncate" style={{ color: FAINT }}>{c.service_area || c.city}</p>
+              <p className="text-xs font-bold truncate" style={{ color: "#FFFFFF" }}>{c.company_name}</p>
+              <p className="text-[10px] mt-1 truncate" style={{ color: MUTE }}>📍 {c.city || "Saudi Arabia"}</p>
             </button>
           ))}
         </div>
@@ -6408,30 +6389,32 @@ function CargoCompaniesList({ navigate, onSelectCompany }) {
         <EmptyState icon={Building2} title="No cargo companies yet" subtitle="Registered logistics companies will appear here." />
       ) : (
         <div className="flex flex-col gap-2 pb-6">
-          {companies.map((c) => (
+          {companies.map((c) => { const info = parseCargoCompany(c); return (
             <button key={c.id} onClick={() => setOpenCompany(c)} className="w-full text-left rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
-                  {c.logo_url ? <img src={c.logo_url} alt={c.company_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Building2 size={16} color={FAINT} />}
-                </div>
+              <div className="flex items-start gap-3">
+                <CargoLogo company={c} info={info} size={48} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold truncate">{c.company_name}</p>
+                    <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>{c.company_name}</p>
                     {c.verified && <span className="text-[9px] px-2 py-0.5 rounded-full font-semibold shrink-0" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>VERIFIED</span>}
                   </div>
-                  <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.service_area || c.city} · {c.fleet_size || 0} vehicles</p>
+                  <p className="text-[11px] mt-0.5" style={{ color: MUTE }}>📍 {c.city || "Saudi Arabia"}{info.address ? ` — ${info.address}` : ""}</p>
+                  {info.branches && <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{info.branches}</p>}
+                  {info.services.length > 0 && <p className="text-[11px] mt-1" style={{ color: MUTE }}>{info.services.slice(0, 4).join(" · ")}</p>}
+                  {info.vehicles.length > 0 && <p className="text-[11px] mt-1 font-semibold" style={{ color: GOLD }}>🚚 {info.vehicles.slice(0, 5).join(" · ")}</p>}
+                  {c.fleet_size > 0 && <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.fleet_size} vehicles</p>}
                 </div>
                 <ChevronRight size={14} color={FAINT} />
               </div>
               {Array.isArray(c.gallery_urls) && c.gallery_urls.length > 0 && (
                 <div className="flex gap-1.5 mt-2.5 overflow-x-auto">
                   {c.gallery_urls.slice(0, 6).map((url, i) => (
-                    <img key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
               )}
             </button>
-          ))}
+          ); })}
         </div>
       )}
       {openCompany && <CargoCompanyProfileModal company={openCompany} onClose={() => setOpenCompany(null)} onSelectCompany={onSelectCompany} />}
@@ -6458,6 +6441,7 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
     acc[cat] = (acc[cat] || 0) + 1;
     return acc;
   }, {});
+  const info = parseCargoCompany(company);
   const allPhotos = [
     ...(Array.isArray(company.gallery_urls) ? company.gallery_urls : []),
     ...vehicles.flatMap((v) => (Array.isArray(v.photo_urls) ? v.photo_urls : [])),
@@ -6467,21 +6451,22 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
     <div className="fixed inset-0 z-50 overflow-y-auto" style={{ background: BG }}>
       <Header title={company.company_name} onBack={onClose} />
       <div className="px-5 pb-8">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            {company.logo_url ? <img src={company.logo_url} alt={company.company_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <Building2 size={22} color={FAINT} />}
-          </div>
-          <div>
-            <p className="text-base font-semibold">{company.company_name}</p>
-            <p className="text-xs mt-0.5" style={{ color: FAINT }}>{company.service_area || company.city}</p>
+        <div className="flex items-start gap-3 mb-4">
+          <CargoLogo company={company} info={info} size={64} />
+          <div className="min-w-0">
+            <p className="text-base font-bold" style={{ color: "#FFFFFF" }}>{company.company_name}</p>
+            <p className="text-xs mt-0.5" style={{ color: MUTE }}>📍 {company.city || "Saudi Arabia"}{info.address ? ` — ${info.address}` : ""}</p>
+            {info.branches && <p className="text-xs mt-0.5" style={{ color: FAINT }}>Branches / service area: {info.branches}</p>}
+            {info.maps && <a href={info.maps} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold" style={{ color: GOLD }}>Open in Google Maps</a>}
           </div>
         </div>
+        {info.services.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>SERVICES</p><div className="flex flex-wrap gap-1.5">{info.services.map((x) => <span key={x} className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>{x}</span>)}</div></div>)}
+        {info.vehicles.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>VEHICLE TYPES</p><div className="flex flex-wrap gap-1.5">{info.vehicles.map((x) => <span key={x} className="text-[11px] px-2.5 py-1 rounded-full font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>🚚 {x}</span>)}</div></div>)}
+        <p className="text-[11px] mb-4" style={{ color: FAINT }}>Listing / information only — contact the company directly. Parcel booking coming soon.</p>
 
-        {onSelectCompany && (
-          <button onClick={() => onSelectCompany(company)} className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{ background: GOLD, color: BG }}>
-            <Package size={15} /> Request pickup with {company.company_name}
-          </button>
-        )}
+        <div className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{ background: CARD, border: `1px dashed ${BORDER}`, color: MUTE }}>
+          <Package size={15} /> Parcel booking — coming soon
+        </div>
 
         <div className="flex gap-2 mb-6">
           {company.owner_phone && (
@@ -6507,7 +6492,7 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
           <>
             <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>FLEET — {vehicles.length} VEHICLE{vehicles.length !== 1 ? "S" : ""}</p>
             {Object.keys(categoryCounts).length === 0 ? (
-              <p className="text-xs mb-6" style={{ color: FAINT }}>This company hasn't listed their vehicles yet.</p>
+              <p className="text-xs mb-6" style={{ color: FAINT }}>Vehicle types above; contact company for fleet details.</p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
                 {Object.entries(categoryCounts).map(([cat, count]) => (
@@ -6523,7 +6508,7 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
                 <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>PHOTOS</p>
                 <div className="grid grid-cols-3 gap-2">
                   {allPhotos.map((url, i) => (
-                    <img key={i} src={url} alt="" className="aspect-square rounded-lg object-cover" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                    <img loading="lazy" decoding="async" key={i} src={url} alt="" className="aspect-square rounded-lg object-cover" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
               </>
@@ -6536,7 +6521,7 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
 }
 
 function Logistics({ goBack, navigate, currentDriver }) {
-  const [view, setView] = useState("request");
+  const [view, setView] = useState("companies");
   const [openCourier, setOpenCourier] = useState(null);
   const [selectedCompany, setSelectedCompany] = useState(null);
   const [pickupAddress, setPickupAddress] = useState(""); const [dropoffAddress, setDropoffAddress] = useState("");
@@ -6628,6 +6613,8 @@ function Logistics({ goBack, navigate, currentDriver }) {
   }
 
   async function confirmPickup() {
+    alert("Parcel pickup booking is coming soon. Please contact a cargo company directly.");
+    return;
     const ref = `PARCEL-${Date.now().toString(36).toUpperCase()}`;
     setSaving(true);
     try {
@@ -6681,22 +6668,21 @@ function Logistics({ goBack, navigate, currentDriver }) {
     <div style={{ color: LUX_TEXT, background: LUX_BG, minHeight: "100%" }}>
       {/* Dark hero + tabs panel (seamless) */}
       <div className="relative overflow-hidden" style={{ borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
-        <img src="https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Logistics" className="absolute inset-0 w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src="https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Logistics" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, rgba(16,36,61,0.94) 0%, rgba(16,36,61,0.75) 55%, rgba(16,36,61,0.35) 100%)` }} />
         <div className="relative px-5 pt-6">
           <button onClick={goBack} aria-label="Go back" className="w-9 h-9 rounded-full flex items-center justify-center mb-5" style={{ background: "rgba(255,255,255,0.12)" }}>
             <ArrowLeft size={16} color="#fff" />
           </button>
           <h1 className="text-[30px] font-bold leading-[1.1] text-white" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Cargo & Parcel<br /><span style={{ color: LUX_GOLD }}>Delivery</span>
+            Cargo<br /><span style={{ color: LUX_GOLD }}>Companies</span>
           </h1>
-          <p className="text-xs font-semibold mt-3" style={{ color: "rgba(255,255,255,0.9)" }}>Fast. Reliable. Secure.</p>
-          <p className="text-xs mt-1 max-w-[220px]" style={{ color: "rgba(255,255,255,0.7)" }}>Trusted couriers across Saudi Arabia, door to door.</p>
+          <p className="text-xs font-semibold mt-3" style={{ color: "rgba(255,255,255,0.9)" }}>Saudi Arabia cargo & transport listings</p>
+          <p className="text-xs mt-1 max-w-[220px]" style={{ color: "rgba(255,255,255,0.7)" }}>Browse companies, locations and services, then contact the company directly.</p>
 
           <div className="flex gap-5 mt-6 border-t" style={{ borderColor: "rgba(255,255,255,0.12)" }}>
             {[
-              { id: "request", label: "Request Pickup", icon: Package },
-              { id: "couriers", label: "Courier Partners", icon: Users },
+              { id: "request", label: "Pickup Coming Soon", icon: Package },
               { id: "companies", label: "Cargo Companies", icon: Building2 },
             ].map((tb) => {
               const Icon = tb.icon;
@@ -6714,20 +6700,6 @@ function Logistics({ goBack, navigate, currentDriver }) {
 
       {view === "companies" && <div className="pt-5"><CargoCompaniesList navigate={navigate} onSelectCompany={(c) => { setSelectedCompany(c); setView("request"); }} /></div>}
 
-      {view === "couriers" && (
-        <div className="px-5 pt-5 flex flex-col gap-2">
-          {COURIER_PARTNERS.map((c) => (
-            <button key={c.name} onClick={() => { setOpenCourier(c); setChosenTier(c.tiers[0]); setView("request"); }} className="flex items-center justify-between rounded-xl px-4 py-3 text-left" style={luxCardStyle}>
-              <div>
-                <p className="text-sm font-semibold">{c.name}</p>
-                <p className="text-[11px] mt-0.5" style={{ color: LUX_FAINT }}>{c.coverage}</p>
-              </div>
-              <ChevronRight size={14} color={LUX_FAINT} />
-            </button>
-          ))}
-        </div>
-      )}
-
       {view === "request" && (
       <div className="px-5 pt-5 max-w-5xl mx-auto">
         {selectedCompany && (
@@ -6740,8 +6712,8 @@ function Logistics({ goBack, navigate, currentDriver }) {
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(212,175,55,0.18)" }}><Truck size={18} color={LUX_GOLD} /></div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-white">Become a Delivery Partner</p>
-              <p className="text-[11px] leading-snug mt-0.5" style={{ color: "rgba(255,255,255,0.65)" }}>Join SayyaraDrive and grow your delivery business with us.</p>
+              <p className="text-sm font-semibold text-white">List Your Cargo Company</p>
+              <p className="text-[11px] leading-snug mt-0.5" style={{ color: "rgba(255,255,255,0.65)" }}>Register your cargo or transport company listing.</p>
             </div>
           </div>
           <button onClick={() => navigate("register_logistics")} className="shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold flex items-center gap-1.5" style={luxGoldBtn}>
@@ -6860,10 +6832,10 @@ function Logistics({ goBack, navigate, currentDriver }) {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 pb-2">
           {[
-            { icon: Shield, title: "Safe & Secure", sub: "Your cargo is protected" },
-            { icon: Clock, title: "Fast Delivery", sub: "On-time, every time" },
-            { icon: MapPin, title: "Live Tracking", sub: "Track your shipment" },
-            { icon: HelpCircle, title: "24/7 Support", sub: "We're here for you" },
+            { icon: Shield, title: "Verify First", sub: "Check company details" },
+            { icon: Clock, title: "Direct Contact", sub: "Ask price & timing" },
+            { icon: MapPin, title: "Locations", sub: "Cities & branches" },
+            { icon: HelpCircle, title: "Support", sub: SUPPORT_EMAIL },
           ].map((f) => {
             const Icon = f.icon;
             return (
@@ -6880,29 +6852,38 @@ function Logistics({ goBack, navigate, currentDriver }) {
   );
 }
 
+function cleanListingText(text) {
+  return String(text || "")
+    .replace(/https?:\/\/[^\s)]+/gi, "")
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "")
+    .split("||").map((x) => x.replace(/^\s*(source|checked|note|apply|url|link)\s*:\s*/i, "").trim()).filter(Boolean).join(" · ")
+    .replace(/\s+/g, " ").trim();
+}
+function firstUrlIn(text) { const m = String(text || "").match(/https?:\/\/[^\s)]+/i); return m ? m[0] : null; }
+
 /* ---------- JOBS ---------- */
-const JOB_CATEGORIES = ["All", "Driving", "Delivery", "Support", "Operations"];
+const JOB_CATEGORIES = ["All", "General", "Driving", "Delivery", "Support", "Operations"];
 const EXTERNAL_JOB_SITES = [
   { name: "LinkedIn", url: "https://www.linkedin.com/jobs/search/?keywords=driver%20saudi%20arabia", icon: Link, tag: "Global", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #2C4EA8, #1B2F6B)", description: "World's largest professional network. Find driver and logistics roles across KSA." },
-  { name: "Bayt", url: "https://www.bayt.com/en/saudi-arabia/jobs/driver-jobs/", icon: Briefcase, tag: "MENA Leader", tagColor: "#E05C7A", gradient: "linear-gradient(135deg, #C0447A, #7A2050)", description: "Middle East's leading job site. Thousands of transport & driving jobs in Saudi Arabia." },
+  { name: "Bayt", url: "https://www.bayt.com/en/saudi-arabia/jobs/driver-jobs/", icon: Briefcase, tag: "Job site", tagColor: "#E05C7A", gradient: "linear-gradient(135deg, #C0447A, #7A2050)", description: "Middle East's leading job site. Transport & driving jobs in Saudi Arabia." },
   { name: "GulfTalent", url: "https://www.gulftalent.com/saudi-arabia/jobs", icon: Globe, tag: "Gulf Jobs", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #14453F, #0B2320)" , description: "Premier Gulf region job board. Driver, chauffeur, and fleet positions in KSA." },
-  { name: "Indeed KSA", url: "https://sa.indeed.com/jobs?q=driver", icon: Search, tag: "#1 Worldwide", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Search millions of jobs. Driving, delivery, and logistics across all Saudi cities." },
+  { name: "Indeed KSA", url: "https://sa.indeed.com/jobs?q=driver", icon: Search, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Search millions of jobs. Driving, delivery, and logistics across all Saudi cities." },
   { name: "Tanqeeb", url: "https://sa.tanqeeb.com/", icon: MapPinned, tag: "Saudi Platform", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #15505B, #0C2E35)", description: "Saudi Arabia's national employment platform. Local driver & logistics jobs." },
-  { name: "NaukriGulf", url: "https://www.naukrigulf.com/", icon: Trophy, tag: "Verified", tagColor: "#A78BFA", gradient: "linear-gradient(135deg, #4C3D8C, #2A2255)", description: "Trusted Gulf job portal. Thousands of verified transport & driving vacancies in KSA." },
+  { name: "NaukriGulf", url: "https://www.naukrigulf.com/", icon: Trophy, tag: "Job site", tagColor: "#A78BFA", gradient: "linear-gradient(135deg, #4C3D8C, #2A2255)", description: "Trusted Gulf job portal. Transport & driving vacancies in KSA." },
 ];
 const JOB_TABS = [
   { id: "openings", label: "Job Openings", icon: Search },
   { id: "post", label: "Post a Job", icon: Plus },
-  { id: "applicants", label: "My Applicants", icon: Users },
   { id: "platforms", label: "Job Platforms", icon: Circle },
 ];
 
 function JobDescription({ text }) {
   const [expanded, setExpanded] = useState(false);
   const LIMIT = 90;
-  if (!text) return null;
-  const isLong = text.length > LIMIT;
-  const shown = expanded || !isLong ? text : text.slice(0, LIMIT).trim() + "…";
+  const clean = cleanListingText(text);
+  if (!clean) return null;
+  const isLong = clean.length > LIMIT;
+  const shown = expanded || !isLong ? clean : clean.slice(0, LIMIT).trim() + "…";
   return (
     <p className="text-[11px] mt-2 leading-relaxed" style={{ color: MUTE }}>
       {shown}
@@ -7013,17 +6994,18 @@ function JobsPortal({ goBack, navigate }) {
     if (data) {
       setDbJobs(data.map((r) => ({
         id: `db-${r.id}`,
-        title: r.title,
-        company: r.company || "Employer",
-        location: r.location,
-        pay: r.pay,
-        type: r.job_type || "Full-time",
-        category: r.category || "Driving",
+        title: r.title || "Driver job",
+        company: r.company || "Employer — contact for details",
+        location: r.location || "Saudi Arabia — contact employer for city",
+        pay: r.pay || "Salary on request",
+        type: r.job_type || null,
+        category: /delivery/i.test(`${r.title || ""} ${r.description || ""}`) ? "Delivery" : (r.category || null),
+        posted: r.created_at ? new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : null,
         phone: r.phone,
         email: r.email,
         description: r.description,
         source: r.source || "sayyaradrive",
-        externalUrl: r.external_url || null,
+        externalUrl: r.external_url || firstUrlIn(r.description),
       })));
     }
   }
@@ -7043,7 +7025,7 @@ function JobsPortal({ goBack, navigate }) {
   const allJobs = dbJobs;
   const filtered = allJobs.filter((j) =>
     (category === "All" || j.category === category) &&
-    (j.title.toLowerCase().includes(query.toLowerCase()) || j.company.toLowerCase().includes(query.toLowerCase()) || j.location.toLowerCase().includes(query.toLowerCase()))
+    ((j.title||"").toLowerCase().includes(query.toLowerCase()) || (j.company||"").toLowerCase().includes(query.toLowerCase()) || (j.location||"").toLowerCase().includes(query.toLowerCase()) || (j.description||"").toLowerCase().includes(query.toLowerCase()))
   );
 
   async function submitPost() {
@@ -7110,10 +7092,10 @@ function JobsPortal({ goBack, navigate }) {
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Jobs portal</span>
         </div>
         <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Driver Jobs Portal</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Find real driver openings, post a vacancy, or explore trusted global job platforms.</p>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Driver openings in Saudi Arabia. Verify with the employer — never pay a fee to apply.</p>
         <div className="flex flex-wrap justify-center gap-3 mt-4 text-[10px]" style={{ color: FAINT }}>
           <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GREEN }} /> {allJobs.length} active openings</span>
-          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} /> Real-time updates</span>
+          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} /> Saudi Arabia</span>
           <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GREEN }} /> Multiple cities</span>
         </div>
       </div>
@@ -7162,7 +7144,7 @@ function JobsPortal({ goBack, navigate }) {
                     <p className="text-sm font-semibold leading-tight">{j.title}</p>
                     <p className="text-[12px] mt-0.5" style={{ color: GOLD }}>{j.company}</p>
                   </div>
-                  {j.source && j.source !== "sayyaradrive" ? (
+                  {j.externalUrl ? (
                     <a href={j.externalUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</a>
                   ) : (
                     <button onClick={() => setApplyJob(j)} className="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style={{ background: GOLD, color: BG }}>Apply now</button>
@@ -7171,14 +7153,15 @@ function JobsPortal({ goBack, navigate }) {
                 {j.source && j.source !== "sayyaradrive" && (
                   <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>via {j.source.charAt(0).toUpperCase() + j.source.slice(1)}</span>
                 )}
-                <div className="flex flex-wrap gap-1.5 mt-2.5">
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.15)", color: GREEN }}>{j.type}</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: BORDER, color: MUTE }}>{j.category}</span>
-                </div>
+                {(j.type || j.category) && <div className="flex flex-wrap gap-1.5 mt-2.5">
+                  {j.type && <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.15)", color: GREEN }}>{j.type}</span>}
+                  {j.category && <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: BORDER, color: MUTE }}>{j.category}</span>}
+                </div>}
                 <JobDescription text={j.description} />
-                <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px]" style={{ color: FAINT }}>
-                  <span className="flex items-center gap-1"><MapPin size={11} /> {j.location}</span>
-                  <span className="flex items-center gap-1"><DollarSign size={11} /> {j.pay}</span>
+                <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px]" style={{ color: MUTE }}>
+                  <span className="flex items-center gap-1">📍 {j.location}</span>
+                  <span className="flex items-center gap-1 font-semibold" style={{ color: GOLD }}>{j.pay}</span>
+                  {j.posted && <span>Posted {j.posted}</span>}
                   {j.phone && <span className="flex items-center gap-1"><Phone size={11} /> {j.phone}</span>}
                 </div>
               </div>
@@ -7198,7 +7181,7 @@ function JobsPortal({ goBack, navigate }) {
                   <Plus size={16} color={GOLD} />
                   <h2 className="text-base font-semibold">Post a Job Opening</h2>
                 </div>
-                <p className="text-[11px] mt-1" style={{ color: MUTE }}>Complete the details to reach thousands of drivers across KSA.</p>
+                <p className="text-[11px] mt-1" style={{ color: MUTE }}>Jobs page only: driver/work vacancies. Cars for rent go to Car Rentals, items for sale to Marketplace, restaurants to Food, cargo companies to Cargo.</p>
               </div>
 
               <div className="flex flex-col gap-4">
@@ -7546,7 +7529,7 @@ function Profile({ goBack, navigate, currentDriver, driverLogout }) {
           <span className="flex items-center gap-1 text-xs" style={{ color: FAINT }}>{lang.toUpperCase()} <ChevronRight size={14} color="#5C736D" /></span>
         </button>
         <button onClick={() => navigate("wallet")} className="w-full flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-          <span className="flex items-center gap-3 text-sm"><DollarSign size={15} color={GOLD} /> Payments & wallet</span>
+          <span className="flex items-center gap-3 text-sm"><Wallet size={15} color={GOLD} /> Payments & wallet</span>
           <ChevronRight size={14} color="#5C736D" />
         </button>
         <button onClick={() => navigate("activity")} className="w-full flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
@@ -8308,58 +8291,99 @@ function BottomNav({ screen, navigate, t, currentDriver }) {
 }
 
 /* ---------- WELCOME / ENTRY SCREEN ---------- */
-function WelcomeScreen({ navigate }) {
+function LegalScreen({ goBack, type }) {
+  const pages = {
+    terms: { title: "Terms", body: [
+      "SayyaraDrive currently provides listings and information for driver jobs, car rentals, cargo companies, restaurants and marketplace items in Saudi Arabia.",
+      "SayyaraDrive does not arrange rides, food delivery, parcel delivery or shopping checkout at this time. Ride booking and shopping are coming soon.",
+      "Listings, prices, salaries, menus and availability are provided by third parties or public sources and can change. Verify details directly with the company, employer, restaurant or seller before paying or travelling.",
+      "Never pay a fee to apply for a job. Report suspicious listings to " + SUPPORT_EMAIL + ".",
+      "Use the service lawfully and respectfully. Listings may be updated or removed without notice."
+    ]},
+    privacy: { title: "Privacy", body: [
+      "We use account and listing information to operate SayyaraDrive, show listings, and respond to support messages.",
+      "Public listings may show company, employer, restaurant or seller contact details that they provided or published for that purpose.",
+      "Do not send passwords or one-time codes by email. For privacy questions or listing removal, contact " + SUPPORT_EMAIL + ".",
+      "We do not sell personal information. Service providers used to run the app may process data needed for hosting, authentication and security."
+    ]},
+    contact: { title: "Contact", body: [
+      "Email: " + SUPPORT_EMAIL,
+      "Website: sayyaradrive.com",
+      "For a job, rental, cargo, food or marketplace listing, contact the listed company or seller directly and verify price and availability.",
+      "Ride booking and shopping checkout are coming soon and are not available yet."
+    ]}
+  };
+  const page = pages[type] || pages.contact;
   return (
-    <div className="min-h-screen relative overflow-hidden flex flex-col justify-end" style={{ background: BG, color: TEXT }}>
+    <div style={{ color: TEXT }}>
+      <Header title={page.title} onBack={goBack} />
+      <div className="px-5 pb-10 max-w-2xl mx-auto">
+        <p className="text-xs mb-4" style={{ color: FAINT }}>SayyaraDrive · Saudi Arabia · {SUPPORT_EMAIL}</p>
+        {page.body.map((line, i) => <p key={i} className="text-sm leading-relaxed mb-4" style={{ color: MUTE }}>{line}</p>)}
+        <p className="text-sm leading-relaxed" dir="rtl" style={{ color: MUTE }}>حجز الرحلات والتسوق قريباً. تحقق دائماً من السعر والتفاصيل مباشرة مع الشركة أو البائع.</p>
+      </div>
+    </div>
+  );
+}
+
+function WelcomeScreen({ navigate, lang, setLang }) {
+  const ar = lang === "ar";
+  const tiles = [
+    { icon: Briefcase, label: ar ? "وظائف" : "Jobs", route: "jobs" },
+    { icon: Key, label: ar ? "تأجير" : "Rentals", route: "rentals" },
+    { icon: Truck, label: ar ? "شحن" : "Cargo", route: "logistics" },
+    { icon: UtensilsCrossed, label: ar ? "طعام" : "Food", route: "food" },
+    { icon: ShoppingBag, label: ar ? "السوق" : "Market", route: "market" },
+  ];
+  return (
+    <div className="min-h-screen relative overflow-hidden flex flex-col justify-end" style={{ background: BG, color: TEXT }} dir={ar ? "rtl" : "ltr"}>
       <SkylineBackground opacity={1} />
-      <div className="relative z-10 px-6 pb-10 flex flex-col items-center text-center">
+      <div className="relative z-10 px-6 pb-8 flex flex-col items-center text-center">
+        <div className="flex items-center gap-2 mb-5" dir="ltr">
+          {[["en","English"],["ar","العربية"],["ur","اردو"]].map(([code,label]) => (
+            <button key={code} onClick={() => setLang && setLang(code)} className="px-3 py-1.5 rounded-full text-[11px] font-semibold" style={{ background: lang === code ? GOLD : CARD, color: lang === code ? BG : TEXT, border: `1px solid ${BORDER}` }}>{label}</button>
+          ))}
+        </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-5" style={{ background: "rgba(217,166,83,0.14)", border: `1px solid rgba(217,166,83,0.3)` }}>
           <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
-          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Proudly Saudi · Est. 2026</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>{ar ? "السعودية · قوائم ومعلومات" : "Saudi Arabia · Listings & information"}</span>
         </div>
-
         <div className="flex items-center gap-2.5 mb-3">
-          <img src={LOGO_URI} alt="SayyaraDrive" className="h-16 w-auto" style={{ filter: "drop-shadow(0 6px 18px rgba(217,166,83,0.4))" }} />
+          <img loading="lazy" decoding="async" src={LOGO_URI} alt="SayyaraDrive" className="h-16 w-auto" style={{ filter: "drop-shadow(0 6px 18px rgba(217,166,83,0.4))" }} />
         </div>
-
         <h2 className="text-lg font-semibold leading-snug max-w-xs" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-          Saudi Arabia's everyday mobility platform
+          {ar ? "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق" : "Driver jobs, car rentals, cargo, food & marketplace"}
         </h2>
         <p className="text-sm mt-2 mb-5 max-w-xs" style={{ color: MUTE }}>
-          Rides, rentals, deliveries, jobs, and driver earnings — all in one trusted app, built for the Kingdom.
+          {ar ? "تصفح القوائم في السعودية وتواصل مباشرة مع الشركة. حجز الرحلات والتسوق قريباً." : "Browse listings in Saudi Arabia and contact companies directly. Ride booking & shopping coming soon."}
         </p>
-
         <div className="grid grid-cols-5 gap-2 mb-6 w-full max-w-sm">
-          {[
-            { icon: Car, label: "Rides" },
-            { icon: Key, label: "Rentals" },
-            { icon: Truck, label: "Delivery" },
-            { icon: Briefcase, label: "Jobs" },
-            { icon: DollarSign, label: "Earnings" },
-          ].map(({ icon: Icon, label }) => (
-            <div key={label} className="flex flex-col items-center gap-1.5 rounded-2xl py-3 px-1" style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}` }}>
+          {tiles.map(({ icon: Icon, label, route }) => (
+            <button key={route} onClick={() => navigate(route)} className="flex flex-col items-center gap-1.5 rounded-2xl py-3 px-1" style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}` }}>
               <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(217,166,83,0.14)" }}>
                 <Icon size={15} color={GOLD} />
               </div>
               <span className="text-[9px] font-medium" style={{ color: MUTE }}>{label}</span>
-            </div>
+            </button>
           ))}
         </div>
-
-        <div className="flex items-center gap-4 mb-7 text-[11px]" style={{ color: FAINT }}>
-          <span className="flex items-center gap-1.5"><Shield size={12} color={GREEN} /> Verified drivers</span>
-          <span className="flex items-center gap-1.5"><DollarSign size={12} color={GREEN} /> Cash on delivery</span>
-          <span className="flex items-center gap-1.5"><MapPin size={12} color={GREEN} /> All major cities</span>
+        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mb-7 text-[11px]" style={{ color: FAINT }}>
+          <span className="flex items-center gap-1.5"><MapPin size={12} color={GREEN} /> {ar ? "قوائم سعودية" : "Saudi listings"}</span>
+          <span className="flex items-center gap-1.5"><Shield size={12} color={GREEN} /> {ar ? "تحقق من التفاصيل" : "Verify details"}</span>
+          <span className="flex items-center gap-1.5"><Wallet size={12} color={GREEN} /> SAR</span>
         </div>
-
         <button onClick={() => navigate("auth_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: GOLD, color: BG, boxShadow: "0 8px 20px rgba(217,166,83,0.3)" }}>
-          Log in / Sign up
+          {ar ? "تسجيل الدخول / إنشاء حساب" : "Log in / Sign up"}
         </button>
         <button onClick={() => navigate("register_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-5" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
-          Register
+          {ar ? "تسجيل شركة" : "Register"}
         </button>
-
-        <p className="text-[10px]" style={{ color: FAINT }}>By continuing, you agree to use SayyaraDrive responsibly and respectfully.</p>
+        <div className="flex items-center gap-4 text-[11px] font-semibold" style={{ color: GOLD }}>
+          <button onClick={() => navigate("terms")}>{ar ? "الشروط" : "Terms"}</button>
+          <button onClick={() => navigate("privacy")}>{ar ? "الخصوصية" : "Privacy"}</button>
+          <button onClick={() => navigate("contact")}>{ar ? "تواصل" : "Contact"}</button>
+        </div>
+        <p className="text-[10px] mt-3" style={{ color: FAINT }}>{SUPPORT_EMAIL}</p>
       </div>
     </div>
   );
@@ -10889,7 +10913,7 @@ function CompanyAuthScreen({ goBack, navigate, onLoggedIn }) {
     try {
       const { error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (loginError) throw loginError;
-      const { data: profile } = await supabase.from("companies").select("*").eq("email", email).maybeSingle();
+      const { data: profile } = await supabase.from("companies").select("*").eq("email", email.trim().toLowerCase()).maybeSingle();
       if (onLoggedIn) onLoggedIn({ email, profile });
       setSuccess(true);
     } catch (e) {
@@ -11201,7 +11225,7 @@ function CompanyDashboard({ goBack, navigate, currentCompany, onLogout }) {
       <div className="px-5 flex flex-col items-center text-center mb-5">
         <label className="relative cursor-pointer">
           <div className="w-20 h-20 rounded-full flex items-center justify-center overflow-hidden" style={{ background: BORDER }}>
-            {localProfile?.logo_url ? <img src={localProfile.logo_url} alt="Logo" className="w-full h-full object-cover" /> : <Briefcase size={26} color={GOLD} />}
+            {localProfile?.logo_url ? <img loading="lazy" decoding="async" src={localProfile.logo_url} alt="Logo" className="w-full h-full object-cover" /> : <Briefcase size={26} color={GOLD} />}
           </div>
           <div className="absolute bottom-0 right-0 w-7 h-7 rounded-full flex items-center justify-center" style={{ background: GOLD }}>
             {uploading === "logo" ? <span className="text-[8px]" style={{ color: BG }}>…</span> : <ImageIcon size={12} color={BG} />}
@@ -11221,7 +11245,7 @@ function CompanyDashboard({ goBack, navigate, currentCompany, onLogout }) {
         <div className="grid grid-cols-3 gap-2">
           {(localProfile?.photo_urls || []).map((url) => (
             <div key={url} className="relative rounded-xl overflow-hidden" style={{ height: 80, background: CARD, border: `1px solid ${BORDER}` }}>
-              <img src={url} alt="Company" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={url} alt="Company" className="w-full h-full object-cover" />
               <button onClick={() => removeGalleryPhoto(url)} className="absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "rgba(0,0,0,0.6)" }}>
                 <X size={10} color="#fff" />
               </button>
@@ -11385,7 +11409,7 @@ function CompanyDashboard({ goBack, navigate, currentCompany, onLogout }) {
             <div className="grid grid-cols-4 gap-2 mb-4">
               {vPhotoFiles.map((p, i) => (
                 <div key={i} className="relative aspect-square rounded-lg overflow-hidden" style={{ border: `1px solid ${BORDER}` }}>
-                  <img src={p.previewUrl} alt="" className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={p.previewUrl} alt="" className="w-full h-full object-cover" />
                   <button onClick={() => removeVPhoto(i)} className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full flex items-center justify-center" style={{ background: "rgba(7,14,31,0.75)" }}>
                     <X size={9} color="#fff" />
                   </button>
@@ -11549,7 +11573,7 @@ function AdminLogin({ goBack, navigate, onLoggedIn }) {
     try {
       const { error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (loginError) throw loginError;
-      const { data: adminRow, error: adminError } = await supabase.from("admins").select("*").eq("email", email).maybeSingle();
+      const { data: adminRow, error: adminError } = await supabase.from("admins").select("*").eq("email", email.trim().toLowerCase()).maybeSingle();
       if (adminError) throw adminError;
       if (!adminRow) {
         setError("This account doesn't have admin access.");
@@ -11708,6 +11732,31 @@ function AdminListPage({ goBack, navigate, title, table, columns, showDriverActi
     const { error } = await supabase.from(table).delete().eq("id", row.id);
     if (error) { alert("Couldn't delete this — " + error.message); return; }
     logAction(`Deleted ${table} record`, table, columns.map((c) => row[c.key]).filter(Boolean)[0] || row.id);
+    loadRows();
+  }
+
+
+  // Wrong-page moderation: move a listing to the right page (insert mapped copy, then delete original).
+  async function moveToPage(row, target) {
+    if (!target || target === table) return;
+    const name = row.title || row.model || row.name || row.company_name || row.company || "Listing";
+    const city = row.city || row.location || "Saudi Arabia";
+    const phone = row.owner_phone || row.seller_phone || row.phone || null;
+    const desc = row.description || row.services || row.service_area || "";
+    const payloads = {
+      jobs: { title: name, company: row.company || row.provider || row.seller_name || row.company_name || "Employer", location: city, pay: row.pay || (row.price_per_day ? `${row.price_per_day} SAR/day` : row.price ? `${row.price} SAR` : "Salary on request"), phone, email: row.email || null, description: desc, status: "active" },
+      rental_listings: { provider: row.company || row.seller_name || row.company_name || name, owner_name: row.company || row.seller_name || row.company_name || name, owner_phone: phone, model: name, city, price_per_day: row.price_per_day || row.price || null, image_url: row.image_url || row.logo_url || null, status: "active" },
+      logistics_companies: { company_name: row.company_name || row.company || row.provider || name, owner_name: row.company_name || row.company || name, owner_phone: phone, city, service_area: desc || city, logo_url: row.logo_url || row.image_url || null, status: "active" },
+      restaurants: { name, cuisine: row.cuisine || row.category || "Food listing", city, owner_phone: phone, email: row.email || null, logo_url: row.logo_url || row.image_url || null, address: row.address || null, status: "active" },
+      marketplace_listings: { title: name, price: row.price || row.price_per_day || null, category: row.category || "Other", location: city, seller_name: row.seller_name || row.company || row.provider || row.company_name || "Seller", seller_phone: phone, description: desc, image_url: row.image_url || row.logo_url || null, status: "active" },
+    };
+    if (!payloads[target]) return;
+    if (!window.confirm(`Move "${name}" from ${table} to ${target}?`)) return;
+    const { error: insErr } = await supabase.from(target).insert(payloads[target]);
+    if (insErr) { alert("Couldn't move this — " + insErr.message); return; }
+    const { error: delErr } = await supabase.from(table).delete().eq("id", row.id);
+    if (delErr) { await supabase.from(table).update({ status: "blocked" }).eq("id", row.id); alert("Copied to the right page. Original could not be deleted, so it was blocked/hidden."); }
+    logAction(`Moved listing ${table} -> ${target}`, target, name);
     loadRows();
   }
 
@@ -11930,6 +11979,16 @@ function AdminListPage({ goBack, navigate, title, table, columns, showDriverActi
                   <button onClick={() => openDocuments(r)} className="w-full mt-2 flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
                     <Package size={12} /> View documents
                   </button>
+                )}
+
+                {["jobs","rental_listings","logistics_companies","restaurants","marketplace_listings"].includes(table) && (
+                  <div className="flex items-center gap-2 mt-3">
+                    <span className="text-[10px] font-semibold shrink-0" style={{ color: FAINT }}>Wrong page? Move to:</span>
+                    <select defaultValue="" onChange={(e) => { moveToPage(r, e.target.value); e.target.value = ""; }} className="flex-1 rounded-full px-3 py-2 text-xs font-semibold outline-none" style={{ background: BG, border: `1px solid ${BORDER}`, color: GOLD }}>
+                      <option value="" style={{ background: CARD }}>Choose right page…</option>
+                      {[["jobs","Jobs"],["rental_listings","Car Rentals"],["logistics_companies","Cargo / Transport"],["restaurants","Food"],["marketplace_listings","Marketplace"]].filter(([t]) => t !== table).map(([t, label]) => <option key={t} value={t} style={{ background: CARD }}>{label}</option>)}
+                    </select>
+                  </div>
                 )}
                 {statusToggle && (
                   <button onClick={() => toggleSold(r)} className="w-full mt-3 rounded-full py-2 text-xs font-semibold" style={{ background: r.status === "sold" ? "rgba(91,143,212,0.15)" : "rgba(192,117,91,0.12)", color: r.status === "sold" ? GREEN : "#C0755B" }}>
@@ -12779,7 +12838,7 @@ function AdminOverview({ navigate, goBack, onLogout }) {
             <RefreshCw size={13} /> Data Cleanup
           </button>
           <button onClick={() => navigate("admin_earnings")} className="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
-            <DollarSign size={13} /> Earnings
+            <Wallet size={13} /> Earnings
           </button>
           <button onClick={() => navigate("admin_broadcast")} className="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full shrink-0" style={{ background: GOLD, color: BG }}>
             <Bell size={13} /> Announce
@@ -12865,7 +12924,9 @@ const TAB_SCREENS = ["home", "activity", "wallet", "profile", "driver"];
 
 export default function SayyaraDriveApp() {
   const isAdminLink = typeof window !== "undefined" && window.location.search.includes("owner2026");
-  const [history, setHistory] = useState([isAdminLink ? "admin_login" : "welcome"]);
+  const PUBLIC_PATHS = { "/jobs": "jobs", "/rentals": "rentals", "/cargo": "logistics", "/transport": "logistics", "/food": "food", "/marketplace": "market", "/terms": "terms", "/privacy": "privacy", "/contact": "contact" };
+  const initialPublicScreen = typeof window !== "undefined" ? PUBLIC_PATHS[window.location.pathname.replace(/\/+$/, "") || "/"] : null;
+  const [history, setHistory] = useState([isAdminLink ? "admin_login" : (initialPublicScreen || "welcome")]);
   const [currentDriver, setCurrentDriver] = useState(null);
   const [activeFriendChat, setActiveFriendChat] = useState(null);
   const [currentCompany, setCurrentCompany] = useState(null);
@@ -12952,11 +13013,12 @@ export default function SayyaraDriveApp() {
         setSessionChecked(true);
         return;
       }
+      if (initialPublicScreen && !isAdminLink) { setSessionChecked(true); return; }
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (session?.user?.email) {
           const email = session.user.email;
-          const { data: adminRow } = await supabase.from("admins").select("*").eq("email", email).maybeSingle();
+          const { data: adminRow } = await supabase.from("admins").select("*").eq("email", email.trim().toLowerCase()).maybeSingle();
           if (adminRow) {
             setCurrentAdmin(adminRow);
             setHistory(["admin"]);
@@ -13049,20 +13111,28 @@ export default function SayyaraDriveApp() {
   function navigate(next) {
     if (TAB_SCREENS.includes(next)) setHistory([next]);
     else setHistory((h) => [...h, next]);
+    const publicPath = Object.keys(PUBLIC_PATHS).find((path) => PUBLIC_PATHS[path] === next);
+    if (publicPath && typeof window !== "undefined") window.history.pushState({}, "", publicPath);
+    if (next === "welcome" && typeof window !== "undefined") window.history.pushState({}, "", "/");
     logPageView(next);
   }
   function goBack() {
-    setHistory((h) => {
-      if (h.length > 1) return h.slice(0, -1);
-      return ["home"];
-    });
+    if (history.length <= 1) {
+      setHistory(["welcome"]);
+      if (typeof window !== "undefined") window.history.pushState({}, "", "/");
+      return;
+    }
+    setHistory((h) => h.slice(0, -1));
   }
   useEffect(() => { logPageView(history[0]); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const isTab = TAB_SCREENS.includes(screen);
 
   const SCREEN_MAP = {
-    welcome: <WelcomeScreen navigate={navigate} />,
+    welcome: <WelcomeScreen navigate={navigate} lang={lang} setLang={setLang} />,
+    terms: <LegalScreen goBack={goBack} type="terms" />,
+    privacy: <LegalScreen goBack={goBack} type="privacy" />,
+    contact: <LegalScreen goBack={goBack} type="contact" />,
     auth_choice: <AuthChoiceScreen goBack={goBack} navigate={navigate} />,
     register_choice: <RegisterChoiceScreen goBack={goBack} navigate={navigate} />,
     home: <Home navigate={navigate} lang={lang} setLang={setLang} t={t} currentDriver={currentDriver} driverLogout={driverLogout} />,
@@ -13131,7 +13201,7 @@ export default function SayyaraDriveApp() {
     admin_data_cleanup: <AdminDataCleanup goBack={goBack} navigate={navigate} />,
     admin_ride_stats: <AdminRideStats goBack={goBack} />,
     admin_security: <AdminSecurity goBack={goBack} />,
-    admin_marketplace_listings: <AdminListPage goBack={goBack} title="Marketplace" table="marketplace_listings" deletable statusToggle columns={[{key:"title",label:"Title"},{key:"seller_name",label:"Seller"},{key:"price",label:"Price"},{key:"category",label:"Category"},{key:"location",label:"Location"}]} addFields={[{key:"title",label:"Title",required:true},{key:"price",label:"Price (SAR)",required:true},{key:"category",label:"Category",type:"select",options:["Cars","Electronics","Furniture","Fashion","Spare parts"],required:true},{key:"location",label:"City",required:true},{key:"seller_name",label:"Seller name"},{key:"seller_phone",label:"Seller phone"},{key:"condition",label:"Condition (e.g. Excellent, Like New)"},{key:"year",label:"Year (cars only)"},{key:"km",label:"Mileage (cars only)"},{key:"image_url",label:"Image URL (optional)"}]} />,
+    admin_marketplace_listings: <AdminListPage goBack={goBack} title="Marketplace" table="marketplace_listings" deletable statusToggle columns={[{key:"title",label:"Title"},{key:"seller_name",label:"Seller"},{key:"price",label:"Price"},{key:"category",label:"Category"},{key:"location",label:"Location"}]} addFields={[{key:"title",label:"Title",required:true},{key:"price",label:"Price (SAR)",required:true},{key:"category",label:"Category",type:"select",options:["Cars","Electronics","Furniture","Fashion","Spare parts","Other"],required:true},{key:"location",label:"City",required:true},{key:"seller_name",label:"Seller name"},{key:"seller_phone",label:"Seller phone"},{key:"condition",label:"Condition (e.g. Excellent, Like New)"},{key:"year",label:"Year (cars only)"},{key:"km",label:"Mileage (cars only)"},{key:"image_url",label:"Image URL (optional)"}]} />,
     admin_restaurants: <AdminListPage goBack={goBack} title="Restaurants" table="restaurants" deletable blockable columns={[{key:"name",label:"Name"},{key:"cuisine",label:"Cuisine"},{key:"city",label:"City"},{key:"hours",label:"Hours"}]} addFields={[{key:"name",label:"Restaurant name",required:true},{key:"cuisine",label:"Cuisine (e.g. Arabic, Fast food)",required:true},{key:"city",label:"City",required:true},{key:"hours",label:"Hours (e.g. 10:00–23:00)"},{key:"food_category",label:"Photo type",type:"select",options:["rice","burger","dessert","pasta","butter-chicken"],required:true}]} />,
     admin_jobs: <AdminListPage goBack={goBack} title="Jobs" table="jobs" deletable blockable columns={[{key:"title",label:"Title"},{key:"company",label:"Company"},{key:"location",label:"Location"},{key:"pay",label:"Pay"}]} addFields={[{key:"title",label:"Job title",required:true},{key:"company",label:"Company name",required:true},{key:"location",label:"City",required:true},{key:"pay",label:"Pay",required:true},{key:"job_type",label:"Type",type:"select",options:["Full-time","Part-time","Flexible","Freelance"]},{key:"phone",label:"Contact phone"},{key:"description",label:"Description"}]} />,
     admin_partner_applications: <AdminListPage goBack={goBack} title="Applications" table="partner_applications" deletable columns={[{key:"full_name",label:"Name"},{key:"type",label:"Type"},{key:"phone",label:"Phone"},{key:"email",label:"Email"},{key:"city",label:"City"},{key:"district",label:"District"},{key:"details",label:"Details"}]} />,
