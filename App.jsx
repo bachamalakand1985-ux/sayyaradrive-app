@@ -7548,6 +7548,7 @@ function Profile({ goBack, navigate, currentDriver, driverLogout }) {
           <span className="flex items-center gap-3 text-sm"><Car size={15} color={GOLD} /> Switch to driver mode</span>
           <ChevronRight size={14} color="#5C736D" />
         </button>
+        <div className="rounded-2xl px-4 py-3" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold mb-2">🔔 Notify me for</p>{["Driver Jobs","Engineer Jobs","HSE Jobs","Surveyor Jobs","Manager Jobs","Other Jobs","Car Rentals","Food","Cargo","Marketplace"].map(c=>{const on=(localStorage.getItem("sd_notify")||"").split(",").includes(c);return <button key={c} onClick={async e=>{let a=(localStorage.getItem("sd_notify")||"").split(",").filter(Boolean);a=a.includes(c)?a.filter(x=>x!==c):[...a,c];localStorage.setItem("sd_notify",a.join(","));if(a.length&&"Notification" in window)await Notification.requestPermission();e.currentTarget.style.background=a.includes(c)?GOLD:BORDER;e.currentTarget.style.color=a.includes(c)?BG:MUTE;}} className="px-3 py-1.5 rounded-full text-[11px] m-1" style={{background:on?GOLD:BORDER,color:on?BG:MUTE}}>{c}</button>})}</div>
         <button onClick={() => navigate("notifications")} className="w-full flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
           <span className="flex items-center gap-3 text-sm"><Bell size={15} color={GOLD} /> Notifications</span>
           <ChevronRight size={14} color="#5C736D" />
