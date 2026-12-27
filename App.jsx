@@ -3705,7 +3705,7 @@ function CarRental({ goBack, navigate }) {
 
   useEffect(() => {
     async function loadRentalListings() {
-      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false });
+      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
       if (data) {
         setDbCars(data.map(mapRentalRow));
       }
@@ -5700,7 +5700,7 @@ function Marketplace({ goBack, navigate }) {
   useEffect(() => {
     async function loadListings() {
       const data = await cachedFetch("marketplace_listings", async () => {
-        const { data } = await supabase.from("marketplace_listings").select("*").eq("status", "active").order("created_at", { ascending: false });
+        const { data } = await supabase.from("marketplace_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
         return data;
       });
       if (data) {
@@ -5934,7 +5934,7 @@ function FoodDelivery({ goBack, navigate }) {
   useEffect(() => {
     async function loadRestaurants() {
       const data = await cachedFetch("restaurants", async () => {
-        const { data } = await supabase.from("restaurants").select("*").eq("status", "active").order("created_at", { ascending: false });
+        const { data } = await supabase.from("restaurants").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
         return data;
       });
       if (data) {
@@ -6366,7 +6366,7 @@ function CargoCompaniesList({ navigate, onSelectCompany }) {
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false });
+      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
       if (!cancelled) { setCompanies(data || []); setLoading(false); }
     }
     load();
@@ -6990,7 +6990,7 @@ function JobsPortal({ goBack, navigate }) {
   const postCan = postForm.title.trim() && postForm.company.trim() && postForm.email.trim() && postForm.password.length >= 6;
 
   async function loadJobs() {
-    const { data } = await supabase.from("jobs").select("*").eq("status", "active").order("created_at", { ascending: false });
+    const { data } = await supabase.from("jobs").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
     if (data) {
       setDbJobs(data.map((r) => ({
         id: `db-${r.id}`,
