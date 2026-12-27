@@ -7027,7 +7027,7 @@ function JobsPortal({ goBack, navigate }) {
   }, [tab]);
 
   const allJobs = dbJobs;
-  const filtered = allJobs.filter((j) =>
+  const filtered = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
     (category === "All" || j.category === category) &&
     smartMatch([j.title,j.company,j.location,j.description,j.category].join(" "),query)
   );
