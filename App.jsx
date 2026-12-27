@@ -5923,7 +5923,7 @@ function FoodDelivery({ goBack, navigate }) {
   const [openRestaurant, setOpenRestaurant] = useState(null);
   const [cart, setCart] = useState({}); const [stage, setStage] = useState("browse");
   const [query, setQuery] = useState("");
-  const [city, setCity] = useState("All Cities");
+  const [city, setCity] = useState(localStorage.getItem("sd_food_city")||""); const [myCity,setMyCity]=useState("");
   const [dbRestaurants, setDbRestaurants] = useState([]);
   const [bookingRef, setBookingRef] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
@@ -5961,6 +5961,7 @@ function FoodDelivery({ goBack, navigate }) {
       }
     }
     loadRestaurants();
+    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=(d.city||d.locality||"").replace(" Governorate","");if(c){setMyCity(c);setCity(prev=>prev||c);localStorage.setItem("sd_food_city",c);}}catch(e){}},()=>{});}
   }, []);
 
   const allRestaurants = dbRestaurants;
@@ -5987,11 +5988,9 @@ function FoodDelivery({ goBack, navigate }) {
   const cartItems = menu.filter((m) => cart[m.id]);
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
   const cartTotal = menu.reduce((s, m) => s + (cart[m.id] || 0) * m.price, 0);
-  const cityOptions = ["All Cities", ...Array.from(new Set(allRestaurants.map((r) => r.city)))];
-  const filteredRestaurants = allRestaurants.filter((r) =>
-    (city === "All Cities" || r.city === city) &&
-    ((r.name||"").toLowerCase().includes(query.toLowerCase()) || (r.cuisine||"").toLowerCase().includes(query.toLowerCase()) || (r.city||"").toLowerCase().includes(query.toLowerCase()))
-  );
+  const cityOptions = Array.from(new Set(allRestaurants.map((r) => r.city)));
+  const q=query.trim().toLowerCase();
+  const filteredRestaurants = allRestaurants.filter((r) => q ? ((r.name||"").toLowerCase().includes(q) || (r.cuisine||"").toLowerCase().includes(q) || (r.city||"").toLowerCase().includes(q)) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase())));
 
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
@@ -6217,13 +6216,13 @@ function FoodDelivery({ goBack, navigate }) {
       <div className="px-5 mb-4">
         <div className="flex items-center gap-2 rounded-full px-4 py-2.5 mb-2.5" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
           <Search size={15} color={FAINT} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search restaurants or cuisine..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search restaurant, cuisine or city..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
         </div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 rounded-full px-3.5 py-2 flex-1" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <MapPin size={13} color={GOLD} />
             <select value={city} onChange={(e) => setCity(e.target.value)} className="bg-transparent outline-none text-xs w-full" style={{ color: TEXT }}>
-              {cityOptions.map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
+              {myCity && <option value={myCity} style={{ background: CARD }}>📍 {myCity} (my city)</option>}{cityOptions.filter(c=>c!==myCity).map((c) => <option key={c} value={c} style={{ background: CARD }}>{c}</option>)}
             </select>
           </div>
           <span className="text-[11px] ml-3 shrink-0" style={{ color: FAINT }}>{filteredRestaurants.length} restaurants</span>
