@@ -3711,7 +3711,7 @@ function CarRental({ goBack, navigate }) {
 
   useEffect(() => {
     async function loadRentalListings() {
-      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
+      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(500);
       if (data) {
         setDbCars(data.map(mapRentalRow));
       }
