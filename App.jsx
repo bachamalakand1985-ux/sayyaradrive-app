@@ -1054,7 +1054,7 @@ function AppMenu({ onClose, navigate, currentDriver, driverLogout, identity }) {
 const SERVICE_SLIDES = [
   { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Saudi Arabia", sub: "Browse listings and contact the company directly. Ride booking coming soon.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more. Shopping checkout coming soon.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices. Food ordering coming soon.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "logistics", icon: Truck, eyebrow: "CARGO", title: "Cargo companies", sub: "Browse Saudi cargo and transport companies and contact them directly.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse driver jobs across Saudi Arabia. Never pay a fee to apply.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Driver registration", sub: "Register your interest. Ride booking coming soon.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
@@ -6079,7 +6079,7 @@ function FoodDelivery({ goBack, navigate }) {
               <p className="text-sm font-semibold" style={{ color: MUTE }}>Total</p>
               <p className="text-lg font-semibold" style={{ color: GOLD }}>{cartTotal} SAR</p>
             </div>
-            <button onClick={() => customerName.trim() && customerPhone.trim() && !saving && confirmOrder()} disabled={!customerName.trim() || !customerPhone.trim() || saving} className="w-full rounded-full py-3.5 text-sm font-semibold" style={{ background: customerName.trim() && customerPhone.trim() && !saving ? GOLD : BORDER, color: customerName.trim() && customerPhone.trim() && !saving ? BG : "#5C736D" }}>Ordering coming soon</button>
+            <button onClick={() => customerName.trim() && customerPhone.trim() && !saving && confirmOrder()} disabled={!customerName.trim() || !customerPhone.trim() || saving} className="w-full rounded-full py-3.5 text-sm font-semibold" style={{ background: customerName.trim() && customerPhone.trim() && !saving ? GOLD : BORDER, color: customerName.trim() && customerPhone.trim() && !saving ? BG : "#5C736D" }}>Contact restaurant</button>
           </>
         )}
       </div>
@@ -6108,7 +6108,7 @@ function FoodDelivery({ goBack, navigate }) {
           <span className="flex items-center gap-1"><MapPin size={11} /> {openRestaurant.city}</span>
           {openRestaurant.hours && <span className="flex items-center gap-1"><Clock size={11} /> {openRestaurant.hours}</span>}
           {openRestaurant.rating && <span className="flex items-center gap-1"><Star size={11} color={GOLD} /> {openRestaurant.rating}</span>}
-          <span className="flex items-center gap-1"><Truck size={11} color={GREEN} /> Ordering coming soon</span>
+          <span className="flex items-center gap-1"><Truck size={11} color={GREEN} /> Menu & prices</span>
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {openRestaurant.phone && <a href={`tel:${openRestaurant.phone}`} className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>Call restaurant</a>}
@@ -6196,7 +6196,7 @@ function FoodDelivery({ goBack, navigate }) {
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Food listings</span>
         </div>
         <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Restaurants & menus</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Saudi Arabia. Food ordering coming soon.</p>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Saudi Arabia.</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           <button onClick={() => navigate("register_food")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>
             <UtensilsCrossed size={13} /> List your restaurant
