@@ -571,8 +571,8 @@ const RTL_LANGS = ["ar", "ur"];
 const TRANSLATIONS = {
   en: {
     tagline: "Driver jobs, car rentals, cargo, food and marketplace listings in Saudi Arabia.",
-    whereTo: "Browse listings",
-    bookRideNow: "Driver jobs in Saudi Arabia",
+    whereTo: "Where to?",
+    bookRideNow: "Book a Ride",
     bookARide: "Ride booking coming soon",
     cityTab: "City",
     driverHeader: "Driver",
@@ -595,8 +595,8 @@ const TRANSLATIONS = {
   },
   ar: {
     tagline: "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق في السعودية.",
-    whereTo: "تصفح القوائم",
-    bookRideNow: "وظائف سائقين في السعودية",
+    whereTo: "إلى أين؟",
+    bookRideNow: "احجز رحلة",
     bookARide: "حجز الرحلات قريباً",
     cityTab: "المدينة",
     driverHeader: "السائق",
@@ -619,8 +619,8 @@ const TRANSLATIONS = {
   },
   ur: {
     tagline: "سعودی عرب میں ڈرائیور ملازمتیں، کار کرایہ، کارگو، کھانا اور مارکیٹ لسٹنگز۔",
-    whereTo: "لسٹنگز دیکھیں",
-    bookRideNow: "سعودی عرب میں ڈرائیور ملازمتیں",
+    whereTo: "کہاں جانا ہے؟",
+    bookRideNow: "سواری بک کریں",
     bookARide: "سواری بکنگ جلد آ رہی ہے",
     cityTab: "شہر",
     driverHeader: "ڈرائیور",
@@ -1245,7 +1245,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
         <div className="lg:grid lg:grid-cols-5 lg:gap-6 lg:px-5 lg:items-start">
           <div className="relative px-5 mb-8 lg:px-0 lg:col-span-2 lg:mb-0">
             <button
-              onClick={() => navigate("jobs")}
+              onClick={() => navigate("ride")}
               className="relative w-full text-left rounded-3xl p-6 overflow-hidden active:scale-[0.99] transition-transform lg:h-full"
               style={{
                 background: `linear-gradient(135deg, ${CARD} 0%, #142347 100%)`,
@@ -1262,7 +1262,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
                   <p className="text-[10px] uppercase tracking-widest" style={{ color: GOLD }}>Welcome, {identity.name?.split(" ")[0] || "there"}</p>
                   <p className="text-[10px] uppercase tracking-widest mt-2.5" style={{ color: GOLD }}>{t("whereTo")}</p>
                   <p className="text-xl font-semibold mt-1.5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t("bookRideNow")}</p>
-                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Listings and information · Ride booking & shopping coming soon</p>
+                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Ride booking coming soon · Driver jobs, rentals, cargo, food & market below</p>
                 </div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ background: `linear-gradient(135deg, ${GOLD}, #B8863B)`, boxShadow: "0 6px 16px rgba(217,166,83,0.4)" }}>
                   <ChevronRight size={22} color={BG} style={{ transform: RTL_LANGS.includes(lang) ? "rotate(180deg)" : "none" }} />
