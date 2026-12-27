@@ -5734,7 +5734,7 @@ function Marketplace({ goBack, navigate }) {
   }, []);
 
   const allListings = dbListings; const myCity=useMyCity();
-  const filtered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query) : isLocal(l.location,myCity)));
+  const localFiltered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query) : isLocal(l.location,myCity))); const filtered = localFiltered.length ? localFiltered : allListings.filter((l)=>category==="All"||l.category===category);
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
@@ -5995,7 +5995,7 @@ function FoodDelivery({ goBack, navigate }) {
   const cartTotal = menu.reduce((s, m) => s + (cart[m.id] || 0) * m.price, 0);
   const cityOptions = Array.from(new Set(allRestaurants.map((r) => r.city)));
   const q=query.trim().toLowerCase();
-  const filteredRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase())));
+  const localRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase()))); const filteredRestaurants = localRestaurants.length ? localRestaurants : allRestaurants;
 
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
