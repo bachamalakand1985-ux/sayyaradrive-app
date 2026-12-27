@@ -8372,7 +8372,10 @@ function WelcomeScreen({ navigate, lang, setLang }) {
           <span className="flex items-center gap-1.5"><Shield size={12} color={GREEN} /> {ar ? "تحقق من التفاصيل" : "Verify details"}</span>
           <span className="flex items-center gap-1.5"><Wallet size={12} color={GREEN} /> SAR</span>
         </div>
-        <button onClick={() => navigate("auth_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: GOLD, color: BG, boxShadow: "0 8px 20px rgba(217,166,83,0.3)" }}>
+        <button onClick={() => navigate("home")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: GOLD, color: BG, boxShadow: "0 8px 20px rgba(217,166,83,0.3)" }}>
+          {ar ? "دخول التطبيق" : lang === "ur" ? "ایپ میں داخل ہوں" : "Enter App"}
+        </button>
+        <button onClick={() => navigate("auth_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
           {ar ? "تسجيل الدخول / إنشاء حساب" : "Log in / Sign up"}
         </button>
         <button onClick={() => navigate("register_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-5" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
