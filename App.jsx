@@ -8328,15 +8328,16 @@ function LegalScreen({ goBack, type }) {
 
 function WelcomeScreen({ navigate, lang, setLang }) {
   const ar = lang === "ar";
+  const ur = lang === "ur";
   const tiles = [
-    { icon: Briefcase, label: ar ? "وظائف" : "Jobs", route: "jobs" },
-    { icon: Key, label: ar ? "تأجير" : "Rentals", route: "rentals" },
-    { icon: Truck, label: ar ? "شحن" : "Cargo", route: "logistics" },
-    { icon: UtensilsCrossed, label: ar ? "طعام" : "Food", route: "food" },
-    { icon: ShoppingBag, label: ar ? "السوق" : "Market", route: "market" },
+    { icon: Briefcase, label: ar ? "وظائف" : ur ? "نوکریاں" : "Jobs", route: "jobs" },
+    { icon: Key, label: ar ? "تأجير" : ur ? "کرایہ" : "Rentals", route: "rentals" },
+    { icon: Truck, label: ar ? "شحن" : ur ? "کارگو" : "Cargo", route: "logistics" },
+    { icon: UtensilsCrossed, label: ar ? "طعام" : ur ? "کھانا" : "Food", route: "food" },
+    { icon: ShoppingBag, label: ar ? "السوق" : ur ? "مارکیٹ" : "Market", route: "market" },
   ];
   return (
-    <div className="min-h-screen relative overflow-hidden flex flex-col justify-end" style={{ background: BG, color: TEXT }} dir={ar ? "rtl" : "ltr"}>
+    <div className="min-h-screen relative overflow-hidden flex flex-col justify-end" style={{ background: BG, color: TEXT }} dir={ar || ur ? "rtl" : "ltr"}>
       <SkylineBackground opacity={1} />
       <div className="relative z-10 px-6 pb-8 flex flex-col items-center text-center">
         <div className="flex items-center gap-2 mb-5" dir="ltr">
@@ -8346,16 +8347,16 @@ function WelcomeScreen({ navigate, lang, setLang }) {
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-5" style={{ background: "rgba(217,166,83,0.14)", border: `1px solid rgba(217,166,83,0.3)` }}>
           <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
-          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>{ar ? "السعودية · قوائم ومعلومات" : "Saudi Arabia · Listings & information"}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>{ar ? "السعودية · قوائم ومعلومات" : ur ? "سعودی عرب · فہرست اور معلومات" : "Saudi Arabia · Listings & information"}</span>
         </div>
         <div className="flex items-center gap-2.5 mb-3">
           <img loading="lazy" decoding="async" src={LOGO_URI} alt="SayyaraDrive" className="h-16 w-auto" style={{ filter: "drop-shadow(0 6px 18px rgba(217,166,83,0.4))" }} />
         </div>
         <h2 className="text-lg font-semibold leading-snug max-w-xs" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-          {ar ? "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق" : "Driver jobs, car rentals, cargo, food & marketplace"}
+          {ar ? "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق" : ur ? "ڈرائیور نوکریاں، گاڑی کرایہ، کارگو، کھانا اور مارکیٹ" : "Driver jobs, car rentals, cargo, food & marketplace"}
         </h2>
         <p className="text-sm mt-2 mb-5 max-w-xs" style={{ color: MUTE }}>
-          {ar ? "تصفح القوائم في السعودية وتواصل مباشرة مع الشركة. حجز الرحلات والتسوق قريباً." : "Browse listings in Saudi Arabia and contact companies directly. Ride booking & shopping coming soon."}
+          {ar ? "تصفح القوائم في السعودية وتواصل مباشرة مع الشركة. حجز الرحلات والتسوق قريباً." : ur ? "سعودی عرب میں فہرست دیکھیں اور کمپنی سے براہ راست رابطہ کریں۔ رائیڈ بکنگ اور شاپنگ جلد آ رہی ہے۔" : "Browse listings in Saudi Arabia and contact companies directly. Ride booking & shopping coming soon."}
         </p>
         <div className="grid grid-cols-5 gap-2 mb-6 w-full max-w-sm">
           {tiles.map(({ icon: Icon, label, route }) => (
@@ -8368,23 +8369,23 @@ function WelcomeScreen({ navigate, lang, setLang }) {
           ))}
         </div>
         <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mb-7 text-[11px]" style={{ color: FAINT }}>
-          <span className="flex items-center gap-1.5"><MapPin size={12} color={GREEN} /> {ar ? "قوائم سعودية" : "Saudi listings"}</span>
-          <span className="flex items-center gap-1.5"><Shield size={12} color={GREEN} /> {ar ? "تحقق من التفاصيل" : "Verify details"}</span>
+          <span className="flex items-center gap-1.5"><MapPin size={12} color={GREEN} /> {ar ? "قوائم سعودية" : ur ? "سعودی فہرست" : "Saudi listings"}</span>
+          <span className="flex items-center gap-1.5"><Shield size={12} color={GREEN} /> {ar ? "تحقق من التفاصيل" : ur ? "تفصیل چیک کریں" : "Verify details"}</span>
           <span className="flex items-center gap-1.5"><Wallet size={12} color={GREEN} /> SAR</span>
         </div>
         <button onClick={() => navigate("home")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: GOLD, color: BG, boxShadow: "0 8px 20px rgba(217,166,83,0.3)" }}>
-          {ar ? "دخول التطبيق" : lang === "ur" ? "ایپ میں داخل ہوں" : "Enter App"}
+          {ar ? "دخول التطبيق" : ur ? "ایپ میں داخل ہوں" : "Enter App"}
         </button>
         <button onClick={() => navigate("auth_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-3" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
-          {ar ? "تسجيل الدخول / إنشاء حساب" : "Log in / Sign up"}
+          {ar ? "تسجيل الدخول / إنشاء حساب" : ur ? "لاگ ان / اکاؤنٹ بنائیں" : "Log in / Sign up"}
         </button>
         <button onClick={() => navigate("register_choice")} className="w-full max-w-sm rounded-full py-4 text-sm font-semibold mb-5" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
-          {ar ? "تسجيل شركة" : "Register"}
+          {ar ? "تسجيل شركة" : ur ? "رجسٹر کریں" : "Register"}
         </button>
         <div className="flex items-center gap-4 text-[11px] font-semibold" style={{ color: GOLD }}>
-          <button onClick={() => navigate("terms")}>{ar ? "الشروط" : "Terms"}</button>
-          <button onClick={() => navigate("privacy")}>{ar ? "الخصوصية" : "Privacy"}</button>
-          <button onClick={() => navigate("contact")}>{ar ? "تواصل" : "Contact"}</button>
+          <button onClick={() => navigate("terms")}>{ar ? "الشروط" : ur ? "شرائط" : "Terms"}</button>
+          <button onClick={() => navigate("privacy")}>{ar ? "الخصوصية" : ur ? "پرائیویسی" : "Privacy"}</button>
+          <button onClick={() => navigate("contact")}>{ar ? "تواصل" : ur ? "رابطہ" : "Contact"}</button>
         </div>
         <p className="text-[10px] mt-3" style={{ color: FAINT }}>{SUPPORT_EMAIL}</p>
       </div>
