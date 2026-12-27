@@ -5793,10 +5793,10 @@ function Marketplace({ goBack, navigate }) {
           <div className="px-5 mb-4 flex gap-2 overflow-x-auto">
             {CATEGORIES.map((c) => <button key={c} onClick={() => setCategory(c)} className="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0" style={{ background: category === c ? GOLD : CARD, color: category === c ? BG : MUTE, border: category === c ? "none" : `1px solid ${BORDER}` }}>{c}</button>)}
           </div>
-          <div className="px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="px-3 grid grid-cols-2 lg:grid-cols-4 gap-2">
             {filtered.map((l) => (
               <div key={l.id} onClick={() => l.storeId && openStore(l.storeId)} className="rounded-2xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}`, cursor: l.storeId ? "pointer" : "default" }}>
-                <div className="h-36 relative" style={{ background: BORDER }}>
+                <div className="relative" style={{ background: BORDER, aspectRatio:"1/1" }}>
                   {l.img ? <img src={l.img} alt={l.title} loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <div className="w-full h-full flex items-center justify-center"><ShoppingBag size={28} color={GOLD} /></div>}
                   {l.tag && <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-semibold flex items-center gap-1" style={{ background: GOLD, color: BG }}><Star size={9} /> {l.tag}</span>}
                   {l.condition && <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-semibold" style={{ background: "rgba(91,143,212,0.85)", color: "#fff" }}>{l.condition}</span>}
@@ -5811,8 +5811,7 @@ function Marketplace({ goBack, navigate }) {
                     </span>
                   )}
                 </div>
-                <div className="p-3.5">
-                  <p className="text-sm font-semibold leading-tight">{l.title}</p>
+                <div className="p-2.5"><p className="text-base font-bold" style={{color:GOLD}}>{l.price ? `${l.price.toLocaleString("en-SA")} SAR` : "Contact for price"}</p><p className="text-[13px] leading-tight mt-0.5">{l.title}</p>
                   <p className="text-[11px] mt-1" style={{ color: MUTE }}>📍 {l.location}</p>
                   <p className="text-[11px] mt-0.5 font-semibold" style={{ color: GOLD }}>{l.seller} · {l.category}</p>
                   {l.description && <p className="text-[11px] mt-1" style={{ color: FAINT }}>{l.description.slice(0, 110)}{l.description.length > 110 ? "…" : ""}</p>}
