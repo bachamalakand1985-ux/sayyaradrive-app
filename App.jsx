@@ -1262,7 +1262,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
                   <p className="text-[10px] uppercase tracking-widest" style={{ color: GOLD }}>Welcome, {identity.name?.split(" ")[0] || "there"}</p>
                   <p className="text-[10px] uppercase tracking-widest mt-2.5" style={{ color: GOLD }}>{t("whereTo")}</p>
                   <p className="text-xl font-semibold mt-1.5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t("bookRideNow")}</p>
-                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Ride booking coming soon · Driver jobs, rentals, cargo, food & market below</p>
+                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Driver jobs, rentals, cargo, food & marketplace in Saudi Arabia</p>
                 </div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ background: `linear-gradient(135deg, ${GOLD}, #B8863B)`, boxShadow: "0 6px 16px rgba(217,166,83,0.4)" }}>
                   <ChevronRight size={22} color={BG} style={{ transform: RTL_LANGS.includes(lang) ? "rotate(180deg)" : "none" }} />
