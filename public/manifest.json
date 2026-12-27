@@ -1,7 +1,7 @@
 {
   "name": "SayyaraDrive",
   "short_name": "SayyaraDrive",
-  "description": "One app. Every way to move, earn, and deliver.",
+  "description": "Driver jobs, car rentals, cargo companies, restaurants and marketplace listings in Saudi Arabia. Ride booking and shopping coming soon.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
