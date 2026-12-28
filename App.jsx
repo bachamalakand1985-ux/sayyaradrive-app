@@ -1052,7 +1052,7 @@ function AppMenu({ onClose, navigate, currentDriver, driverLogout, identity }) {
 
 /* ---------- DASHBOARD SERVICE SLIDESHOW ---------- */
 const SERVICE_SLIDES = [
-  { id: "jobs", icon: Briefcase, eyebrow: "DAILY SAUDI NEWS", title: "Daily Saudi News — روزانہ سعودی خبر", sub: "Workers aur visa updates roz yahan. Daily worker & visa news for Saudi Arabia.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "saudi_news", icon: Briefcase, eyebrow: "DAILY SAUDI NEWS", title: "Daily Saudi News — روزانہ سعودی خبر", sub: "Workers aur visa updates roz yahan. Daily worker & visa news for Saudi Arabia.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Saudi Arabia", sub: "Browse listings and contact the company directly. Ride booking coming soon.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more. Shopping checkout coming soon.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
@@ -10086,6 +10086,16 @@ function CommentsBox(){
  return <div className="rounded-2xl px-4 py-3" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold mb-2">💬 Comments</p><div className="flex gap-2"><input value={txt} onChange={e=>setTxt(e.target.value)} placeholder="Write your comment..." className="flex-1 rounded-full px-3 py-2 text-sm" style={{background:BG,color:"#fff",border:`1px solid ${BORDER}`}}/><button onClick={send} className="px-4 rounded-full text-sm font-semibold" style={{background:GOLD,color:BG}}>Post</button></div>{list.map((c,i)=><div key={i} className="mt-3 text-sm"><p>{c.t}</p><p className="text-xs mt-1" style={{color:GOLD}}>SayyaraDrive: {c.r}</p></div>)}</div>;
 }
 
+
+function SaudiNewsScreen({goBack}){
+ const news=[
+  {t:"Iqama renewal / اقامہ تجدید",d:"Workers: iqama expiry Absher par check karo, renewal time par karwao. Check iqama expiry on Absher and renew on time."},
+  {t:"Visa updates / ویزا اپڈیٹ",d:"New visa, transfer aur exit re-entry rules roz check karo. Daily check visa, transfer and exit re-entry updates."},
+  {t:"Worker rights / مزدور حقوق",d:"Salary time par na mile to Qiwa / MHRSD par complaint karo. If salary delayed, complain via Qiwa / MHRSD."},
+ ];
+ return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><div key={i} className="rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold" style={{color:GOLD}}>{n.t}</p><p className="text-xs mt-1" style={{color:MUTE}}>{n.d}</p></div>)}</div></div>;
+}
+
 function SupportChatScreen({ goBack, currentDriver }) {
   const identity = resolveIdentity(currentDriver);
   const me = { phone: identity.id, name: identity.name };
@@ -13199,6 +13209,7 @@ export default function SayyaraDriveApp() {
     admin_analytics: <AdminAnalytics goBack={goBack} />,
     admin_ride_chats: <AdminRideChats goBack={goBack} />,
     admin_support_inbox: <AdminSupportInbox goBack={goBack} />,
+    saudi_news: <SaudiNewsScreen goBack={goBack} />,
     support_chat: <SupportChatScreen goBack={goBack} currentDriver={currentDriver} />,
     admin_rental_bookings: <AdminListPage goBack={goBack} title="Car Rentals" table="rental_bookings" deletable blockable columns={[{key:"renter_name",label:"Renter"},{key:"provider",label:"Company"},{key:"car_model",label:"Car"},{key:"pickup_date",label:"Pickup"},{key:"return_date",label:"Return"},{key:"total_price",label:"Total"}]} />,
     admin_food_orders: <AdminListPage goBack={goBack} title="Food Delivery" table="food_orders" deletable blockable columns={[{key:"restaurant_name",label:"Restaurant"},{key:"customer_name",label:"Customer"},{key:"total",label:"Total"}]} />,
