@@ -6464,13 +6464,11 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
             {info.maps && <a href={info.maps} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold" style={{ color: GOLD }}>Open in Google Maps</a>}
           </div>
         </div>
-        {info.services.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>SERVICES</p><div className="flex flex-wrap gap-1.5">{info.services.map((x) => <span key={x} className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>{x}</span>)}</div></div>)}
+        {info.services.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>SERVICES</p><div className="flex flex-wrap gap-1.5">{info.services.map((x) => <a key={x} href={`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" "+x+" Saudi Arabia")}`} target="_blank" rel="noopener noreferrer" className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>{x} ↗</a>)}</div></div>)}
         {info.vehicles.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>VEHICLE TYPES</p><div className="flex flex-wrap gap-1.5">{info.vehicles.map((x) => <span key={x} className="text-[11px] px-2.5 py-1 rounded-full font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>🚚 {x}</span>)}</div></div>)}
-        <p className="text-[11px] mb-4" style={{ color: FAINT }}>Listing / information only — contact the company directly. Parcel booking coming soon.</p>
+        <p className="text-[11px] mb-4" style={{ color: FAINT }}>Parcel shipping — contact the company directly to book.</p>
 
-        <div className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{ background: CARD, border: `1px dashed ${BORDER}`, color: MUTE }}>
-          <Package size={15} /> Parcel booking — coming soon
-        </div>
+        <a href={company.owner_phone?`https://wa.me/${company.owner_phone.replace(/\D/g,"")}?text=${encodeURIComponent("Hi, I want to ship a parcel with "+company.company_name+" via SayyaraDrive. Please share price.")}`:`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" parcel shipping Saudi Arabia")}`} target="_blank" rel="noopener noreferrer" className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{background:GOLD,color:BG}}><Package size={15}/> Book Parcel Shipping</a>
 
         <div className="flex gap-2 mb-6">
           {company.owner_phone && (
