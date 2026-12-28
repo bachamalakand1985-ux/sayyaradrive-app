@@ -10093,7 +10093,7 @@ function SaudiNewsScreen({goBack}){
   {t:"Visa updates / ویزا اپڈیٹ",d:"New visa, transfer aur exit re-entry rules roz check karo. Daily check visa, transfer and exit re-entry updates."},
   {t:"Worker rights / مزدور حقوق",d:"Salary time par na mile to Qiwa / MHRSD par complaint karo. If salary delayed, complain via Qiwa / MHRSD."},
  ];
- return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><div key={i} className="rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold" style={{color:GOLD}}>{n.t}</p><p className="text-xs mt-1" style={{color:MUTE}}>{n.d}</p></div>)}</div></div>;
+ const [open,setOpen]=useState(null); return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(open===i?null:i)} className="text-left" className="rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold" style={{color:GOLD}}>{n.t}</p><p className="text-xs mt-1" style={{color:MUTE}}>{n.d}</p>{open===i&&<p className="text-xs mt-2" style={{color:TEXT}}>Detail: Absher / Qiwa / MHRSD official app par check karo. Koi agent ko paisa mat do.</p>}</button>)}</div></div>;
 }
 
 function SupportChatScreen({ goBack, currentDriver }) {
