@@ -1052,6 +1052,7 @@ function AppMenu({ onClose, navigate, currentDriver, driverLogout, identity }) {
 
 /* ---------- DASHBOARD SERVICE SLIDESHOW ---------- */
 const SERVICE_SLIDES = [
+  { id: "jobs", icon: Briefcase, eyebrow: "DAILY SAUDI NEWS", title: "Daily Saudi News — روزانہ سعودی خبر", sub: "Workers aur visa updates roz yahan. Daily worker & visa news for Saudi Arabia.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Saudi Arabia", sub: "Browse listings and contact the company directly. Ride booking coming soon.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more. Shopping checkout coming soon.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
