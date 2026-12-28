@@ -3566,20 +3566,6 @@ function CompanyProfileModal({ company, onClose }) {
           <div className="flex justify-center py-10"><SearchingAnimation /></div>
         ) : vehicles.length === 0 ? null : (
           <>
-            <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>FLEET — {vehicles.length} VEHICLE{vehicles.length !== 1 ? "S" : ""}</p>
-            {Object.keys(categoryCounts).length === 0 ? (
-              <p className="text-xs mb-6" style={{ color: FAINT }}>This company hasn't listed vehicle categories yet.</p>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
-                {Object.entries(categoryCounts).map(([cat, count]) => (
-                  <div key={cat} className="rounded-xl px-3 py-3 text-center" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-                    <p className="text-lg font-bold" style={{ color: GOLD }}>{count}</p>
-                    <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{cat}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
             {allPhotos.length > 0 && (
               <>
                 <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>PHOTOS</p>
@@ -6492,19 +6478,6 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
           <div className="flex justify-center py-10"><SearchingAnimation /></div>
         ) : (
           <>
-            <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>FLEET — {vehicles.length} VEHICLE{vehicles.length !== 1 ? "S" : ""}</p>
-            {Object.keys(categoryCounts).length === 0 ? (
-              <p className="text-xs mb-6" style={{ color: FAINT }}>Vehicle types above; contact company for fleet details.</p>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
-                {Object.entries(categoryCounts).map(([cat, count]) => (
-                  <div key={cat} className="rounded-xl px-3 py-3 text-center" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-                    <p className="text-lg font-bold" style={{ color: GOLD }}>{count}</p>
-                    <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{cat}</p>
-                  </div>
-                ))}
-              </div>
-            )}
             {allPhotos.length > 0 && (
               <>
                 <p className="text-sm font-semibold mb-3" style={{ color: GREEN }}>PHOTOS</p>
