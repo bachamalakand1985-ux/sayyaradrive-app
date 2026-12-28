@@ -10089,10 +10089,10 @@ function CommentsBox(){
 
 function SaudiNewsScreen({goBack}){
  const news=[
-  {date:"28 Dec 2026",t:"Jeddah rain, weather update",u:"جدہ میں بارش، موسم اپڈیٹ",d:"Jeddah mein barish report hui, safar mein ehtiyat karo. Rain reported in Jeddah, travel carefully."},
-  {date:"28 Dec 2026",t:"Car dealers fined SAR 5.8 million",u:"کار ڈیلرز کو 58 لاکھ ریال جرمانہ",d:"Commerce Ministry ne 24 car dealers ko customer rules par fine kiya. Commerce Ministry fined 24 car dealers for consumer violations."},
-  {date:"28 Dec 2026",t:"Saudi stock market down",u:"سعودی اسٹاک مارکیٹ نیچے",d:"Saudi stock index 9,749 points par band hua. Saudi stock index closed at 9,749 points."},
-  {date:"28 Dec 2026",t:"Visa overstay warning",u:"ویزا ختم ہونے پر وارننگ",d:"Visa khatam honay par mulk na chora to SAR 50,000 tak fine ho sakta hai. Overstaying visa can bring fine up to SAR 50,000."},
+  {date:"28 Dec 2026",t:"Jeddah rain",u:"جدہ میں بارش",d:"جدہ میں بارش کی اطلاع ملی ہے۔ سڑکوں پر پھسلن ہو سکتی ہے، گاڑی آہستہ چلائیں اور سفر میں احتیاط کریں۔ Rain reported in Jeddah. Roads may be slippery, drive slowly and travel carefully."},
+  {date:"28 Dec 2026",t:"Car dealers fined",u:"کار ڈیلرز کو جرمانہ",d:"وزارت تجارت نے 24 کار ڈیلرز کو صارفین کے حقوق نہ دینے پر مجموعی طور پر 58 لاکھ ریال سے زیادہ جرمانہ کیا۔ Ministry of Commerce fined 24 car dealers over SAR 5.8 million for failing consumer obligations."},
+  {date:"28 Dec 2026",t:"Stock market",u:"اسٹاک مارکیٹ",d:"سعودی اسٹاک مارکیٹ کا انڈیکس 9,749 پوائنٹس پر بند ہوا، آج معمولی کمی ہوئی۔ Saudi stock index closed at 9,749 points, slightly lower today."},
+  {date:"28 Dec 2026",t:"Visa overstay warning",u:"ویزا ختم ہونے پر وارننگ",d:"وزارت داخلہ نے کہا ہے کہ ویزا ختم ہونے کے بعد ملک نہ چھوڑنے والے کو 50,000 ریال تک جرمانہ، قید اور ملک بدری ہو سکتی ہے۔ وقت پر ویزا کی تاریخ دیکھیں۔ Interior Ministry: overstaying visa can bring fine up to SAR 50,000, jail and deportation. Check your visa date on time."},
  ];
  const [open,setOpen]=useState(null);
  if(open!==null){const n=news[open];return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={()=>setOpen(null)}/><div className="px-5"><p className="text-[11px]" style={{color:MUTE}}>{n.date} · SayyaraDrive News</p><h2 className="text-xl font-bold mt-2" style={{color:GOLD}}>{n.t}</h2><p className="text-lg mt-1" style={{color:GOLD}}>{n.u}</p><p className="text-sm mt-4 whitespace-pre-line leading-relaxed">{n.d}</p></div></div>;}
