@@ -10089,9 +10089,9 @@ function CommentsBox(){
 
 function SaudiNewsScreen({goBack}){
  const news=[
-  {t:"Iqama renewal / اقامہ تجدید",d:"Workers: iqama expiry Absher par check karo, renewal time par karwao. Check iqama expiry on Absher and renew on time."},
-  {t:"Visa updates / ویزا اپڈیٹ",d:"New visa, transfer aur exit re-entry rules roz check karo. Daily check visa, transfer and exit re-entry updates."},
-  {t:"Worker rights / مزدور حقوق",d:"Salary time par na mile to Qiwa / MHRSD par complaint karo. If salary delayed, complain via Qiwa / MHRSD."},
+  {t:"31 Dec deadline / 31 دسمبر آخری تاریخ",d:"Purana expired work permit 31 Dec tak renew karwao. Workers with long-expired permits must renew by 31 December."},
+  {t:"Inspection campaign / چیکنگ مہم",d:"Saudi mein iqama/labour checking chal rahi hai, documents saath rakho. Inspection campaign ongoing, keep documents with you."},
+  {t:"Domestic worker rules / گھریلو ملازم قوانین",d:"Naye rules March 2027 se: 10 ghante kaam, overtime pay. New rules from March 2027: 10-hour cap, overtime pay."},
  ];
  const [open,setOpen]=useState(null); return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(open===i?null:i)} className="text-left" className="rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold" style={{color:GOLD}}>{n.t}</p><p className="text-xs mt-1" style={{color:MUTE}}>{n.d}</p>{open===i&&<p className="text-xs mt-2" style={{color:TEXT}}>Detail: Absher / Qiwa / MHRSD official app par check karo. Koi agent ko paisa mat do.</p>}</button>)}</div></div>;
 }
