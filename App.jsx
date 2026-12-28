@@ -10089,11 +10089,13 @@ function CommentsBox(){
 
 function SaudiNewsScreen({goBack}){
  const news=[
-  {t:"31 Dec deadline / 31 دسمبر آخری تاریخ",d:"Purana expired work permit 31 Dec tak renew karwao. Workers with long-expired permits must renew by 31 December."},
-  {t:"Inspection campaign / چیکنگ مہم",d:"Saudi mein iqama/labour checking chal rahi hai, documents saath rakho. Inspection campaign ongoing, keep documents with you."},
-  {t:"Domestic worker rules / گھریلو ملازم قوانین",d:"Naye rules March 2027 se: 10 ghante kaam, overtime pay. New rules from March 2027: 10-hour cap, overtime pay."},
+  {date:"28 Dec 2026",t:"31 Dec deadline",u:"31 دسمبر آخری تاریخ",d:"Purana expired work permit 31 Dec tak renew karwao, warna fine aur deport ho sakta hai. Employer se abhi baat karo. Workers with long-expired permits must renew by 31 December, otherwise fine and deportation. Talk to your employer now."},
+  {date:"28 Dec 2026",t:"Inspection campaign",u:"چیکنگ مہم",d:"Saudi mein iqama aur labour checking chal rahi hai. Documents hamesha saath rakho, iqama valid rakho. Iqama and labour inspection is ongoing in Saudi Arabia. Always keep documents with you and keep iqama valid."},
+  {date:"28 Dec 2026",t:"Domestic worker rules",u:"گھریلو ملازم قوانین",d:"Naye rules March 2027 se: roz 10 ghante kaam, zyada kaam par overtime pay milegi. New rules from March 2027: 10 hours work daily, overtime pay for extra work."},
  ];
- const [open,setOpen]=useState(null); return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(open===i?null:i)} className="text-left" className="rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-sm font-semibold" style={{color:GOLD}}>{n.t}</p><p className="text-xs mt-1" style={{color:MUTE}}>{n.d}</p>{open===i&&<p className="text-xs mt-2" style={{color:TEXT}}>Brief: Documents saath rakho, iqama valid rakho. Keep documents, keep iqama valid.</p>}</button>)}</div></div>;
+ const [open,setOpen]=useState(null);
+ if(open!==null){const n=news[open];return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={()=>setOpen(null)}/><div className="px-5"><p className="text-[11px]" style={{color:MUTE}}>{n.date} · SayyaraDrive News</p><h2 className="text-xl font-bold mt-2" style={{color:GOLD}}>{n.t}</h2><p className="text-lg mt-1" style={{color:GOLD}}>{n.u}</p><p className="text-sm mt-4 whitespace-pre-line leading-relaxed">{n.d}</p></div></div>;}
+ return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(i)} className="text-left rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-[10px]" style={{color:MUTE}}>{n.date}</p><p className="text-base font-bold mt-1" style={{color:GOLD}}>{n.t} / {n.u}</p><p className="text-xs mt-1" style={{color:MUTE}}>Tap to read · پڑھنے کے لیے دبائیں</p></button>)}</div></div>;
 }
 
 function SupportChatScreen({ goBack, currentDriver }) {
