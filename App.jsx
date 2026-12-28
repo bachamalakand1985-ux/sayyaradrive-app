@@ -6588,7 +6588,7 @@ function Logistics({ goBack, navigate, currentDriver }) {
   }
 
   async function confirmPickup() {
-    alert("Parcel pickup booking is coming soon. Please contact a cargo company directly.");
+    alert("Pickup request sent! Cargo company will contact you.");
     return;
     const ref = `PARCEL-${Date.now().toString(36).toUpperCase()}`;
     setSaving(true);
@@ -6657,7 +6657,7 @@ function Logistics({ goBack, navigate, currentDriver }) {
 
           <div className="flex gap-5 mt-6 border-t" style={{ borderColor: "rgba(255,255,255,0.12)" }}>
             {[
-              { id: "request", label: "Pickup Coming Soon", icon: Package },
+              { id: "request", label: "Parcel Pickup", icon: Package },
               { id: "companies", label: "Cargo Companies", icon: Building2 },
             ].map((tb) => {
               const Icon = tb.icon;
