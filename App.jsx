@@ -6227,8 +6227,8 @@ function FoodDelivery({ goBack, navigate }) {
         {filteredRestaurants.map((r) => (
           <button key={r.id} onClick={() => openMenu(r)} className="text-left rounded-2xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <div className="relative" style={{ height: 130 }}>
-              {r.galleryUrls?.[0] ? (
-                <img loading="lazy" decoding="async" src={r.galleryUrls[0]} alt={r.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              {(r.galleryUrls?.[0]||r.logoUrl) ? (
+                <img loading="lazy" decoding="async" src={r.galleryUrls?.[0]||r.logoUrl} alt={r.name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
               ) : (
                 <FoodPhoto category={r.foodCategory} alt={r.name} className="w-full h-full object-cover" />
               )}
