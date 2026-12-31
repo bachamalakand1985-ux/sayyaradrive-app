@@ -139,7 +139,7 @@ async function cachedFetch(key, fetchFn, ttlMs = 60000) {
   const cached = _dataCache.get(key);
   if (cached && Date.now() - cached.ts < ttlMs) return cached.data;
   const data = await fetchFn();
-  _dataCache.set(key, { data, ts: Date.now() });
+  if (data != null) _dataCache.set(key, { data, ts: Date.now() });
   return data;
 }
 
@@ -319,7 +319,30 @@ const SAUDI_CITY_COORDS = {
   "Khamis Mushait": { lat: 18.3000, lng: 42.7333 },
   Hofuf: { lat: 25.3833, lng: 49.5833 },
   Sakaka: { lat: 29.9697, lng: 40.2064 },
+  Jubail: { lat: 27.0046, lng: 49.6460 }, Qassim: { lat: 26.3260, lng: 43.9750 },
+  Yanbu: { lat: 24.0895, lng: 38.0618 }, Hail: { lat: 27.5114, lng: 41.7208 },
+  Doha: { lat: 25.2854, lng: 51.5310 }, "Al Rayyan": { lat: 25.2919, lng: 51.4244 },
+  "Al Wakrah": { lat: 25.1659, lng: 51.5975 }, "Al Khor": { lat: 25.6804, lng: 51.4969 },
+  Lusail: { lat: 25.4200, lng: 51.4900 }, "Umm Salal": { lat: 25.4150, lng: 51.4040 },
+  "Al Daayen": { lat: 25.5700, lng: 51.4800 }, Mesaieed: { lat: 24.9900, lng: 51.5500 }, Dukhan: { lat: 25.4200, lng: 50.7800 },
+  "Kuwait City": { lat: 29.3759, lng: 47.9774 }, Hawalli: { lat: 29.3327, lng: 48.0292 },
+  Salmiya: { lat: 29.3336, lng: 48.0757 }, Farwaniya: { lat: 29.2775, lng: 47.9589 },
+  Ahmadi: { lat: 29.0769, lng: 48.0838 }, Jahra: { lat: 29.3375, lng: 47.6581 },
+  Mangaf: { lat: 29.0950, lng: 48.1250 }, Fahaheel: { lat: 29.0833, lng: 48.1333 }, "Sabah Al Salem": { lat: 29.2600, lng: 48.0500 },
+  Manama: { lat: 26.2285, lng: 50.5860 }, Muharraq: { lat: 26.2572, lng: 50.6111 },
+  Riffa: { lat: 26.1300, lng: 50.5550 }, "Hamad Town": { lat: 26.1147, lng: 50.5133 },
+  "Isa Town": { lat: 26.1736, lng: 50.5478 }, Sitra: { lat: 26.1536, lng: 50.6186 },
+  Budaiya: { lat: 26.2140, lng: 50.4500 }, Jidhafs: { lat: 26.2167, lng: 50.5333 },
+  Dubai: { lat: 25.2048, lng: 55.2708 }, "Abu Dhabi": { lat: 24.4539, lng: 54.3773 },
+  Sharjah: { lat: 25.3463, lng: 55.4209 }, Ajman: { lat: 25.4052, lng: 55.5136 },
+  "Ras Al Khaimah": { lat: 25.8007, lng: 55.9762 }, Fujairah: { lat: 25.1288, lng: 56.3265 },
+  "Umm Al Quwain": { lat: 25.5647, lng: 55.5534 }, "Al Ain": { lat: 24.2075, lng: 55.7447 },
+  Muscat: { lat: 23.5880, lng: 58.3829 }, Salalah: { lat: 17.0197, lng: 54.0897 },
+  Sohar: { lat: 24.3475, lng: 56.7075 }, Nizwa: { lat: 22.9333, lng: 57.5333 },
+  Sur: { lat: 22.5667, lng: 59.5289 }, Ibri: { lat: 23.2257, lng: 56.5158 },
+  Barka: { lat: 23.7070, lng: 57.8880 }, Seeb: { lat: 23.6700, lng: 58.1900 },
 };
+function cityCoords(city) { return SAUDI_CITY_COORDS[city] || SAUDI_CITY_COORDS.Riyadh; }
 
 /* ---------- reusable draggable pickup pin map ---------- */
 function PinMapPicker({ coords, onMove, height = 150, destination = null, routeRequestId = 0 }) {
@@ -478,29 +501,43 @@ const SAUDI_PLACES = SAUDI_CITY_LIST.flatMap((city) =>
 
 /* ---------- Gulf (Khaleej) countries: user sees only selected country, admin sees all ---------- */
 const GULF_COUNTRIES = [
-  { id: "SA", name: "Saudi Arabia", currency: "SAR", cities: SAUDI_CITY_LIST },
-  { id: "QA", name: "Qatar", currency: "QAR", cities: ["Doha","Al Rayyan","Al Wakrah","Al Khor","Lusail","Umm Salal","Al Daayen","Mesaieed","Dukhan"] },
-  { id: "KW", name: "Kuwait", currency: "KWD", cities: ["Kuwait City","Hawalli","Salmiya","Farwaniya","Ahmadi","Jahra","Mangaf","Fahaheel","Sabah Al Salem"] },
-  { id: "BH", name: "Bahrain", currency: "BHD", cities: ["Manama","Muharraq","Riffa","Hamad Town","Isa Town","Sitra","Budaiya","Jidhafs"] },
-  { id: "AE", name: "UAE", currency: "AED", cities: ["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","Al Ain"] },
-  { id: "OM", name: "Oman", currency: "OMR", cities: ["Muscat","Salalah","Sohar","Nizwa","Sur","Ibri","Barka","Seeb"] },
+  { id: "SA", name: "Saudi Arabia", currency: "SAR", dial: "+966", cities: SAUDI_CITY_LIST },
+  { id: "QA", name: "Qatar", currency: "QAR", dial: "+974", cities: ["Doha","Al Rayyan","Al Wakrah","Al Khor","Lusail","Umm Salal","Al Daayen","Mesaieed","Dukhan"] },
+  { id: "KW", name: "Kuwait", currency: "KWD", dial: "+965", cities: ["Kuwait City","Hawalli","Salmiya","Farwaniya","Ahmadi","Jahra","Mangaf","Fahaheel","Sabah Al Salem"] },
+  { id: "BH", name: "Bahrain", currency: "BHD", dial: "+973", cities: ["Manama","Muharraq","Riffa","Hamad Town","Isa Town","Sitra","Budaiya","Jidhafs"] },
+  { id: "AE", name: "UAE", currency: "AED", dial: "+971", cities: ["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","Al Ain"] },
+  { id: "OM", name: "Oman", currency: "OMR", dial: "+968", cities: ["Muscat","Salalah","Sohar","Nizwa","Sur","Ibri","Barka","Seeb"] },
 ];
 function getSelectedCountry(){ try{ const v=localStorage.getItem("sd_country"); return GULF_COUNTRIES.some(c=>c.id===v)?v:"SA"; }catch(e){ return "SA"; } }
 function setSelectedCountry(id){ try{ localStorage.setItem("sd_country",id); }catch(e){} window.dispatchEvent(new CustomEvent("sd-country-change",{detail:id})); }
 function useCountry(){ const [c,setC]=useState(getSelectedCountry()); useEffect(()=>{ const h=(e)=>setC(e.detail||getSelectedCountry()); window.addEventListener("sd-country-change",h); return ()=>window.removeEventListener("sd-country-change",h); },[]); return c; }
 function countryName(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).name; }
 function countryCurrency(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).currency; }
+function countryDial(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).dial; }
 function countryCities(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).cities; }
 const COUNTRY_URDU={SA:"سعودی عرب",QA:"قطر",KW:"کویت",BH:"بحرین",AE:"متحدہ عرب امارات",OM:"عمان"};
 function newsHeading(id){ const n=countryName(id).replace("Saudi Arabia","Saudi"); return `Daily ${n} News`; }
 function districtsFor(countryId,city){ if(countryId==="SA") return SAUDI_CITIES[city]||[city]; return [city]; }
-function inferCountry(text){ const t=String(text||"").toLowerCase(); if(!t) return null;
-  for(const c of GULF_COUNTRIES){ if(t.includes(c.name.toLowerCase())) return c.id; }
-  if(/\bksa\b|saudi/.test(t)) return "SA"; if(/emirates/.test(t)) return "AE";
-  for(const c of GULF_COUNTRIES){ for(const city of c.cities){ if(city.length>3 && t.includes(city.toLowerCase())) return c.id; } }
-  return null; }
-/* Existing listings have no country column and are Saudi; unknown = Saudi only, never leaks to other countries. */
-function inCountry(countryId, ...texts){ const inferred=inferCountry(texts.filter(Boolean).join(" ")); return (inferred||"SA")===countryId; }
+/* Word-boundary matching only: substring matching misfiled e.g. "Dubai" as
+   Saudi (contains "Duba") and could never match short cities like "Sur".
+   Explicit country names win over city names; longest city match wins. */
+const COUNTRY_ALIASES={SA:["saudi arabia","ksa","saudi"],QA:["qatar"],KW:["kuwait"],BH:["bahrain"],AE:["united arab emirates","uae","emirates"],OM:["oman"]};
+const CITY_ALIASES={"ar-rayyan":"QA","ar rayyan":"QA","ad-dawhah":"QA","al-kuwait":"KW","al kuwayt":"KW","masqat":"OM","ash-shariqah":"AE"};
+function hasPhrase(t,phrase){ const esc=phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return new RegExp("(^|[^a-z])"+esc+"(?=$|[^a-z])").test(t); }
+function inferCountry(text){ const t=String(text||"").toLowerCase().trim(); if(!t) return null;
+  let best=null,bestLen=0;
+  for(const c of GULF_COUNTRIES){ for(const a of COUNTRY_ALIASES[c.id]){ if(a.length>bestLen&&hasPhrase(t,a)){best=c.id;bestLen=a.length;} } }
+  if(best) return best;
+  for(const [alias,id] of Object.entries(CITY_ALIASES)){ if(alias.length>bestLen&&hasPhrase(t,alias)){best=id;bestLen=alias.length;} }
+  for(const c of GULF_COUNTRIES){ for(const city of c.cities){ const cl=city.toLowerCase(); if(cl.length>bestLen&&hasPhrase(t,cl)){best=c.id;bestLen=cl.length;} } }
+  return best; }
+/* Fields are checked in priority order (city/location first, name/provider
+   last) so a Doha restaurant called "Riyadh ..." stays in Qatar. Existing
+   listings with no country signal are Saudi; unknown never leaks elsewhere. */
+function inCountry(countryId, ...texts){ for(const text of texts){ const inferred=inferCountry(text); if(inferred) return inferred===countryId; } return countryId==="SA"; }
+/* gallery/image columns may hold an array, a JSON string, or one URL. */
+function asArray(v){ if(Array.isArray(v)) return v.filter(Boolean); if(typeof v==="string"&&v.trim()){ const t=v.trim(); if(t.startsWith("[")){ try{ const p=JSON.parse(t); if(Array.isArray(p)) return p.filter(Boolean); }catch(e){} } if(/^https?:\/\//i.test(t)) return [t]; } return []; }
+function normalizeCityName(raw){ return String(raw||"").replace(/ Governorate$/i,"").replace(/^Al[- ]Jubayl$/i,"Jubail").replace(/^Ar[- ]Rayyan$/i,"Al Rayyan").replace(/^Ad[- ]Dawhah$/i,"Doha").replace(/^Al[- ]Kuwayt$/i,"Kuwait City").replace(/^Masqat$/i,"Muscat").trim(); }
 function CountrySelector({ compact }){ const country=useCountry();
   return (<label className="flex items-center gap-1.5 rounded-full px-3 h-9 shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
     <MapPin size={13} color={GOLD} />
@@ -872,14 +909,14 @@ function SkylineBackground({ opacity = 1 }) {
 
 function Header({ title, onBack, right }) {
   return (
-    <div className="flex items-center justify-between px-5 pt-6 pb-4">
-      <div className="flex items-center gap-3">
-        <button onClick={onBack} aria-label="Go back" className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: CARD }}>
+    <div className="flex items-center justify-between gap-2 px-5 pt-6 pb-4">
+      <div className="flex items-center gap-3 min-w-0">
+        <button onClick={onBack} aria-label="Go back" className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ background: CARD }}>
           <ArrowLeft size={17} color={TEXT} />
         </button>
-        <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 700, color: TEXT }}>{title}</h1>
+        <h1 className="truncate" style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 700, color: TEXT }}>{title}</h1>
       </div>
-      {right}
+      {right || <CountrySelector compact />}
     </div>
   );
 }
@@ -1089,7 +1126,7 @@ const SERVICE_SLIDES = [
   { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Gulf countries", sub: "Browse listings and contact the company directly.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "logistics", icon: Truck, eyebrow: "CARGO", title: "Cargo companies", sub: "Browse Saudi cargo and transport companies and contact them directly.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "logistics", icon: Truck, eyebrow: "CARGO", title: "Cargo companies", sub: "Browse cargo and transport companies and contact them directly.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse driver jobs across Gulf countries. Never pay a fee to apply.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Driver registration", sub: "Register your interest. Ride booking coming soon.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
 ];
@@ -1201,7 +1238,7 @@ function ServiceSlideshow({ navigate }) { const country=useCountry();
   );
 }
 
-function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
+function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) { const country=useCountry();
   const [unreadCount, setUnreadCount] = useState(0);
   const [showLangPicker, setShowLangPicker] = useState(false);
   const [showAppMenu, setShowAppMenu] = useState(false);
@@ -1296,7 +1333,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
                   <p className="text-[10px] uppercase tracking-widest" style={{ color: GOLD }}>Welcome, {identity.name?.split(" ")[0] || "there"}</p>
                   <p className="text-[10px] uppercase tracking-widest mt-2.5" style={{ color: GOLD }}>{t("whereTo")}</p>
                   <p className="text-xl font-semibold mt-1.5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t("bookRideNow")}</p>
-                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Driver jobs, rentals, cargo, food & marketplace in {countryName(useCountry())}</p>
+                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Driver jobs, rentals, cargo, food & marketplace in {countryName(country)}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ background: `linear-gradient(135deg, ${GOLD}, #B8863B)`, boxShadow: "0 6px 16px rgba(217,166,83,0.4)" }}>
                   <ChevronRight size={22} color={BG} style={{ transform: RTL_LANGS.includes(lang) ? "rotate(180deg)" : "none" }} />
@@ -2917,7 +2954,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
   const showsCarPhotos = type === "rental_owner";
   const showsReferralCode = type === "food_partner" || type === "fleet_owner" || type === "logistics_company";
   const showsLocation = type === "food_partner";
-  const [coords, setCoords] = useState(SAUDI_CITY_COORDS.Riyadh);
+  const [coords, setCoords] = useState(cityCoords(countryCities(getSelectedCountry())[0]));
   const [address, setAddress] = useState("");
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState("");
@@ -2997,7 +3034,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
         full_name: name,
         phone,
         email: email || null,
-        city,
+        city: `${city}, ${countryName(country)}`,
         district,
         details: detailsText,
         status: "pending",
@@ -3049,7 +3086,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
         const { error: listingError } = await supabase.from("marketplace_listings").insert({
           title: details.storeName || "New listing",
           category: details.category || "Other",
-          location: city,
+          location: `${city}, ${countryName(country)}`,
           seller_name: name,
           seller_phone: phone,
           status: "active",
@@ -3131,6 +3168,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
         }
         const { error: companyError } = await supabase.from("companies").insert({
           name: details.companyName || name,
+          city: `${city}, ${countryName(country)}`,
           contact_name: name,
           mobile_number: phone,
           email: email || null,
@@ -3273,7 +3311,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
             <div className="rounded-xl px-4 py-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="flex items-center gap-3 py-2.5" style={{ borderBottom: `1px solid ${BORDER}` }}>
                 <MapPin size={14} color={GREEN} />
-                <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(districtsFor(country,e.target.value)[0]); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
+                <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(districtsFor(country,e.target.value)[0]); setCoords(cityCoords(e.target.value)); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
                   {countryCities(country).map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
                 </select>
               </div>
@@ -3303,7 +3341,7 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
                 <input
                   value={details[f.key] || ""}
                   onChange={(e) => setDetails((d) => ({ ...d, [f.key]: e.target.value }))}
-                  placeholder={f.placeholder}
+                  placeholder={f.label ? `${f.label.replace("SAR", countryCurrency(country))} (${f.placeholder})` : f.placeholder}
                   className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}
                 />
               </div>
@@ -3478,15 +3516,18 @@ function PartnerRegister({ goBack, type }) { const country=useCountry();
 /* ---------- CAR RENTAL ---------- */
 
 /* ---------- FLEET COMPANIES DIRECTORY ---------- */
-function FleetCompaniesList({ navigate }) {
+function FleetCompaniesList({ navigate }) { const country=useCountry();
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openCompany, setOpenCompany] = useState(null);
+  const [query, setQuery] = useState("");
+  useEffect(()=>{ setOpenCompany(null); },[country]);
+  const visibleCompanies = companies.filter((c)=>smartMatch([c.name,c.city,c.contact_name].join(" "),query));
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const { data } = await supabase.from("companies").select("*").order("created_at", { ascending: false });
+      const { data } = await supabase.from("companies").select("*").order("created_at", { ascending: false }).limit(1000);
       if (!cancelled) { setCompanies((data || []).filter(c=>inCountry(country,c.city,c.address,c.service_area))); setLoading(false); }
     }
     load();
@@ -3499,13 +3540,14 @@ function FleetCompaniesList({ navigate }) {
         <span className="flex items-center gap-2 text-sm font-semibold"><Users size={15} color={GOLD} /> Own a transport company? Register it</span>
         <ChevronRight size={14} color={GOLD} />
       </button>
+      <div className="flex items-center gap-2 rounded-full px-4 py-2.5 mb-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder={`Search transport companies in ${countryName(country)}...`} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div>
       {loading ? (
         <div className="flex justify-center py-10"><SearchingAnimation /></div>
-      ) : companies.length === 0 ? (
-        <EmptyState icon={Users} title="No transport companies yet" subtitle="Registered transport companies will appear here." />
+      ) : visibleCompanies.length === 0 ? (
+        <EmptyState icon={Users} title="No transport companies yet" subtitle={`Registered transport companies in ${countryName(country)} will appear here.`} />
       ) : (
         <div className="flex flex-col gap-2 pb-6">
-          {companies.map((c) => (
+          {visibleCompanies.map((c) => (
             <button key={c.id} onClick={() => setOpenCompany(c)} className="w-full text-left rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
@@ -3517,9 +3559,9 @@ function FleetCompaniesList({ navigate }) {
                 </div>
                 <ChevronRight size={14} color={FAINT} />
               </div>
-              {Array.isArray(c.photo_urls) && c.photo_urls.length > 0 && (
+              {asArray(c.photo_urls).length > 0 && (
                 <div className="flex gap-1.5 mt-2.5 overflow-x-auto">
-                  {c.photo_urls.slice(0, 6).map((url, i) => (
+                  {asArray(c.photo_urls).slice(0, 6).map((url, i) => (
                     <img loading="lazy" decoding="async" key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
@@ -3557,9 +3599,10 @@ function CompanyProfileModal({ company, onClose }) {
     acc[cat] = (acc[cat] || 0) + 1;
     return acc;
   }, {});
+  const info = { email: company.email || null, website: company.website || null };
   const allPhotos = [
-    ...(Array.isArray(company.photo_urls) ? company.photo_urls : []),
-    ...vehicles.flatMap((v) => (Array.isArray(v.photo_urls) ? v.photo_urls : [])),
+    ...asArray(company.photo_urls),
+    ...vehicles.flatMap((v) => asArray(v.photo_urls)),
   ];
 
   return (
@@ -3598,7 +3641,7 @@ function CompanyProfileModal({ company, onClose }) {
 
         {loading ? (
           <div className="flex justify-center py-10"><SearchingAnimation /></div>
-        ) : vehicles.length === 0 ? null : (
+        ) : (
           <>
             {allPhotos.length > 0 && (
               <>
@@ -3675,7 +3718,7 @@ function mapRentalRow(r) {
   const gallery = [];
   const addImg = (u) => { const t = typeof u === "string" ? u.trim() : ""; if (t && !gallery.includes(t)) gallery.push(t); };
   addImg(r.image_url);
-  if (Array.isArray(r.gallery_urls)) r.gallery_urls.forEach(addImg);
+  asArray(r.gallery_urls).forEach(addImg);
   const city = (r.city && String(r.city).trim()) || null;
   const branch = (r.branch && String(r.branch).trim()) || (r.address && String(r.address).trim()) || (r.area && String(r.area).trim()) || enc.branch || null;
   const seatsRaw = r.seats != null && r.seats !== "" ? parseInt(r.seats, 10) : enc.seats;
@@ -3689,7 +3732,7 @@ function mapRentalRow(r) {
     provider: enc.company || "Rental company",
     ownerName: enc.company || null,
     city, branch,
-    locationLabel: city ? `📍 ${city}${branch ? ` — ${branch}` : ""}` : "📍 Saudi Arabia — contact company for branch",
+    locationLabel: city ? `📍 ${city}${branch ? ` — ${branch}` : ""}` : "📍 Contact company for branch",
     transmission: (r.transmission && String(r.transmission).trim()) || enc.transmission || null,
     seats: Number.isFinite(seatsRaw) && seatsRaw > 0 ? seatsRaw : null,
     fuel: (r.fuel && String(r.fuel).trim()) || enc.fuel || null,
@@ -3714,7 +3757,7 @@ function rentalPriceLines(c) {
 
 const SEARCH_SYN={car:["car","vehicle","sedan","suv"],gari:["car"],khana:["food","restaurant"],burger:["burger","fast food"],pizza:["pizza"],chicken:["chicken","broast","fried"],donut:["donut","doughnut"],job:["job","driver","vacancy"],naukri:["job"],rent:["rent","rental"],mobile:["mobile","phone","iphone","samsung"],phone:["phone","mobile"],sofa:["sofa","furniture"],tv:["tv","television"]};
 function smartMatch(text,q){if(!q)return true;const t=String(text).toLowerCase();return q.toLowerCase().trim().split(/\s+/).every(w=>t.includes(w)||(SEARCH_SYN[w]||[]).some(syn=>t.includes(syn)));}
-function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
+function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=normalizeCityName(d.city||d.locality||"");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
 function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
 function CarRental({ goBack, navigate }) { const country=useCountry(); const currency=countryCurrency(country);
   const [view, setView] = useState("search");
@@ -3731,7 +3774,7 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
 
   useEffect(() => {
     async function loadRentalListings() {
-      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(500);
+      const { data } = await supabase.from("rental_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
       if (data) {
         setDbCars(data.map(mapRentalRow));
       }
@@ -3739,7 +3782,8 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
     loadRentalListings();
   }, []);
 
-  const allCars = dbCars.filter(c=>inCountry(country,c.city,c.locationLabel,c.provider));
+  const allCars = dbCars.filter(c=>inCountry(country,c.city,c.branch,c.provider));
+  useEffect(()=>{ setCompanyFilter(null); setCarId(null); setStage("input"); },[country]);
   const realCompanies = Array.from(new Set(allCars.map((c) => c.provider))).map((name) => {
     const rows = allCars.filter((c) => c.provider === name);
     return { name, count: rows.length, cities: Array.from(new Set(rows.map((c) => c.city).filter(Boolean))) };
@@ -3830,7 +3874,7 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold">{co.name}</p>
-                <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{co.count} listing{co.count > 1 ? "s" : ""}{co.cities.length ? ` · 📍 ${co.cities.join(", ")}` : " · 📍 Saudi Arabia"}</p>
+                <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{co.count} listing{co.count > 1 ? "s" : ""}{co.cities.length ? ` · 📍 ${co.cities.join(", ")}` : ` · 📍 ${countryName(country)}`}</p>
               </div>
               <ChevronRight size={14} color={FAINT} />
             </button>
@@ -3899,7 +3943,7 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
               const waText = encodeURIComponent(`Hi, I found ${c.isGeneric ? "your car rental listing" : c.model} from ${c.provider}${c.city ? ` in ${c.city}` : ""} on SayyaraDrive. Please share price and availability.`);
               return (
                 <div key={c.id} className="rounded-xl px-3 py-3" style={{ background: isSel ? BORDER : CARD, border: isSel ? `1px solid ${GOLD}` : `1px solid ${BORDER}` }}>
-                  <button onClick={() => setCarId(c.id)} className="w-full flex items-start gap-3 text-left">
+                  <div onClick={() => setCarId(c.id)} className="w-full flex items-start gap-3 text-left cursor-pointer">
                     {c.img ? (
                       <img src={c.img} alt={c.model} loading="lazy" className="w-16 h-14 rounded-lg object-cover shrink-0" style={{ background: BORDER }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                     ) : (
@@ -3922,7 +3966,7 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
                         </p>
                       )}
                     </div>
-                  </button>
+                  </div>
                   {c.gallery.length > 1 && (
                     <div className="flex gap-1.5 mt-2 overflow-x-auto">
                       {c.gallery.slice(0, 6).map((url, i) => (
@@ -4028,18 +4072,18 @@ function CarRental({ goBack, navigate }) { const country=useCountry(); const cur
 /* ---------- MARKETPLACE ---------- */
 const CATEGORIES = ["All", "Cars", "Electronics", "Furniture", "Fashion", "Spare parts", "Other"];
 const PARTNER_PLATFORMS = [
-  { name: "Haraj Cars", url: "https://haraj.com.sa", icon: Car, tag: "Most Popular", tagColor: "#F0A868", gradient: "linear-gradient(135deg, #8C4A1E, #4A2410)", description: "Saudi Arabia's largest classifieds for used cars and more." },
-  { name: "Syarah", url: "https://syarah.com", icon: Key, tag: "Inspected", tagColor: "#3FD1D1", gradient: "linear-gradient(135deg, #0E6E6E, #0A3D3D)", description: "Buy & sell cars online — inspection reports included." },
-  { name: "OLX Saudi Arabia", url: "https://saudi.olx.com", icon: Tag, tag: "Listings", tagColor: "#E8C34A", gradient: "linear-gradient(135deg, #8C6E14, #4A3908)", description: "Classified listings for cars, electronics & more." },
+  { name: "Haraj Cars", saudiOnly: true, url: "https://haraj.com.sa", icon: Car, tag: "Most Popular", tagColor: "#F0A868", gradient: "linear-gradient(135deg, #8C4A1E, #4A2410)", description: "Saudi Arabia's largest classifieds for used cars and more." },
+  { name: "Syarah", saudiOnly: true, url: "https://syarah.com", icon: Key, tag: "Inspected", tagColor: "#3FD1D1", gradient: "linear-gradient(135deg, #0E6E6E, #0A3D3D)", description: "Buy & sell cars online — inspection reports included." },
+  { name: "OLX Saudi Arabia", saudiOnly: true, url: "https://saudi.olx.com", icon: Tag, tag: "Listings", tagColor: "#E8C34A", gradient: "linear-gradient(135deg, #8C6E14, #4A3908)", description: "Classified listings for cars, electronics & more." },
   { name: "Opensooq", url: "https://opensooq.com", icon: Globe, tag: "Arab Market", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #14453F, #0B2320)", description: "Arab world classifieds — cars, property, general." },
-  { name: "Motory", url: "https://motory.com", icon: Car, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Trusted verified car marketplace across KSA." },
+  { name: "Motory", saudiOnly: true, url: "https://motory.com", icon: Car, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Trusted verified car marketplace across KSA." },
   { name: "CarSwitch", url: "https://ksa.carswitch.com/en", icon: CheckCircle2, tag: "Certified", tagColor: "#A78BFA", gradient: "linear-gradient(135deg, #4C3D8C, #2A2255)", description: "Certified pre-owned cars with 200-point inspections." },
 ];
 
 /* ---------- POST MARKETPLACE ITEM (with photos) ---------- */
 const STORE_TYPES = ["Supermarket", "Electronics Store", "Fashion Boutique", "Furniture Store", "Auto Parts Shop", "Restaurant Supply", "Wholesale", "Retail Shop", "Other"];
 
-function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
+function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) { const country=useCountry(); const currency=countryCurrency(country);
   const [phase, setPhase] = useState("checking"); // "checking" | "no_session" | "form"
   const [store, setStore] = useState(null);
 
@@ -4047,7 +4091,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("Electronics");
   const [description, setDescription] = useState("");
-  const [location, setLocation] = useState("");
+  const [location, setLocation] = useState(countryCities(getSelectedCountry())[0]); useEffect(()=>{ if(!countryCities(country).includes(location)) setLocation(countryCities(country)[0]); },[country]);
   const [photos, setPhotos] = useState([]); // { file, previewUrl }
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -4098,7 +4142,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
         price: Number(price),
         category,
         description: description.trim() || null,
-        location,
+        location: `${location}, ${countryName(country)}`,
         seller_phone: store.owner_phone,
         seller_name: store.store_name,
         store_id: store.id,
@@ -4179,7 +4223,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
           </div>
           <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <Wallet size={14} color={GOLD} />
-            <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ""))} placeholder="Price (SAR)" inputMode="numeric" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+            <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder={`Price (${currency})`} inputMode="decimal" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
           <div className="rounded-xl px-4 py-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className="bg-transparent outline-none text-sm w-full py-2.5" style={{ color: TEXT }}>
@@ -4191,7 +4235,7 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
           </div>
           <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <MapPin size={14} color={GOLD} />
-            <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+            <select value={location} onChange={(e) => setLocation(e.target.value)} aria-label="City" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}, {countryName(country)}</option>)}</select>
           </div>
         </div>
 
@@ -4205,18 +4249,18 @@ function PostMarketplaceItem({ goBack, navigate, onLoggedIn }) {
 }
 
 /* ---------- STORE REGISTRATION (required, logo mandatory) ---------- */
-function StoreRegister({ goBack, navigate, onLoggedIn }) {
+function StoreRegister({ goBack, navigate, onLoggedIn }) { const country=useCountry();
   const [storeName, setStoreName] = useState("");
   const [storeType, setStoreType] = useState(STORE_TYPES[0]);
   const [ownerName, setOwnerName] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [city, setCity] = useState("Riyadh");
+  const [city, setCity] = useState(countryCities(getSelectedCountry())[0]); useEffect(()=>{ const cities=countryCities(country); if(!cities.includes(city)){ setCity(cities[0]); setCoords(cityCoords(cities[0])); } },[country]);
   const [hours, setHours] = useState("");
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
-  const [coords, setCoords] = useState(SAUDI_CITY_COORDS.Riyadh);
+  const [coords, setCoords] = useState(cityCoords(countryCities(getSelectedCountry())[0]));
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState("");
   const [logoFile, setLogoFile] = useState(null);
@@ -4282,7 +4326,7 @@ function StoreRegister({ goBack, navigate, onLoggedIn }) {
       if (claimedId) {
         const { error: updErr } = await supabase.from("stores").update({
           owner_name: ownerName.trim(), email: email.trim(), store_name: storeName.trim(), store_type: storeType,
-          logo_url: pub.publicUrl, city, hours: hours.trim() || null, address: address.trim() || null,
+          logo_url: pub.publicUrl, city: `${city}, ${countryName(country)}`, hours: hours.trim() || null, address: address.trim() || null,
           lat: coords.lat, lng: coords.lng, description: description.trim() || null, status: "active",
         }).eq("id", claimedId);
         if (updErr) throw updErr;
@@ -4295,7 +4339,7 @@ function StoreRegister({ goBack, navigate, onLoggedIn }) {
           store_name: storeName.trim(),
           store_type: storeType,
           logo_url: pub.publicUrl,
-          city,
+          city: `${city}, ${countryName(country)}`,
           hours: hours.trim() || null,
           address: address.trim() || null,
           lat: coords.lat,
@@ -4360,7 +4404,7 @@ function StoreRegister({ goBack, navigate, onLoggedIn }) {
           <p className="text-[10px] -mt-2" style={{ color: FAINT }}>This becomes your real login — only you, signed in, can ever post to or edit this store.</p>
           <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <MapPin size={14} color={GOLD} />
-            <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+            <select value={city} onChange={(e) => { setCity(e.target.value); setCoords(cityCoords(e.target.value)); }} aria-label="City" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}, {countryName(country)}</option>)}</select>
           </div>
           <div className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <MapPin size={14} color={GREEN} />
@@ -5111,7 +5155,7 @@ function MyListingsScreen({ goBack, currentListings }) {
 }
 
 /* ---------- MENU ITEM FORM (add/edit, with photo upload) ---------- */
-function MenuItemFormModal({ restaurantId, item, onClose, onSaved }) {
+function MenuItemFormModal({ restaurantId, item, onClose, onSaved }) { const currency=countryCurrency(useCountry());
   const [name, setName] = useState(item?.name || "");
   const [description, setDescription] = useState(item?.description || "");
   const [price, setPrice] = useState(item?.price != null ? String(item.price) : "");
@@ -5188,7 +5232,7 @@ function MenuItemFormModal({ restaurantId, item, onClose, onSaved }) {
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Item name" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
           <div className="rounded-xl px-4 py-3" style={{ background: BG, border: `1px solid ${BORDER}` }}>
-            <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder="Price (SAR)" inputMode="decimal" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+            <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder={`Price (${currency})`} inputMode="decimal" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
           </div>
           <div className="rounded-xl px-4 py-2" style={{ background: BG, border: `1px solid ${BORDER}` }}>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className="bg-transparent outline-none text-sm w-full py-2.5" style={{ color: TEXT }}>
@@ -5416,15 +5460,18 @@ function StoreLoginScreen({ goBack, navigate, onLoggedIn }) {
   );
 }
 
-function RegisteredStoresList({ navigate }) {
+function RegisteredStoresList({ navigate }) { const country=useCountry();
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openStore, setOpenStore] = useState(null);
+  const [query, setQuery] = useState("");
+  useEffect(()=>{ setOpenStore(null); },[country]);
+  const visibleStores = stores.filter((st)=>inCountry(country,st.city,st.address)&&smartMatch([st.store_name,st.store_type,st.city].join(" "),query));
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const { data } = await supabase.from("stores").select("id, owner_name, owner_phone, store_name, store_type, logo_url, city, hours, description, status, created_at, lat, lng, address").eq("status", "active").order("created_at", { ascending: false });
+      const { data } = await supabase.from("stores").select("id, owner_name, owner_phone, store_name, store_type, logo_url, city, hours, description, status, created_at, lat, lng, address").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
       if (!cancelled) { setStores(data || []); setLoading(false); }
     }
     load();
@@ -5441,13 +5488,14 @@ function RegisteredStoresList({ navigate }) {
         <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: MUTE }}><Key size={15} color={MUTE} /> Already have a store? Log in</span>
         <ChevronRight size={14} color={MUTE} />
       </button>
+      <div className="flex items-center gap-2 rounded-full px-4 py-2.5 mb-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder={`Search stores in ${countryName(country)}...`} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div>
       {loading ? (
         <div className="flex justify-center py-10"><SearchingAnimation /></div>
-      ) : stores.length === 0 ? (
-        <EmptyState icon={ShoppingBag} title="No stores yet" subtitle="Registered stores will appear here." />
+      ) : visibleStores.length === 0 ? (
+        <EmptyState icon={ShoppingBag} title="No stores yet" subtitle={`Registered stores in ${countryName(country)} will appear here.`} />
       ) : (
         <div className="flex flex-col gap-2 pb-6">
-          {stores.map((s) => (
+          {visibleStores.map((s) => (
             <button key={s.id} onClick={() => setOpenStore(s)} className="w-full text-left flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 flex items-center justify-center" style={{ background: BORDER }}>
                 {s.logo_url ? <img loading="lazy" decoding="async" src={s.logo_url} alt={s.store_name} className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <ShoppingBag size={16} color={FAINT} />}
@@ -5466,7 +5514,7 @@ function RegisteredStoresList({ navigate }) {
   );
 }
 
-function StoreProfileModal({ store, onClose }) {
+function StoreProfileModal({ store, onClose }) { const currency=countryCurrency(inferCountry(store.city)||inferCountry(store.address)||getSelectedCountry());
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cart, setCart] = useState({}); // itemId -> qty
@@ -5573,7 +5621,7 @@ function StoreProfileModal({ store, onClose }) {
             {cartItems.map((c) => (
               <div key={c.item.id} className="flex items-center justify-between px-4 py-3" style={{ borderBottom: `1px solid ${BORDER}` }}>
                 <p className="text-xs">{c.item.title} <span style={{ color: FAINT }}>× {c.qty}</span></p>
-                <p className="text-xs font-semibold" style={{ color: GOLD }}>{c.item.price * c.qty} SAR</p>
+                <p className="text-xs font-semibold" style={{ color: GOLD }}>{c.item.price * c.qty} {currency}</p>
               </div>
             ))}
             <div className="flex items-center justify-between px-4 py-3">
@@ -5598,7 +5646,7 @@ function StoreProfileModal({ store, onClose }) {
           <PaymentMethodSelector value={paymentMethod} onChange={setPaymentMethod} />
           {orderError && <p className="text-[12px] mb-3" style={{ color: "#C0755B" }}>{orderError}</p>}
           <button onClick={placeOrder} disabled={placing} className="w-full mb-6 rounded-full py-3 text-sm font-semibold" style={{ background: placing ? BORDER : GOLD, color: placing ? "#5C736D" : BG }}>
-            {placing ? "Placing order…" : `Place order — ${cartTotal} SAR`}
+            {placing ? "Placing order…" : `Place order — ${cartTotal} {currency}`}
           </button>
         </div>
       </div>
@@ -5671,10 +5719,10 @@ function StoreProfileModal({ store, onClose }) {
                   const qty = cart[item.id] || 0;
                   return (
                     <div key={item.id} className="rounded-xl overflow-hidden" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-                      <img loading="lazy" decoding="async" src={item.image_url || "https://images.pexels.com/photos/5957/pexels-photo-5957.jpeg?auto=compress&cs=tinysrgb&w=600"} alt={item.title} className="w-full h-24 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                      {(item.image_url || asArray(item.image_urls)[0]) ? <img loading="lazy" decoding="async" src={item.image_url || asArray(item.image_urls)[0]} alt={item.title} className="w-full h-24 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <div className="w-full h-24 flex items-center justify-center" style={{ background: BORDER }}><ShoppingBag size={24} color={GOLD} /></div>}
                       <div className="p-2.5">
                         <p className="text-xs font-semibold truncate">{item.title}</p>
-                        <p className="text-xs mt-0.5" style={{ color: GOLD }}>{item.price} SAR</p>
+                        <p className="text-xs mt-0.5" style={{ color: GOLD }}>{item.price} {currency}</p>
                         {qty === 0 ? (
                           <button onClick={() => changeQty(item.id, 1)} className="w-full mt-2 rounded-full py-1.5 text-[10px] font-semibold flex items-center justify-center gap-1" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>
                             <Plus size={10} /> Add
@@ -5699,7 +5747,7 @@ function StoreProfileModal({ store, onClose }) {
         <div className="fixed bottom-0 left-0 right-0 px-5 py-4" style={{ background: CARD, borderTop: `1px solid ${BORDER}` }}>
           <button onClick={() => setStage("checkout")} className="w-full flex items-center justify-between rounded-full px-5 py-3 text-sm font-semibold" style={{ background: GOLD, color: BG }}>
             <span>{cartCount} item{cartCount > 1 ? "s" : ""} in cart</span>
-            <span>{cartTotal} SAR — Checkout</span>
+            <span>{cartTotal} {currency} — Checkout</span>
           </button>
         </div>
       )}
@@ -5726,7 +5774,7 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
   useEffect(() => {
     async function loadListings() {
       const data = await cachedFetch("marketplace_listings", async () => {
-        const { data } = await supabase.from("marketplace_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
+        const { data } = await supabase.from("marketplace_listings").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
         return data;
       });
       if (data) {
@@ -5744,8 +5792,8 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
           km: r.km || null,
           seller: cleanListingText(r.seller_name) || "Seller — contact for details",
           phone: r.seller_phone || null,
-          img: r.image_url || (Array.isArray(r.image_urls) ? r.image_urls[0] : null) || null,
-          photoCount: Array.isArray(r.image_urls) ? r.image_urls.length : 0,
+          img: r.image_url || asArray(r.image_urls)[0] || null,
+          photoCount: asArray(r.image_urls).length,
           storeId: r.store_id || null,
         })));
       }
@@ -5753,8 +5801,11 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
     loadListings();
   }, []);
 
-  const allListings = dbListings.filter(l=>inCountry(country,l.location)); const myCity=useMyCity();
-  const localFiltered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query) : isLocal(l.location,myCity))); const filtered = localFiltered.length ? localFiltered : allListings.filter((l)=>category==="All"||l.category===category);
+  const allListings = dbListings.filter(l=>inCountry(country,l.location)); const myCityRaw=useMyCity(); const myCity=countryCities(country).includes(myCityRaw)?myCityRaw:"";
+  const [cityFilter,setCityFilter]=useState("All"); useEffect(()=>{ setCityFilter("All"); setOpenStoreOf(null); setContactListing(null); setReportListing(null); },[country]);
+  const searchedListings = allListings.filter((l)=>(category==="All"||l.category===category)&&smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query));
+  const localFiltered = cityFilter!=="All" ? searchedListings.filter((l)=>isLocal(l.location,cityFilter)) : (query.trim()||!myCity ? searchedListings : searchedListings.filter((l)=>isLocal(l.location,myCity)));
+  const filtered = localFiltered.length ? localFiltered : searchedListings;
   return (
     <div style={{ color: TEXT }}>
       <div className="relative overflow-hidden" style={{ height: 280 }}>
@@ -5783,6 +5834,9 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
       </div>
 
       <div className="px-5 mb-4 flex gap-2">
+        <button onClick={() => setView("browse")} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold" style={{ background: view === "browse" ? GOLD : CARD, color: view === "browse" ? BG : MUTE, border: view === "browse" ? "none" : `1px solid ${BORDER}` }}>
+          <Tag size={12} /> Listings
+        </button>
         <button onClick={() => setView("stores")} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold" style={{ background: view === "stores" ? GOLD : CARD, color: view === "stores" ? BG : MUTE, border: view === "stores" ? "none" : `1px solid ${BORDER}` }}>
           <ShoppingBag size={12} /> Registered Stores
         </button>
@@ -5809,7 +5863,8 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
               <ChevronRight size={14} color={GOLD} />
             </button>
           </div>
-          <div className="px-5 mb-3"><div className="flex items-center gap-2 rounded-full px-4 py-2.5" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search item or city..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div></div>
+          <div className="px-5 mb-3 flex gap-2"><div className="flex items-center gap-2 rounded-full px-4 py-2.5 flex-1" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search item or city..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div><div className="flex items-center gap-1.5 rounded-full px-3 py-2.5 shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}` }}><MapPin size={13} color={GOLD} /><select value={cityFilter} onChange={(e)=>setCityFilter(e.target.value)} aria-label="City" className="bg-transparent outline-none text-xs max-w-[110px]" style={{ color: TEXT }}><option value="All" style={{ background: CARD }}>All {countryName(country)} cities</option>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}</option>)}</select></div></div>
+          <p className="px-5 mb-3 text-[11px]" style={{ color: FAINT }}>{filtered.length} listings in {countryName(country)}{cityFilter!=="All"?` · ${cityFilter}`:""}</p>
           <div className="px-5 mb-4 flex gap-2 overflow-x-auto">
             {CATEGORIES.map((c) => <button key={c} onClick={() => setCategory(c)} className="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0" style={{ background: category === c ? GOLD : CARD, color: category === c ? BG : MUTE, border: category === c ? "none" : `1px solid ${BORDER}` }}>{c}</button>)}
           </div>
@@ -5904,7 +5959,7 @@ function Marketplace({ goBack, navigate }) { const country=useCountry(); const c
           <h2 className="text-lg font-bold text-center" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>External Marketplaces</h2>
           <p className="text-xs text-center mt-1.5 mb-5" style={{ color: MUTE }}>External sites are not partners of SayyaraDrive. Verify listings and prices there.</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {PARTNER_PLATFORMS.map((s) => {
+            {PARTNER_PLATFORMS.filter((s)=>country==="SA"||!s.saudiOnly).map((s) => {
               const Icon = s.icon;
               return (
                 <div key={s.name} className="rounded-2xl p-5 relative overflow-hidden" style={{ background: s.gradient, border: `1px solid ${BORDER}` }}>
@@ -5959,7 +6014,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
   useEffect(() => {
     async function loadRestaurants() {
       const data = await cachedFetch("restaurants", async () => {
-        const { data } = await supabase.from("restaurants").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
+        const { data } = await supabase.from("restaurants").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
         return data;
       });
       if (data) {
@@ -5973,11 +6028,11 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
           website: r.website || r.website_url || r.source_url || null,
           rating: r.rating || null,
           eta: r.eta || null,
-          city: r.city || countryName(getSelectedCountry()),
+          city: r.city || null,
           hours: r.hours || null,
           foodCategory: r.food_category || "food",
           logoUrl: r.logo_url || null,
-          galleryUrls: Array.isArray(r.gallery_urls) ? r.gallery_urls : [],
+          galleryUrls: asArray(r.gallery_urls),
           lat: r.lat || null,
           lng: r.lng || null,
           address: r.address || null,
@@ -5986,7 +6041,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
       }
     }
     loadRestaurants();
-    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(c){setMyCity(c);setCity(prev=>prev||c);localStorage.setItem("sd_food_city",c);}}catch(e){}},()=>{});}
+    if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=normalizeCityName(d.city||d.locality||"");if(c){setMyCity(c); if(countryCities(getSelectedCountry()).includes(c)){ setCity(c); localStorage.setItem("sd_food_city",c); }}}catch(e){}},()=>{});}
   }, []);
 
   const allRestaurants = dbRestaurants.filter(r=>inCountry(country,r.city,r.address,r.name));
@@ -5999,7 +6054,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
       setMenuLoading(true);
       const { data } = await supabase.from("menu_items").select("*").eq("restaurant_id", openRestaurant.dbId).eq("status", "active").order("created_at", { ascending: false });
       if (!cancelled) {
-        setRealMenu((data || []).map((m) => ({ id: m.id, category: m.category || "Mains", name: m.name, desc: m.description || "", price: m.price, photoUrl: m.photo_url })));
+        setRealMenu((data || []).map((m) => ({ id: m.id, category: m.category || "Mains", name: m.name, desc: m.description || "", price: Number(m.price) || 0, photoUrl: m.photo_url || m.image_url || asArray(m.gallery_urls)[0] || asArray(m.image_urls)[0] || null })));
         setMenuLoading(false);
       }
     }
@@ -6013,9 +6068,12 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
   const cartItems = menu.filter((m) => cart[m.id]);
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
   const cartTotal = menu.reduce((s, m) => s + (cart[m.id] || 0) * m.price, 0);
-  const cityOptions = Array.from(new Set([...countryCities(country),...allRestaurants.map((r) => r.city)])); useEffect(()=>{const cities=countryCities(country); if(myCity&&cities.includes(myCity)) setCity(myCity); else if(city&&!cities.includes(city)) setCity(cities[0]);},[country]);
+  const cityOptions = Array.from(new Set([...countryCities(country),...allRestaurants.map((r) => r.city).filter(Boolean)]));
+  useEffect(()=>{ const cities=countryCities(country); if(myCity&&cities.includes(myCity)) setCity(myCity); else if(!city||!cities.includes(city)) setCity(cities[0]); },[country,myCity]);
+  useEffect(()=>{ setOpenRestaurant(null); setStage("browse"); setCart({}); },[country]);
   const q=query.trim().toLowerCase();
-  const localRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase()))); const filteredRestaurants = localRestaurants.length ? localRestaurants : allRestaurants;
+  const localRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || isLocal(r.city,city)));
+  const filteredRestaurants = localRestaurants.length||q ? localRestaurants : allRestaurants;
 
   function openMenu(r) { setOpenRestaurant(r); setCart({}); setStage("menu"); }
 
@@ -6129,7 +6187,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
       <div className="px-5 mb-2">
         <p className="text-xs" style={{ color: GOLD }}>{openRestaurant.cuisine}</p>
         <div className="flex flex-wrap items-center gap-3 mt-1.5 text-[11px]" style={{ color: FAINT }}>
-          <span className="flex items-center gap-1"><MapPin size={11} /> {openRestaurant.city}</span>
+          <span className="flex items-center gap-1"><MapPin size={11} /> {openRestaurant.city || countryName(country)}</span>
           {openRestaurant.hours && <span className="flex items-center gap-1"><Clock size={11} /> {openRestaurant.hours}</span>}
           {openRestaurant.rating && <span className="flex items-center gap-1"><Star size={11} color={GOLD} /> {openRestaurant.rating}</span>}
           <span className="flex items-center gap-1"><Truck size={11} color={GREEN} /> Menu & prices</span>
@@ -6139,7 +6197,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
           {openRestaurant.phone && <a href={`https://wa.me/${String(openRestaurant.phone).replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>WhatsApp</a>}
           {openRestaurant.email && <a href={`mailto:${openRestaurant.email}`} className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Email</a>}
           {openRestaurant.website && <a href={openRestaurant.website} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: MUTE }}>Menu / website</a>}
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${openRestaurant.name} ${openRestaurant.address || openRestaurant.city} Saudi Arabia`)}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>📍 Google Maps</a>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${openRestaurant.name} ${openRestaurant.address || openRestaurant.city || ""} ${countryName(country)}`)}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>📍 Google Maps</a>
         </div>
         {openRestaurant.address && <p className="text-[11px] mt-2" style={{ color: MUTE }}>📍 {openRestaurant.address}</p>}
       </div>
@@ -6220,7 +6278,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Food listings</span>
         </div>
         <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Restaurants & menus</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Gulf countries.</p>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in {countryName(country)}.</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           <button onClick={() => navigate("register_food")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>
             <UtensilsCrossed size={13} /> List your restaurant
@@ -6228,7 +6286,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
           <button onClick={() => navigate("restaurant_login")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
             <Key size={13} /> Restaurant login
           </button>
-          <button className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
+          <button onClick={() => navigate("activity")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
             <Bag size={13} /> My orders
           </button>
           <button onClick={() => navigate("driver_login")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>
@@ -6247,7 +6305,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
           <div className="flex items-center gap-2 rounded-full px-3.5 py-2 flex-1" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <MapPin size={13} color={GOLD} />
             <select value={city} onChange={(e) => setCity(e.target.value)} className="bg-transparent outline-none text-xs w-full" style={{ color: TEXT }}>
-              {myCity && <option value={myCity} style={{ background: CARD }}>📍 {myCity} (my city)</option>}{cityOptions.filter(c=>c!==myCity).map((c) => <option key={c} value={c} style={{ background: CARD }}>{c}</option>)}
+              {myCity && countryCities(country).includes(myCity) && <option value={myCity} style={{ background: CARD }}>📍 {myCity} (my city)</option>}{cityOptions.filter(c=>c!==myCity).map((c) => <option key={c} value={c} style={{ background: CARD }}>{c}</option>)}
             </select>
           </div>
           <span className="text-[11px] ml-3 shrink-0" style={{ color: FAINT }}>{filteredRestaurants.length} restaurants</span>
@@ -6279,7 +6337,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const 
               <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>{r.name}</p>
               <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{r.cuisine}</p>
               <div className="flex items-center gap-3 mt-2 text-[10px]" style={{ color: FAINT }}>
-                <span className="flex items-center gap-1"><MapPin size={10} /> {r.city}</span>
+                <span className="flex items-center gap-1"><MapPin size={10} /> {r.city || countryName(country)}</span>
                 {r.hours && <span className="flex items-center gap-1"><Clock size={10} /> {r.hours}</span>}
                 {r.rating && <span className="flex items-center gap-1"><Star size={10} color={GOLD} /> {r.rating}</span>}
               </div>
@@ -6329,7 +6387,7 @@ function parseCargoCompany(c) {
   if (!out.services.length && plain[1]) out.services = plain[1].split(";").map((x) => x.trim()).filter(Boolean);
   if (Array.isArray(c.vehicle_types)) out.vehicles = c.vehicle_types;
   else if (typeof c.vehicle_types === "string" && c.vehicle_types.trim()) out.vehicles = c.vehicle_types.split(";").map((x) => x.trim()).filter(Boolean);
-  if (!out.maps && (out.address || c.city)) out.maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.company_name || ""} ${out.address || c.city || ""} Saudi Arabia`)}`;
+  if (!out.maps && (out.address || c.city)) out.maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.company_name || ""} ${out.address || c.city || ""} ${countryName(inferCountry(c.city)||inferCountry(out.address)||"SA")}`)}`;
   return out;
 }
 function CargoLogo({ company, info, size = 44 }) {
@@ -6343,12 +6401,14 @@ function CargoLogo({ company, info, size = 44 }) {
 function CargoCompaniesStrip({ navigate, setView }) { const country=useCountry();
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [openCompany, setOpenCompany] = useState(null);
+  useEffect(()=>{ setOpenCompany(null); },[country]);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(10);
-      if (!cancelled) { setCompanies((data || []).filter(c=>inCountry(country,c.city,c.address,c.service_area))); setLoading(false); }
+      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
+      if (!cancelled) { setCompanies((data || []).filter(c=>inCountry(country,c.city,c.address,c.service_area)).slice(0,10)); setLoading(false); }
     }
     load();
     return () => { cancelled = true; };
@@ -6370,13 +6430,14 @@ function CargoCompaniesStrip({ navigate, setView }) { const country=useCountry()
       ) : (
         <div className="flex overflow-x-auto gap-2 pb-1" style={{ scrollbarWidth: "none" }}>
           {companies.map((c) => (
-            <button key={c.id} onClick={() => setView("companies")} className="shrink-0 w-40 text-left rounded-xl px-3 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
+            <button key={c.id} onClick={() => setOpenCompany(c)} className="shrink-0 w-40 text-left rounded-xl px-3 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <p className="text-xs font-bold truncate" style={{ color: "#FFFFFF" }}>{c.company_name}</p>
-              <p className="text-[10px] mt-1 truncate" style={{ color: MUTE }}>📍 {c.city || "Saudi Arabia"}</p>
+              <p className="text-[10px] mt-1 truncate" style={{ color: MUTE }}>📍 {c.city || countryName(country)}</p>
             </button>
           ))}
         </div>
       )}
+      {openCompany && <CargoCompanyProfileModal company={openCompany} onClose={() => setOpenCompany(null)} />}
     </div>
   );
 }
@@ -6386,11 +6447,14 @@ function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCo
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openCompany, setOpenCompany] = useState(null);
+  const [query, setQuery] = useState(""); const [cityFilter, setCityFilter] = useState("All");
+  useEffect(()=>{ setOpenCompany(null); setCityFilter("All"); },[country]);
+  const visibleCompanies = companies.filter((c)=>inCountry(country,c.city,c.address,c.service_area)&&(cityFilter==="All"||isLocal(c.city,cityFilter)||isLocal(c.service_area,cityFilter))&&smartMatch([c.company_name,c.city,c.service_area].join(" "),query));
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(80);
+      const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
       if (!cancelled) { setCompanies(data || []); setLoading(false); }
     }
     load();
@@ -6407,13 +6471,15 @@ function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCo
         <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: MUTE }}><Key size={15} color={MUTE} /> Already registered? Log in</span>
         <ChevronRight size={14} color={MUTE} />
       </button>
+      <div className="flex gap-2 mb-3"><div className="flex items-center gap-2 rounded-full px-4 py-2.5 flex-1" style={{ background: CARD, border: `1px solid ${BORDER}` }}><Search size={15} color={FAINT} /><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder={`Search cargo companies in ${countryName(country)}...`} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div><div className="flex items-center gap-1.5 rounded-full px-3 py-2.5 shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}` }}><MapPin size={13} color={GOLD} /><select value={cityFilter} onChange={(e)=>setCityFilter(e.target.value)} aria-label="City" className="bg-transparent outline-none text-xs max-w-[110px]" style={{ color: TEXT }}><option value="All" style={{ background: CARD }}>All cities</option>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}</option>)}</select></div></div>
+      <p className="text-[11px] mb-3" style={{ color: FAINT }}>{visibleCompanies.length} cargo companies in {countryName(country)}</p>
       {loading ? (
         <div className="flex justify-center py-10"><SearchingAnimation /></div>
-      ) : companies.length === 0 ? (
-        <EmptyState icon={Building2} title="No cargo companies yet" subtitle="Registered logistics companies will appear here." />
+      ) : visibleCompanies.length === 0 ? (
+        <EmptyState icon={Building2} title="No cargo companies yet" subtitle={`Registered logistics companies in ${countryName(country)} will appear here.`} />
       ) : (
         <div className="flex flex-col gap-2 pb-6">
-          {companies.map((c) => { const info = parseCargoCompany(c); return (
+          {visibleCompanies.map((c) => { const info = parseCargoCompany(c); return (
             <button key={c.id} onClick={() => setOpenCompany(c)} className="w-full text-left rounded-xl px-4 py-3" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="flex items-start gap-3">
                 <CargoLogo company={c} info={info} size={48} />
@@ -6422,7 +6488,7 @@ function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCo
                     <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>{c.company_name}</p>
                     {c.verified && <span className="text-[9px] px-2 py-0.5 rounded-full font-semibold shrink-0" style={{ background: "rgba(91,143,212,0.16)", color: GREEN }}>VERIFIED</span>}
                   </div>
-                  <p className="text-[11px] mt-0.5" style={{ color: MUTE }}>📍 {c.city || "Saudi Arabia"}{info.address ? ` — ${info.address}` : ""}</p>
+                  <p className="text-[11px] mt-0.5" style={{ color: MUTE }}>📍 {c.city || countryName(country)}{info.address ? ` — ${info.address}` : ""}</p>
                   {info.branches && <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{info.branches}</p>}
                   {info.services.length > 0 && <p className="text-[11px] mt-1" style={{ color: MUTE }}>{info.services.slice(0, 4).join(" · ")}</p>}
                   {info.vehicles.length > 0 && <p className="text-[11px] mt-1 font-semibold" style={{ color: GOLD }}>🚚 {info.vehicles.slice(0, 5).join(" · ")}</p>}
@@ -6430,9 +6496,9 @@ function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCo
                 </div>
                 <ChevronRight size={14} color={FAINT} />
               </div>
-              {Array.isArray(c.gallery_urls) && c.gallery_urls.length > 0 && (
+              {asArray(c.gallery_urls).length > 0 && (
                 <div className="flex gap-1.5 mt-2.5 overflow-x-auto">
-                  {c.gallery_urls.slice(0, 6).map((url, i) => (
+                  {asArray(c.gallery_urls).slice(0, 6).map((url, i) => (
                     <img loading="lazy" decoding="async" key={i} src={url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" style={{ border: `1px solid ${BORDER}` }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                   ))}
                 </div>
@@ -6446,7 +6512,7 @@ function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCo
   );
 }
 
-function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
+function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) { const country=useCountry();
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -6467,8 +6533,8 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
   }, {});
   const info = parseCargoCompany(company);
   const allPhotos = [
-    ...(Array.isArray(company.gallery_urls) ? company.gallery_urls : []),
-    ...vehicles.flatMap((v) => (Array.isArray(v.photo_urls) ? v.photo_urls : [])),
+    ...asArray(company.gallery_urls),
+    ...vehicles.flatMap((v) => asArray(v.photo_urls)),
   ];
 
   return (
@@ -6479,16 +6545,16 @@ function CargoCompanyProfileModal({ company, onClose, onSelectCompany }) {
           <CargoLogo company={company} info={info} size={64} />
           <div className="min-w-0">
             <p className="text-base font-bold" style={{ color: "#FFFFFF" }}>{company.company_name}</p>
-            <p className="text-xs mt-0.5" style={{ color: MUTE }}>📍 {company.city || "Saudi Arabia"}{info.address ? ` — ${info.address}` : ""}</p>
+            <p className="text-xs mt-0.5" style={{ color: MUTE }}>📍 {company.city || countryName(country)}{info.address ? ` — ${info.address}` : ""}</p>
             {info.branches && <p className="text-xs mt-0.5" style={{ color: FAINT }}>Branches / service area: {info.branches}</p>}
             {info.maps && <a href={info.maps} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold" style={{ color: GOLD }}>Open in Google Maps</a>}
           </div>
         </div>
-        {info.services.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>SERVICES</p><div className="flex flex-wrap gap-1.5">{info.services.map((x) => <a key={x} href={`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" "+x+" Saudi Arabia")}`} target="_blank" rel="noopener noreferrer" className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>{x} ↗</a>)}</div></div>)}
+        {info.services.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>SERVICES</p><div className="flex flex-wrap gap-1.5">{info.services.map((x) => <a key={x} href={`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" "+x+" "+countryName(country))}`} target="_blank" rel="noopener noreferrer" className="text-[11px] px-2.5 py-1 rounded-full" style={{ background: CARD, border: `1px solid ${BORDER}`, color: GOLD }}>{x} ↗</a>)}</div></div>)}
         {info.vehicles.length > 0 && (<div className="mb-4"><p className="text-sm font-semibold mb-2" style={{ color: GREEN }}>VEHICLE TYPES</p><div className="flex flex-wrap gap-1.5">{info.vehicles.map((x) => <span key={x} className="text-[11px] px-2.5 py-1 rounded-full font-semibold" style={{ background: "rgba(217,166,83,0.14)", color: GOLD }}>🚚 {x}</span>)}</div></div>)}
         <p className="text-[11px] mb-4" style={{ color: FAINT }}>Parcel shipping — contact the company directly to book.</p>
 
-        <a href={company.owner_phone?`https://wa.me/${company.owner_phone.replace(/\D/g,"")}?text=${encodeURIComponent("Hi, I want to ship a parcel with "+company.company_name+" via SayyaraDrive. Please share price.")}`:`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" parcel shipping Saudi Arabia")}`} target="_blank" rel="noopener noreferrer" className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{background:GOLD,color:BG}}><Package size={15}/> Book Parcel Shipping</a>
+        <a href={company.owner_phone?`https://wa.me/${company.owner_phone.replace(/\D/g,"")}?text=${encodeURIComponent("Hi, I want to ship a parcel with "+company.company_name+" via SayyaraDrive. Please share price.")}`:`https://www.google.com/search?q=${encodeURIComponent(company.company_name+" parcel shipping "+countryName(country))}`} target="_blank" rel="noopener noreferrer" className="w-full mb-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold" style={{background:GOLD,color:BG}}><Package size={15}/> Book Parcel Shipping</a>
 
         <div className="flex gap-2 mb-6">
           {company.owner_phone && (
@@ -6876,8 +6942,8 @@ const EXTERNAL_JOB_SITES = [
   { name: "LinkedIn", url: "https://www.linkedin.com/jobs/search/?keywords=driver%20saudi%20arabia", icon: Link, tag: "Global", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #2C4EA8, #1B2F6B)", description: "World's largest professional network. Find driver and logistics roles across KSA." },
   { name: "Bayt", url: "https://www.bayt.com/en/saudi-arabia/jobs/driver-jobs/", icon: Briefcase, tag: "Job site", tagColor: "#E05C7A", gradient: "linear-gradient(135deg, #C0447A, #7A2050)", description: "Middle East's leading job site. Transport & driving jobs in Gulf countries." },
   { name: "GulfTalent", url: "https://www.gulftalent.com/saudi-arabia/jobs", icon: Globe, tag: "Gulf Jobs", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #14453F, #0B2320)" , description: "Premier Gulf region job board. Driver, chauffeur, and fleet positions in KSA." },
-  { name: "Indeed KSA", url: "https://sa.indeed.com/jobs?q=driver", icon: Search, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Search millions of jobs. Driving, delivery, and logistics across all Saudi cities." },
-  { name: "Tanqeeb", url: "https://sa.tanqeeb.com/", icon: MapPinned, tag: "Saudi Platform", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #15505B, #0C2E35)", description: "Saudi Arabia's national employment platform. Local driver & logistics jobs." },
+  { name: "Indeed KSA", saudiOnly: true, url: "https://sa.indeed.com/jobs?q=driver", icon: Search, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Search millions of jobs. Driving, delivery, and logistics across all Saudi cities." },
+  { name: "Tanqeeb", saudiOnly: true, url: "https://sa.tanqeeb.com/", icon: MapPinned, tag: "Saudi Platform", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #15505B, #0C2E35)", description: "Saudi Arabia's national employment platform. Local driver & logistics jobs." },
   { name: "NaukriGulf", url: "https://www.naukrigulf.com/", icon: Trophy, tag: "Job site", tagColor: "#A78BFA", gradient: "linear-gradient(135deg, #4C3D8C, #2A2255)", description: "Trusted Gulf job portal. Transport & driving vacancies in KSA." },
 ];
 const JOB_TABS = [
@@ -6992,20 +7058,20 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
     }
   }
 
-  const [postForm, setPostForm] = useState({ title: "", company: "", email: "", password: "" });
+  const [postForm, setPostForm] = useState({ title: "", company: "", email: "", password: "", city: "" }); useEffect(()=>{ setPostForm((f)=>countryCities(country).includes(f.city)?f:{...f,city:countryCities(country)[0]}); },[country]);
   const [postSubmitting, setPostSubmitting] = useState(false);
   const [postDone, setPostDone] = useState(false);
   const [postError, setPostError] = useState("");
   const postCan = postForm.title.trim() && postForm.company.trim() && postForm.email.trim() && postForm.password.length >= 6;
 
   async function loadJobs() {
-    const { data } = await supabase.from("jobs").select("id,title,company,location,pay,job_type,category,created_at,phone,email,description,source,external_url").eq("status", "active").order("created_at", { ascending: false }).limit(300);
+    const { data } = await supabase.from("jobs").select("id,title,company,location,pay,job_type,category,created_at,phone,email,description,source,external_url").eq("status", "active").order("created_at", { ascending: false }).limit(1000);
     if (data) {
       setDbJobs(data.map((r) => ({
         id: `db-${r.id}`,
         title: r.title || "Driver job",
         company: r.company || "Employer — contact for details",
-        location: r.location || "Saudi Arabia — contact employer for city",
+        location: r.location || "Contact employer for city",
         pay: r.pay || "Salary on request",
         type: r.job_type || null,
         category: /delivery/i.test(`${r.title || ""} ${r.description || ""}`) ? "Delivery" : (r.category || null),
@@ -7032,8 +7098,11 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
   }, [tab]);
 
   const allJobs = dbJobs.filter(j=>inCountry(country,j.location,j.company));
-  const [showCount,setShowCount]=useState(20); const filteredAll = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
+  const [showCount,setShowCount]=useState(20); const [cityFilter,setCityFilter]=useState("All");
+  useEffect(()=>{ setShowCount(20); setCityFilter("All"); setApplyJob(null); },[country,category,query]);
+  const filteredAll = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
     (category === "All" || j.category === category) &&
+    (cityFilter === "All" || isLocal(j.location,cityFilter)) &&
     smartMatch([j.title,j.company,j.location,j.description,j.category].join(" "),query)
   ); const filtered=filteredAll.slice(0,showCount);
 
@@ -7070,7 +7139,7 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
     const { error } = await supabase.from("jobs").insert({
       title: postForm.title,
       company: postForm.company,
-      location: countryName(country),
+      location: `${postForm.city || countryCities(country)[0]}, ${countryName(country)}`,
       pay: "Salary on request",
       job_type: "Full-time",
       category: "Driving",
@@ -7128,10 +7197,10 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
       {tab === "openings" && (
         <>
           <div className="px-5 mb-4">
-            <div className="flex items-center gap-2 rounded-full px-4 py-2.5 mb-2.5" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
+            <div className="flex gap-2 mb-2.5"><div className="flex items-center gap-2 rounded-full px-4 py-2.5 flex-1" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <Search size={15} color={FAINT} />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search job title, company, city..." className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
-            </div>
+            </div><div className="flex items-center gap-1.5 rounded-full px-3 py-2.5 shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}` }}><MapPin size={13} color={GOLD} /><select value={cityFilter} onChange={(e)=>setCityFilter(e.target.value)} aria-label="City" className="bg-transparent outline-none text-xs max-w-[110px]" style={{ color: TEXT }}><option value="All" style={{ background: CARD }}>All cities</option>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}</option>)}</select></div></div>
             <div className="flex items-center justify-between">
               <div className="flex gap-2 overflow-x-auto">
                 {JOB_CATEGORIES.map((c) => (
@@ -7194,7 +7263,7 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
               <div className="flex flex-col gap-4">
                 <div>
                   <p className="text-xs font-medium mb-1.5" style={{ color: MUTE }}>Job Title & Details <span style={{ color: "#C0755B" }}>*</span></p>
-                  <textarea value={postForm.title} onChange={(e) => setPostForm({ ...postForm, title: e.target.value })} placeholder="e.g. Senior Delivery Driver — full-time, Riyadh, 4000–6000 SAR/month, valid license required..." rows={6} className="w-full rounded-xl px-4 py-3 text-sm outline-none resize-none" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }} />
+                  <textarea value={postForm.title} onChange={(e) => setPostForm({ ...postForm, title: e.target.value })} placeholder={`e.g. Senior Delivery Driver — full-time, ${postForm.city || countryCities(country)[0]}, 4000–6000 ${countryCurrency(country)}/month, valid license required...`} rows={6} className="w-full rounded-xl px-4 py-3 text-sm outline-none resize-none" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }} />
                 </div>
 
                 <div>
@@ -7205,6 +7274,10 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
                   </div>
                 </div>
 
+                <div>
+                  <p className="text-xs font-medium mb-1.5" style={{ color: MUTE }}>City ({countryName(country)})</p>
+                  <select value={postForm.city} onChange={(e)=>setPostForm({ ...postForm, city: e.target.value })} aria-label="Job city" className="w-full rounded-xl px-4 py-3 text-sm outline-none" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }}>{countryCities(country).map((c)=><option key={c} value={c} style={{ background: CARD }}>{c}</option>)}</select>
+                </div>
                 <div>
                   <p className="text-xs font-medium mb-1.5" style={{ color: MUTE }}>Contact Email <span style={{ color: "#C0755B" }}>*</span></p>
                   <input value={postForm.email} onChange={(e) => setPostForm({ ...postForm, email: e.target.value })} placeholder="hr@company.com" className="w-full rounded-xl px-4 py-3 text-sm outline-none" style={{ background: CARD, border: `1px solid ${BORDER}`, color: TEXT }} />
@@ -7227,7 +7300,7 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
               <CheckCircle2 size={44} color={GREEN} />
               <h2 className="mt-4 text-lg font-semibold">Job posted</h2>
               <p className="text-xs mt-1" style={{ color: MUTE }}>Your listing is now live under Job Openings.</p>
-              <button onClick={() => { setPostDone(false); setPostForm({ title: "", company: "", email: "", password: "" }); setTab("openings"); }} className="w-full max-w-xs mt-6 rounded-full py-3 text-sm font-semibold" style={{ background: GOLD, color: BG }}>View openings</button>
+              <button onClick={() => { setPostDone(false); setPostForm({ title: "", company: "", email: "", password: "", city: countryCities(country)[0] }); setTab("openings"); }} className="w-full max-w-xs mt-6 rounded-full py-3 text-sm font-semibold" style={{ background: GOLD, color: BG }}>View openings</button>
             </div>
           )}
         </div>
@@ -7287,9 +7360,9 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
       {tab === "platforms" && (
         <div className="px-5">
           <h2 className="text-lg font-bold text-center" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Trusted Job Platforms</h2>
-          <p className="text-xs text-center mt-1.5 mb-5" style={{ color: MUTE }}>Browse the largest, most trusted job platforms across Saudi Arabia and the Gulf.</p>
+          <p className="text-xs text-center mt-1.5 mb-5" style={{ color: MUTE }}>Browse the largest, most trusted job platforms in {countryName(country)} and the Gulf.</p>
           <div className="flex flex-col gap-4">
-            {EXTERNAL_JOB_SITES.map((s) => {
+            {EXTERNAL_JOB_SITES.filter((s)=>country==="SA"||!s.saudiOnly).map((s) => {
               const Icon = s.icon;
               return (
                 <div key={s.name} className="rounded-2xl p-5 relative overflow-hidden" style={{ background: s.gradient, border: `1px solid ${BORDER}` }}>
@@ -7338,7 +7411,7 @@ function JobsPortal({ goBack, navigate }) { const country=useCountry();
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <p className="text-xs font-medium mb-1.5" style={{ color: MUTE }}>Phone <span style={{ color: "#C0755B" }}>*</span></p>
-                      <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+966 5X XXX XXXX" className="w-full rounded-xl px-4 py-3 text-sm outline-none" style={{ background: BG, border: `1px solid ${BORDER}`, color: TEXT }} />
+                      <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={`${countryDial(country)} 5X XXX XXXX`} className="w-full rounded-xl px-4 py-3 text-sm outline-none" style={{ background: BG, border: `1px solid ${BORDER}`, color: TEXT }} />
                     </div>
                     <div>
                       <p className="text-xs font-medium mb-1.5" style={{ color: MUTE }}>Email</p>
@@ -8073,7 +8146,7 @@ function EditActivityItemModal({ item, onClose, onSaved }) {
           </div>
           {cfg.hasPrice && (
             <div className="rounded-xl px-4 py-3" style={{ background: BG, border: `1px solid ${BORDER}` }}>
-              <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ""))} placeholder={cfg.priceLabel || "Price (SAR)"} inputMode="numeric" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
+              <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder={(cfg.priceLabel || "Price (SAR)").replace("SAR", countryCurrency(getSelectedCountry()))} inputMode="decimal" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} />
             </div>
           )}
           {cfg.hasDescription && (
@@ -12836,10 +12909,10 @@ function AdminOverview({ navigate, goBack, onLogout }) {
   }, []);
 
   const [adminCountry,setAdminCountry]=useState(getSelectedCountry());
-  useEffect(()=>{ (async()=>{ const tables=[["jobs","location","Jobs"],["restaurants","city","Food"],["marketplace_listings","location","Marketplace"],["rental_listings","city","Rentals"],["logistics_companies","city","Cargo"]];
-    const out={}; GULF_COUNTRIES.forEach(c=>out[c.id]={id:c.id,name:c.name,currency:c.currency,cities:c.cities,total:0,parts:{Jobs:0,Food:0,Marketplace:0,Rentals:0,Cargo:0}});
-    for(const [t,col,label] of tables){ const {data}=await supabase.from(t).select(col).eq("status","active").limit(1000);
-      (data||[]).forEach(r=>{ const id=inferCountry(r[col])||"SA"; if(out[id]){ out[id].total++; out[id].parts[label]++; } }); }
+  useEffect(()=>{ (async()=>{ const tables=[["jobs",["location","company"],"Jobs"],["restaurants",["city","address","name"],"Food"],["marketplace_listings",["location"],"Marketplace"],["rental_listings",["city","branch","address","provider"],"Rentals"],["logistics_companies",["city","address","service_area"],"Cargo"],["stores",["city","address"],"Stores"],["companies",["city","address","service_area"],"Transport"]];
+    const out={}; GULF_COUNTRIES.forEach(c=>out[c.id]={id:c.id,name:c.name,currency:c.currency,cities:c.cities,total:0,parts:{Jobs:0,Food:0,Marketplace:0,Rentals:0,Cargo:0,Stores:0,Transport:0}});
+    for(const [t,cols,label] of tables){ let q=supabase.from(t).select("*").limit(1000); if(t!=="companies") q=q.eq("status","active"); const {data}=await q;
+      (data||[]).forEach(r=>{ let id=null; for(const col of cols){ id=inferCountry(r[col]); if(id) break; } id=id||"SA"; if(out[id]){ out[id].total++; out[id].parts[label]++; } }); }
     setByCountry(Object.values(out)); })(); },[]);
   const viewLocal=(countryId,screen)=>{ setSelectedCountry(countryId); setAdminCountry(countryId); navigate(screen); };
   return (
@@ -12927,8 +13000,8 @@ function AdminOverview({ navigate, goBack, onLogout }) {
           <div className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${GOLD}` }}>
             <p className="text-base font-bold">{meta.name} dashboard</p>
             <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>Currency {meta.currency} · Cities: {meta.cities.slice(0,8).join(", ")}{meta.cities.length>8?"…":""}</p>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-3">
-              {["Jobs","Food","Rentals","Cargo","Marketplace"].map(k=>(
+            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
+              {["Jobs","Food","Rentals","Cargo","Marketplace","Stores","Transport"].map(k=>(
                 <div key={k} className="rounded-xl px-3 py-3 text-center" style={{ background: BG, border: `1px solid ${BORDER}` }}>
                   <p className="text-lg font-semibold" style={{ color: GOLD }}>{c?c.parts[k]:"…"}</p>
                   <p className="text-[10px]" style={{ color: FAINT }}>{k}</p>
@@ -13282,7 +13355,7 @@ export default function SayyaraDriveApp() {
     admin_data_cleanup: <AdminDataCleanup goBack={goBack} navigate={navigate} />,
     admin_ride_stats: <AdminRideStats goBack={goBack} />,
     admin_security: <AdminSecurity goBack={goBack} />,
-    admin_marketplace_listings: <AdminListPage goBack={goBack} title="Marketplace" table="marketplace_listings" deletable statusToggle columns={[{key:"title",label:"Title"},{key:"seller_name",label:"Seller"},{key:"price",label:"Price"},{key:"category",label:"Category"},{key:"location",label:"Location"}]} addFields={[{key:"title",label:"Title",required:true},{key:"price",label:"Price (SAR)",required:true},{key:"category",label:"Category",type:"select",options:["Cars","Electronics","Furniture","Fashion","Spare parts","Other"],required:true},{key:"location",label:"City",required:true},{key:"seller_name",label:"Seller name"},{key:"seller_phone",label:"Seller phone"},{key:"condition",label:"Condition (e.g. Excellent, Like New)"},{key:"year",label:"Year (cars only)"},{key:"km",label:"Mileage (cars only)"},{key:"image_url",label:"Image URL (optional)"}]} />,
+    admin_marketplace_listings: <AdminListPage goBack={goBack} title="Marketplace" table="marketplace_listings" deletable statusToggle columns={[{key:"title",label:"Title"},{key:"seller_name",label:"Seller"},{key:"price",label:"Price"},{key:"category",label:"Category"},{key:"location",label:"Location"}]} addFields={[{key:"title",label:"Title",required:true},{key:"price",label:"Price (local currency)",required:true},{key:"category",label:"Category",type:"select",options:["Cars","Electronics","Furniture","Fashion","Spare parts","Other"],required:true},{key:"location",label:"City, Country (e.g. Doha, Qatar)",required:true},{key:"seller_name",label:"Seller name"},{key:"seller_phone",label:"Seller phone"},{key:"condition",label:"Condition (e.g. Excellent, Like New)"},{key:"year",label:"Year (cars only)"},{key:"km",label:"Mileage (cars only)"},{key:"image_url",label:"Image URL (optional)"}]} />,
     admin_restaurants: <AdminListPage goBack={goBack} title="Restaurants" table="restaurants" deletable blockable columns={[{key:"name",label:"Name"},{key:"cuisine",label:"Cuisine"},{key:"city",label:"City"},{key:"hours",label:"Hours"}]} addFields={[{key:"name",label:"Restaurant name",required:true},{key:"cuisine",label:"Cuisine (e.g. Arabic, Fast food)",required:true},{key:"city",label:"City",required:true},{key:"hours",label:"Hours (e.g. 10:00–23:00)"},{key:"food_category",label:"Photo type",type:"select",options:["rice","burger","dessert","pasta","butter-chicken"],required:true}]} />,
     admin_jobs: <AdminListPage goBack={goBack} title="Jobs" table="jobs" deletable blockable columns={[{key:"title",label:"Title"},{key:"company",label:"Company"},{key:"location",label:"Location"},{key:"pay",label:"Pay"}]} addFields={[{key:"title",label:"Job title",required:true},{key:"company",label:"Company name",required:true},{key:"location",label:"City",required:true},{key:"pay",label:"Pay",required:true},{key:"job_type",label:"Type",type:"select",options:["Full-time","Part-time","Flexible","Freelance"]},{key:"phone",label:"Contact phone"},{key:"description",label:"Description"}]} />,
     admin_partner_applications: <AdminListPage goBack={goBack} title="Applications" table="partner_applications" deletable columns={[{key:"full_name",label:"Name"},{key:"type",label:"Type"},{key:"phone",label:"Phone"},{key:"email",label:"Email"},{key:"city",label:"City"},{key:"district",label:"District"},{key:"details",label:"Details"}]} />,
