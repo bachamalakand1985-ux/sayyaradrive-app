@@ -12796,7 +12796,7 @@ function AdminOverview({ navigate, goBack, onLogout }) {
       const pageCounts = {};
       rows.forEach((r) => { pageCounts[r.page] = (pageCounts[r.page] || 0) + 1; });
       const topPages = Object.entries(pageCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      setTraffic({ totalVisits, uniqueVisitors, dailyCounts, dayLabels, topPages });
+      const liveNow=new Set(rows.filter(r=>Date.now()-new Date(r.created_at)<30*60000).map(r=>r.session_id)).size; const dailyVisitors=days.map(day=>new Set(rows.filter(r=>r.created_at.slice(0,10)===day).map(r=>r.session_id)).size); setTraffic({ totalVisits, uniqueVisitors, dailyCounts, dayLabels, topPages, liveNow, dailyVisitors, days });
       setTrafficLoading(false);
     }
     loadTraffic();
@@ -12875,7 +12875,7 @@ function AdminOverview({ navigate, goBack, onLogout }) {
         <div className="px-5 sm:px-8">
           <div className="grid grid-cols-2 gap-3 mb-4">
             <div className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-              <p className="text-xs" style={{ color: FAINT }}>Total Visits</p>
+              <p className="text-xs" style={{ color: FAINT }}>Live now (30 min)</p><p className="text-2xl font-semibold mt-1" style={{ color: GOLD }}>{traffic.liveNow}</p></div><div className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}><p className="text-xs" style={{ color: FAINT }}>Total Visits</p>
               <p className="text-2xl font-semibold mt-1" style={{ color: GOLD }}>{traffic.totalVisits}</p>
             </div>
             <div className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
@@ -12885,7 +12885,7 @@ function AdminOverview({ navigate, goBack, onLogout }) {
           </div>
 
           <div className="rounded-2xl px-4 py-4 mb-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            <p className="text-xs mb-3" style={{ color: FAINT }}>Visits per day</p>
+            <p className="text-xs mb-3" style={{ color: FAINT }}>Persons per day (1 week)</p>{traffic.days.map((d,i)=>(<div key={d} className="flex justify-between text-xs py-1"><span>{d}</span><b style={{color:GOLD}}>{traffic.dailyVisitors[i]} persons</b></div>))}<p className="text-xs mb-3 mt-3" style={{ color: FAINT }}>Visits per day</p>
             <div className="flex items-end gap-2" style={{ height: 90 }}>
               {traffic.dailyCounts.map((v, i) => {
                 const max = Math.max(...traffic.dailyCounts, 1);
