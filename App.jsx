@@ -12829,11 +12829,13 @@ function AdminOverview({ navigate, goBack, onLogout }) {
     loadTraffic();
   }, []);
 
-  useEffect(()=>{ (async()=>{ const tables=[["jobs","location"],["restaurants","city"],["marketplace_listings","location"],["rental_listings","city"],["logistics_companies","city"]];
-    const out={}; GULF_COUNTRIES.forEach(c=>out[c.id]={name:c.name,total:0});
-    for(const [t,col] of tables){ const {data}=await supabase.from(t).select(col).eq("status","active").limit(1000);
-      (data||[]).forEach(r=>{ const id=inferCountry(r[col])||"SA"; if(out[id]) out[id].total++; }); }
+  const [adminCountry,setAdminCountry]=useState(getSelectedCountry());
+  useEffect(()=>{ (async()=>{ const tables=[["jobs","location","Jobs"],["restaurants","city","Food"],["marketplace_listings","location","Marketplace"],["rental_listings","city","Rentals"],["logistics_companies","city","Cargo"]];
+    const out={}; GULF_COUNTRIES.forEach(c=>out[c.id]={id:c.id,name:c.name,currency:c.currency,cities:c.cities,total:0,parts:{Jobs:0,Food:0,Marketplace:0,Rentals:0,Cargo:0}});
+    for(const [t,col,label] of tables){ const {data}=await supabase.from(t).select(col).eq("status","active").limit(1000);
+      (data||[]).forEach(r=>{ const id=inferCountry(r[col])||"SA"; if(out[id]){ out[id].total++; out[id].parts[label]++; } }); }
     setByCountry(Object.values(out)); })(); },[]);
+  const viewLocal=(countryId,screen)=>{ setSelectedCountry(countryId); setAdminCountry(countryId); navigate(screen); };
   return (
     <div style={{ color: TEXT }}>
       <div className="flex items-center justify-between px-5 sm:px-8 pt-6 pb-4">
@@ -12897,17 +12899,43 @@ function AdminOverview({ navigate, goBack, onLogout }) {
       </div>
 
       <div className="px-5 sm:px-8 mt-8 mb-3">
-        <p className="text-sm font-semibold mb-1">All Gulf countries — admin only</p>
-        <p className="text-[11px]" style={{ color: FAINT }}>Users see only their selected country. Admin sees every country.</p>
+        <p className="text-sm font-semibold mb-1">Country dashboards — admin only</p>
+        <p className="text-[11px]" style={{ color: FAINT }}>Separate dashboard for every Gulf country, same like Saudi Arabia. Users see only their own country. You (Admin) can open every country and view its local pages.</p>
+      </div>
+      <div className="px-5 sm:px-8 flex gap-2 flex-wrap mb-3">
+        {GULF_COUNTRIES.map(c=>(
+          <button key={c.id} onClick={()=>setAdminCountry(c.id)} className="px-3.5 py-2 rounded-full text-xs font-semibold" style={{ background: adminCountry===c.id?GOLD:CARD, color: adminCountry===c.id?BG:TEXT, border: `1px solid ${adminCountry===c.id?GOLD:BORDER}` }}>{c.name}</button>))}
       </div>
       <div className="px-5 sm:px-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {(byCountry||GULF_COUNTRIES.map(c=>({name:c.name,total:"…"}))).map(c=>(
-          <div key={c.name} className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
-            <p className="text-xs" style={{ color: FAINT }}>{c.name}</p>
+        {(byCountry||GULF_COUNTRIES.map(c=>({id:c.id,name:c.name,total:"…",parts:{}}))).map(c=>(
+          <button key={c.id} onClick={()=>setAdminCountry(c.id)} className="text-left rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${adminCountry===c.id?GOLD:BORDER}` }}>
+            <p className="text-xs" style={{ color: FAINT }}>{c.name} dashboard</p>
             <p className="text-2xl font-semibold mt-1" style={{ color: GOLD }}>{c.total}</p>
             <p className="text-[10px]" style={{ color: FAINT }}>active listings</p>
-          </div>))}
+          </button>))}
       </div>
+      {(()=>{ const c=(byCountry||[]).find(x=>x.id===adminCountry); const meta=GULF_COUNTRIES.find(x=>x.id===adminCountry);
+        const pages=[["Home","home"],["Jobs","jobs"],["Food","food"],["Rentals","rentals"],["Cargo","logistics"],["Marketplace","market"]];
+        return (
+        <div className="px-5 sm:px-8 mt-4">
+          <div className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${GOLD}` }}>
+            <p className="text-base font-bold">{meta.name} dashboard</p>
+            <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>Currency {meta.currency} · Cities: {meta.cities.slice(0,8).join(", ")}{meta.cities.length>8?"…":""}</p>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-3">
+              {["Jobs","Food","Rentals","Cargo","Marketplace"].map(k=>(
+                <div key={k} className="rounded-xl px-3 py-3 text-center" style={{ background: BG, border: `1px solid ${BORDER}` }}>
+                  <p className="text-lg font-semibold" style={{ color: GOLD }}>{c?c.parts[k]:"…"}</p>
+                  <p className="text-[10px]" style={{ color: FAINT }}>{k}</p>
+                </div>))}
+            </div>
+            <p className="text-xs font-semibold mt-4 mb-2">View {meta.name} local pages (admin access)</p>
+            <div className="flex gap-2 flex-wrap">
+              {pages.map(([label,screen])=>(
+                <button key={screen} onClick={()=>viewLocal(adminCountry,screen)} className="px-3.5 py-2 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>{label}</button>))}
+            </div>
+            <p className="text-[10px] mt-3" style={{ color: FAINT }}>Opening a page switches the app to {meta.name}, so you see exactly what {meta.name} users see. Come back to Admin to open another country.</p>
+          </div>
+        </div>); })()}
       <div className="px-5 sm:px-8 mt-8 mb-3">
         <p className="text-sm font-semibold mb-1">Analytics</p>
         <p className="text-[11px]" style={{ color: FAINT }}>App traffic, last 7 days</p>
