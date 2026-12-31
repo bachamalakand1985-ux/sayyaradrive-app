@@ -489,6 +489,11 @@ function getSelectedCountry(){ try{ const v=localStorage.getItem("sd_country"); 
 function setSelectedCountry(id){ try{ localStorage.setItem("sd_country",id); }catch(e){} window.dispatchEvent(new CustomEvent("sd-country-change",{detail:id})); }
 function useCountry(){ const [c,setC]=useState(getSelectedCountry()); useEffect(()=>{ const h=(e)=>setC(e.detail||getSelectedCountry()); window.addEventListener("sd-country-change",h); return ()=>window.removeEventListener("sd-country-change",h); },[]); return c; }
 function countryName(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).name; }
+function countryCurrency(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).currency; }
+function countryCities(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).cities; }
+const COUNTRY_URDU={SA:"سعودی عرب",QA:"قطر",KW:"کویت",BH:"بحرین",AE:"متحدہ عرب امارات",OM:"عمان"};
+function newsHeading(id){ const n=countryName(id).replace("Saudi Arabia","Saudi"); return `Daily ${n} News`; }
+function districtsFor(countryId,city){ if(countryId==="SA") return SAUDI_CITIES[city]||[city]; return [city]; }
 function inferCountry(text){ const t=String(text||"").toLowerCase(); if(!t) return null;
   for(const c of GULF_COUNTRIES){ if(t.includes(c.name.toLowerCase())) return c.id; }
   if(/\bksa\b|saudi/.test(t)) return "SA"; if(/emirates/.test(t)) return "AE";
@@ -1089,7 +1094,7 @@ const SERVICE_SLIDES = [
   { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Driver registration", sub: "Register your interest. Ride booking coming soon.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
 ];
 
-function ServiceSlideshow({ navigate }) {
+function ServiceSlideshow({ navigate }) { const country=useCountry();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const containerRef = useRef(null);
@@ -1138,7 +1143,7 @@ function ServiceSlideshow({ navigate }) {
         className="sd-track flex overflow-x-auto snap-x snap-mandatory gap-4 pb-1"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
-        {SERVICE_SLIDES.map((s, i) => {
+        {SERVICE_SLIDES.map((s0, i) => { const s=s0.id==="saudi_news"?{...s0,eyebrow:newsHeading(country).toUpperCase(),title:`${newsHeading(country)} — روزانہ ${COUNTRY_URDU[country]} خبر`,sub:`روزانہ ${COUNTRY_URDU[country]} خبر سب کے لیے۔ ${newsHeading(country)} for everyone.`}:s0;
           const Icon = s.icon;
           return (
             <button
@@ -2889,7 +2894,7 @@ const REGISTER_CONFIGS = {
   },
 };
 
-function PartnerRegister({ goBack, type }) {
+function PartnerRegister({ goBack, type }) { const country=useCountry();
   const cfg = REGISTER_CONFIGS[type];
   const Icon = cfg.icon;
   const [step, setStep] = useState(1); // 1 personal, 2 details, 3 documents, 4 confirmed
@@ -2897,8 +2902,8 @@ function PartnerRegister({ goBack, type }) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const myCity=useMyCity(); const [city, setCity] = useState(localStorage.getItem("sd_food_city")||"Riyadh"); useEffect(()=>{if(myCity&&SAUDI_CITIES[myCity]){setCity(myCity);setDistrict(SAUDI_CITIES[myCity][0]);}},[myCity]);
-  const [district, setDistrict] = useState(SAUDI_CITIES["Riyadh"][0]);
+  const myCity=useMyCity(); const [city, setCity] = useState(countryCities(getSelectedCountry())[0]); useEffect(()=>{const cities=countryCities(country); if(myCity&&cities.includes(myCity)){setCity(myCity);setDistrict(districtsFor(country,myCity)[0]);} else if(!cities.includes(city)){setCity(cities[0]);setDistrict(districtsFor(country,cities[0])[0]);}},[myCity,country]);
+  const [district, setDistrict] = useState(districtsFor(getSelectedCountry(),countryCities(getSelectedCountry())[0])[0]);
   const [details, setDetails] = useState({});
   const [checkedDocs, setCheckedDocs] = useState({});
   const [referralCode, setReferralCode] = useState("");
@@ -3268,14 +3273,14 @@ function PartnerRegister({ goBack, type }) {
             <div className="rounded-xl px-4 py-2" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <div className="flex items-center gap-3 py-2.5" style={{ borderBottom: `1px solid ${BORDER}` }}>
                 <MapPin size={14} color={GREEN} />
-                <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(SAUDI_CITIES[e.target.value][0]); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
-                  {SAUDI_CITY_LIST.map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
+                <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(districtsFor(country,e.target.value)[0]); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
+                  {countryCities(country).map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
                 </select>
               </div>
               <div className="flex items-center gap-3 py-2.5">
                 <MapPin size={14} color={GOLD} />
                 <select value={district} onChange={(e) => setDistrict(e.target.value)} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
-                  {SAUDI_CITIES[city].map((d) => <option key={d} style={{ background: CARD }}>{d}</option>)}
+                  {districtsFor(country,city).map((d) => <option key={d} style={{ background: CARD }}>{d}</option>)}
                 </select>
               </div>
             </div>
@@ -3702,7 +3707,7 @@ function rentalSpecs(c) {
   return [c.transmission ? `⚙ ${c.transmission}` : null, c.seats ? `👤 ${c.seats} seats` : null, c.fuel ? `⛽ ${c.fuel}` : null].filter(Boolean);
 }
 function rentalPriceLines(c) {
-  return [c.price ? `${c.price} SAR/day` : null, c.weeklyPrice ? `${c.weeklyPrice} SAR/week` : null, c.monthlyPrice ? `${c.monthlyPrice} SAR/month` : null].filter(Boolean);
+  const cur=countryCurrency(getSelectedCountry()); return [c.price ? `${c.price} ${cur}/day` : null, c.weeklyPrice ? `${c.weeklyPrice} ${cur}/week` : null, c.monthlyPrice ? `${c.monthlyPrice} ${cur}/month` : null].filter(Boolean);
 }
 
 
@@ -3711,11 +3716,11 @@ const SEARCH_SYN={car:["car","vehicle","sedan","suv"],gari:["car"],khana:["food"
 function smartMatch(text,q){if(!q)return true;const t=String(text).toLowerCase();return q.toLowerCase().trim().split(/\s+/).every(w=>t.includes(w)||(SEARCH_SYN[w]||[]).some(syn=>t.includes(syn)));}
 function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
 function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
-function CarRental({ goBack, navigate }) { const country=useCountry();
+function CarRental({ goBack, navigate }) { const country=useCountry(); const currency=countryCurrency(country);
   const [view, setView] = useState("search");
   const [companyFilter, setCompanyFilter] = useState(null);
-  const myCity=useMyCity(); const [city, setCity] = useState(localStorage.getItem("sd_food_city")||"Riyadh"); useEffect(()=>{if(myCity&&SAUDI_CITIES[myCity]){setCity(myCity);setDistrict(SAUDI_CITIES[myCity][0]);}},[myCity]);
-  const [district, setDistrict] = useState(SAUDI_CITIES["Riyadh"][0]);
+  const myCity=useMyCity(); const [city, setCity] = useState(countryCities(getSelectedCountry())[0]); useEffect(()=>{const cities=countryCities(country); if(myCity&&cities.includes(myCity)){setCity(myCity);setDistrict(districtsFor(country,myCity)[0]);} else if(!cities.includes(city)){setCity(cities[0]);setDistrict(districtsFor(country,cities[0])[0]);}},[myCity,country]);
+  const [district, setDistrict] = useState(districtsFor(getSelectedCountry(),countryCities(getSelectedCountry())[0])[0]);
   const [pickupDate, setPickupDate] = useState(""); const [returnDate, setReturnDate] = useState("");
   const [stage, setStage] = useState("input"); const [carId, setCarId] = useState(null);
   const [bookingRef, setBookingRef] = useState(null);
@@ -3854,14 +3859,14 @@ function CarRental({ goBack, navigate }) { const country=useCountry();
           <div className="rounded-2xl px-4 py-2 mb-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
             <div className="flex items-center gap-3 py-3" style={{ borderBottom: `1px solid ${BORDER}` }}>
               <MapPin size={14} color={GREEN} />
-              <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(SAUDI_CITIES[e.target.value][0]); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
-                {SAUDI_CITY_LIST.map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
+              <select value={city} onChange={(e) => { setCity(e.target.value); setDistrict(districtsFor(country,e.target.value)[0]); }} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
+                {countryCities(country).map((c) => <option key={c} style={{ background: CARD }}>{c}</option>)}
               </select>
             </div>
             <div className="flex items-center gap-3 py-3">
               <MapPin size={14} color={GOLD} />
               <select value={district} onChange={(e) => setDistrict(e.target.value)} className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }}>
-                {SAUDI_CITIES[city].map((d) => <option key={d} style={{ background: CARD }}>{d}</option>)}
+                {districtsFor(country,city).map((d) => <option key={d} style={{ background: CARD }}>{d}</option>)}
               </select>
             </div>
           </div>
@@ -3903,10 +3908,10 @@ function CarRental({ goBack, navigate }) { const country=useCountry();
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold">{title}</p>
-                        <p className="text-sm font-semibold shrink-0" style={{ color: prices.length ? TEXT : GOLD }}>{c.price ? `${c.price} SAR/day` : prices.length ? prices[0] : "Contact for price"}</p>
+                        <p className="text-sm font-semibold shrink-0" style={{ color: prices.length ? TEXT : GOLD }}>{c.price ? `${c.price} ${currency}/day` : prices.length ? prices[0] : "Contact for price"}</p>
                       </div>
                       {!c.isGeneric && c.label && c.model !== c.label && <p className="text-[11px]" style={{ color: FAINT }}>{c.model}</p>}
-                      <a href={`https://www.google.com/search?q=${encodeURIComponent(c.provider+" car rental Saudi Arabia app")}`} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} className="text-[11px] mt-0.5 font-semibold block" style={{color:GOLD}}>{c.provider} — Open company app ↗</a>
+                      <a href={`https://www.google.com/search?q=${encodeURIComponent(c.provider+" car rental "+countryName(country)+" app")}`} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} className="text-[11px] mt-0.5 font-semibold block" style={{color:GOLD}}>{c.provider} — Open company app ↗</a>
                       <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{c.locationLabel}</p>
                       {specs.length > 0 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{specs.join("  ·  ")}</p>}
                       {prices.length > 1 && <p className="text-[10px] mt-0.5" style={{ color: FAINT }}>{prices.join(" · ")}</p>}
@@ -3978,7 +3983,7 @@ function CarRental({ goBack, navigate }) { const country=useCountry();
                 <div className="flex items-center gap-3 py-3"><Phone size={14} color={GOLD} /><input value={renterPhone} onChange={(e) => setRenterPhone(e.target.value)} placeholder="Your mobile number" className="bg-transparent outline-none text-sm w-full" style={{ color: TEXT }} /></div>
               </div>
               <button onClick={() => canReserve && !saving && confirmReservation()} disabled={!canReserve || saving} className="w-full mt-2 rounded-full py-3 text-sm font-semibold" style={{ background: canReserve && !saving ? GOLD : BORDER, color: canReserve && !saving ? BG : "#5C736D" }}>
-                {saving ? "Reserving..." : chosen.price ? (days > 0 ? `Reserve — ${chosen.price * days} SAR total` : `Reserve — ${chosen.price} SAR/day`) : "Request reservation"}
+                {saving ? "Reserving..." : chosen.price ? (days > 0 ? `Reserve — ${chosen.price * days} ${currency} total` : `Reserve — ${chosen.price} ${currency}/day`) : "Request reservation"}
               </button>
             </>
           )}
@@ -5573,7 +5578,7 @@ function StoreProfileModal({ store, onClose }) {
             ))}
             <div className="flex items-center justify-between px-4 py-3">
               <p className="text-sm font-semibold">Total</p>
-              <p className="text-sm font-semibold" style={{ color: GOLD }}>{cartTotal} SAR</p>
+              <p className="text-sm font-semibold" style={{ color: GOLD }}>{cartTotal} {currency}</p>
             </div>
           </div>
           <div className="flex flex-col gap-3 mb-4">
@@ -5702,7 +5707,7 @@ function StoreProfileModal({ store, onClose }) {
   );
 }
 
-function Marketplace({ goBack, navigate }) { const country=useCountry();
+function Marketplace({ goBack, navigate }) { const country=useCountry(); const currency=countryCurrency(country);
   const [view, setView] = useState("browse");
   const [category, setCategory] = useState("All"); const [query, setQuery] = useState("");
   const [dbListings, setDbListings] = useState([]);
@@ -5826,7 +5831,7 @@ function Marketplace({ goBack, navigate }) { const country=useCountry();
                     </span>
                   )}
                 </div>
-                <div className="p-2.5"><p className="text-base font-bold" style={{color:GOLD}}>{l.price ? `${l.price.toLocaleString("en-SA")} SAR` : "Contact for price"}</p><p className="text-[13px] leading-tight mt-0.5">{l.title}</p>
+                <div className="p-2.5"><p className="text-base font-bold" style={{color:GOLD}}>{l.price ? `${l.price.toLocaleString("en-SA")} ${currency}` : "Contact for price"}</p><p className="text-[13px] leading-tight mt-0.5">{l.title}</p>
                   <p className="text-[11px] mt-1" style={{ color: MUTE }}>📍 {l.location}</p>
                   <p className="text-[11px] mt-0.5 font-semibold" style={{ color: GOLD }}>{l.seller} · {l.category}</p>
                   {l.description && <p className="text-[11px] mt-1" style={{ color: FAINT }}>{l.description.slice(0, 110)}{l.description.length > 110 ? "…" : ""}</p>}
@@ -5838,7 +5843,7 @@ function Marketplace({ goBack, navigate }) { const country=useCountry();
                     </div>
                   )}
 
-                  <p className="text-base font-semibold mt-2.5 flex items-center gap-1" style={{ color: GOLD }}><Tag size={13} /> {l.price ? `${l.price.toLocaleString("en-SA", { maximumFractionDigits: 2 })} SAR` : "Contact for price"}</p>
+                  <p className="text-base font-semibold mt-2.5 flex items-center gap-1" style={{ color: GOLD }}><Tag size={13} /> {l.price ? `${l.price.toLocaleString("en-SA", { maximumFractionDigits: 2 })} ${currency}` : "Contact for price"}</p>
 
                   {l.phone && (
                     <div className="flex items-center gap-1.5 mt-2 text-xs" style={{ color: MUTE }}>
@@ -5939,7 +5944,7 @@ function FoodPhoto({ category, className, style, label }) {
   );
 }
 
-function FoodDelivery({ goBack, navigate }) { const country=useCountry();
+function FoodDelivery({ goBack, navigate }) { const country=useCountry(); const currency=countryCurrency(country);
   const [openRestaurant, setOpenRestaurant] = useState(null);
   const [cart, setCart] = useState({}); const [stage, setStage] = useState("browse");
   const [query, setQuery] = useState("");
@@ -6008,7 +6013,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
   const cartItems = menu.filter((m) => cart[m.id]);
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
   const cartTotal = menu.reduce((s, m) => s + (cart[m.id] || 0) * m.price, 0);
-  const cityOptions = Array.from(new Set(allRestaurants.map((r) => r.city)));
+  const cityOptions = Array.from(new Set([...countryCities(country),...allRestaurants.map((r) => r.city)])); useEffect(()=>{const cities=countryCities(country); if(myCity&&cities.includes(myCity)) setCity(myCity); else if(city&&!cities.includes(city)) setCity(cities[0]);},[country]);
   const q=query.trim().toLowerCase();
   const localRestaurants = allRestaurants.filter((r) => q ? smartMatch([r.name,r.cuisine,r.city,r.foodCategory].join(" "),q) : (!city || r.city===city || (r.city||"").toLowerCase().includes(city.toLowerCase()) || city.toLowerCase().includes((r.city||"").toLowerCase()))); const filteredRestaurants = localRestaurants.length ? localRestaurants : allRestaurants;
 
@@ -6076,7 +6081,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
               <FoodPhoto category={openRestaurant.foodCategory} alt={m.name} className="w-12 h-12 rounded-lg object-cover shrink-0" />
               <div className="flex-1">
                 <p className="text-sm font-semibold">{m.name}</p>
-                <p className="text-[11px]" style={{ color: GOLD }}>{m.price} SAR</p>
+                <p className="text-[11px]" style={{ color: GOLD }}>{m.price} {currency}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button onClick={() => removeItem(m)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: BORDER }}><Minus size={12} color={TEXT} /></button>
@@ -6096,7 +6101,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
             <PaymentMethodSelector value={paymentMethod} onChange={setPaymentMethod} />
             <div className="rounded-xl px-4 py-3 mb-4 flex items-center justify-between" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
               <p className="text-sm font-semibold" style={{ color: MUTE }}>Total</p>
-              <p className="text-lg font-semibold" style={{ color: GOLD }}>{cartTotal} SAR</p>
+              <p className="text-lg font-semibold" style={{ color: GOLD }}>{cartTotal} {currency}</p>
             </div>
             <button onClick={() => customerName.trim() && customerPhone.trim() && !saving && confirmOrder()} disabled={!customerName.trim() || !customerPhone.trim() || saving} className="w-full rounded-full py-3.5 text-sm font-semibold" style={{ background: customerName.trim() && customerPhone.trim() && !saving ? GOLD : BORDER, color: customerName.trim() && customerPhone.trim() && !saving ? BG : "#5C736D" }}>Contact restaurant</button>
           </>
@@ -6180,9 +6185,9 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold">{m.name}</p>
                     <p className="text-[11px] mt-0.5" style={{ color: FAINT }}>{m.desc}</p>
-                    <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>{Number(m.price) > 0 ? `${Number(m.price).toFixed(2)} SAR` : "Price on request"}</p>
+                    <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>{Number(m.price) > 0 ? `${Number(m.price).toFixed(2)} ${currency}` : "Price on request"}</p>
                   </div>
-                  <a href={openRestaurant.website||`https://www.google.com/search?q=${encodeURIComponent(openRestaurant.name+" Saudi Arabia order app")}`}  target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full px-3 py-2 text-[11px] font-bold" style={{background:GOLD,color:BG}}>Order</a>
+                  <a href={openRestaurant.website||`https://www.google.com/search?q=${encodeURIComponent(openRestaurant.name+" "+countryName(country)+" order app")}`}  target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full px-3 py-2 text-[11px] font-bold" style={{background:GOLD,color:BG}}>Order</a>
                 </div>
               ))}
             </div>
@@ -6196,7 +6201,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
         <div className="px-5 mt-6 sticky bottom-3">
           <button onClick={() => setStage("cart")} className="w-full rounded-full py-3.5 text-sm font-semibold flex items-center justify-between px-5" style={{ background: GOLD, color: BG, boxShadow: "0 8px 20px rgba(217,166,83,0.35)" }}>
             <span className="flex items-center gap-2"><Bag size={15} /> {cartCount} item{cartCount > 1 ? "s" : ""}</span>
-            <span>View cart · {cartTotal} SAR</span>
+            <span>View cart · {cartTotal} {currency}</span>
           </button>
         </div>
       )}
@@ -10113,7 +10118,7 @@ function CommentsBox(){
 }
 
 
-function SaudiNewsScreen({goBack}){
+function SaudiNewsScreen({goBack}){ const country=useCountry(); const heading=newsHeading(country);
  const news=[
   {date:"29 Dec 2026",t:"Thunderstorms, hail and dust forecast for Riyadh, Qassim and Eastern Province",u:"ریاض، قصیم اور مشرقی صوبے میں گرج چمک، ژالہ باری اور گرد و غبار کی پیش گوئی",d:"سعودی عرب کے قومی مرکز برائے موسمیات نے منگل 29 دسمبر 2026 کو پیش گوئی کی کہ قصیم، ریاض اور مشرقی صوبے کے بعض حصوں میں گرج چمک کے ساتھ بارش، ژالہ باری اور گرد و غبار اٹھانے والی تیز ہوائیں ممکن ہیں۔ ان علاقوں کے بعض حصوں میں دھند بھی پڑ سکتی ہے۔ ریاض میں زیادہ سے زیادہ درجہ حرارت 25 ڈگری اور کم سے کم 13 ڈگری، دمام میں 24 اور 14 ڈگری، جبکہ جدہ میں 28 اور 22 ڈگری کے ساتھ بارش اور دھند کی پیش گوئی کی گئی۔\n\nSaudi Arabia's National Center for Meteorology forecast on Tuesday 29 December 2026 that thunderstorms with hail and active winds raising dust and sand remained possible over parts of Qassim, Riyadh and the Eastern Province, with fog also possible. Riyadh was forecast at 25°C maximum and 13°C minimum, Dammam 24°C and 14°C, and Jeddah 28°C and 22°C with rain and fog."},
   {date:"29 Dec 2026",t:"Saudi Cabinet authorises signing of GCC-Pakistan free trade agreement",u:"سعودی کابینہ نے خلیجی تعاون کونسل اور پاکستان کے آزاد تجارتی معاہدے پر دستخط کی منظوری دے دی",d:"سعودی کابینہ نے 29 دسمبر 2026 کو ریاض میں خلیجی تعاون کونسل کے ممالک اور پاکستان کے درمیان آزاد تجارتی معاہدے کے مسودے پر دستخط کی منظوری دی۔ کابینہ نے قطر اور منگولیا کے ساتھ توانائی کے شعبے میں تعاون کی یادداشتوں کی بھی منظوری دی، اور سرمایہ مارکیٹ قانون میں ترمیم منظور کی جس کے تحت بروکریج کمپنیوں کے لیے کم از کم سرمایے کی شرط ختم کر دی گئی۔\n\nThe Saudi Cabinet authorised on 29 December 2026 in Riyadh the signing of a draft free trade agreement between the Gulf Cooperation Council states and Pakistan. It also approved energy-cooperation memorandums with Qatar and Mongolia, and an amendment to the Capital Market Law removing the minimum-capital provision for brokerage companies."},
@@ -10123,8 +10128,9 @@ function SaudiNewsScreen({goBack}){
   {date:"29 Dec 2026",t:"Dammam hospital receives five stars in Newsweek global rating",u:"دمام کے اسپتال کو نیوز ویک کی عالمی درجہ بندی میں پانچ ستارے مل گئے",d:"دمام کے سیکیورٹی فورسز اسپتال کو نیوز ویک اور اسٹیٹسٹا کی مشترکہ عالمی اسپتال درجہ بندی میں پانچ ستارے ملے ہیں، جو سب سے زیادہ ممکنہ درجہ ہے۔ اس درجہ بندی میں طبی خدمات، بروقت علاج، مریض کے تجربے و حفاظت اور طبی ٹیکنالوجی کو دیکھا جاتا ہے۔\n\nThe Security Forces Hospital in Dammam received five stars, the highest possible score, in the Global Hospital Rating by Newsweek with Statista, which measures healthcare delivery, timeliness, patient experience and safety, and health technologies."},
  ];
  const [open,setOpen]=useState(null);
- if(open!==null){const n=news[open];return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={()=>setOpen(null)}/><div className="px-5"><p className="text-[11px]" style={{color:MUTE}}>{n.date} · SayyaraDrive News</p><h2 className="text-xl font-bold mt-2" style={{color:GOLD}}>{n.t}</h2><p className="text-lg mt-1" style={{color:GOLD}}>{n.u}</p><p className="text-sm mt-4 whitespace-pre-line leading-relaxed">{n.d}</p></div></div>;}
- return <div style={{color:TEXT}}><Header title="Daily Saudi News" onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(i)} className="text-left rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-[10px]" style={{color:MUTE}}>{n.date}</p><p className="text-base font-bold mt-1" style={{color:GOLD}}>{n.t} / {n.u}</p><p className="text-xs mt-1" style={{color:MUTE}}>Tap to read · پڑھنے کے لیے دبائیں</p></button>)}</div></div>;
+ if(country!=="SA") return <div style={{color:TEXT}}><Header title={heading} onBack={goBack}/><div className="px-5"><p className="text-sm" style={{color:MUTE}}>No {countryName(country)} news added yet. / ابھی {COUNTRY_URDU[country]} کی خبر شامل نہیں۔</p></div></div>;
+ if(open!==null){const n=news[open];return <div style={{color:TEXT}}><Header title={heading} onBack={()=>setOpen(null)}/><div className="px-5"><p className="text-[11px]" style={{color:MUTE}}>{n.date} · SayyaraDrive News</p><h2 className="text-xl font-bold mt-2" style={{color:GOLD}}>{n.t}</h2><p className="text-lg mt-1" style={{color:GOLD}}>{n.u}</p><p className="text-sm mt-4 whitespace-pre-line leading-relaxed">{n.d}</p></div></div>;}
+ return <div style={{color:TEXT}}><Header title={heading} onBack={goBack}/><div className="px-5 flex flex-col gap-3">{news.map((n,i)=><button key={i} onClick={()=>setOpen(i)} className="text-left rounded-2xl px-4 py-4" style={{background:CARD,border:`1px solid ${BORDER}`}}><p className="text-[10px]" style={{color:MUTE}}>{n.date}</p><p className="text-base font-bold mt-1" style={{color:GOLD}}>{n.t} / {n.u}</p><p className="text-xs mt-1" style={{color:MUTE}}>Tap to read · پڑھنے کے لیے دبائیں</p></button>)}</div></div>;
 }
 
 function SupportChatScreen({ goBack, currentDriver }) {
