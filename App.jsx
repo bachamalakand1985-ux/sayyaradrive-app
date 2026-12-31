@@ -598,7 +598,7 @@ const RTL_LANGS = ["ar", "ur"];
 
 const TRANSLATIONS = {
   en: {
-    tagline: "Driver jobs, car rentals, cargo, food and marketplace listings in Saudi Arabia.",
+    tagline: "Driver jobs, car rentals, cargo, food and marketplace listings in Gulf countries.",
     whereTo: "Where to?",
     bookRideNow: "Book a Ride",
     bookARide: "Ride booking coming soon",
@@ -1081,11 +1081,11 @@ function AppMenu({ onClose, navigate, currentDriver, driverLogout, identity }) {
 /* ---------- DASHBOARD SERVICE SLIDESHOW ---------- */
 const SERVICE_SLIDES = [
   { id: "saudi_news", icon: Briefcase, eyebrow: "DAILY SAUDI NEWS", title: "Daily Saudi News — روزانہ سعودی خبر", sub: "روزانہ سعودی خبر سب کے لیے۔ Daily Saudi news for everyone.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Saudi Arabia", sub: "Browse listings and contact the company directly.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "rentals", icon: Car, eyebrow: "TRANSPORT", title: "Car rental companies in Gulf countries", sub: "Browse listings and contact the company directly.", img: "https://images.pexels.com/photos/19832474/pexels-photo-19832474.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "market", icon: ShoppingBag, eyebrow: "MARKETPLACE", title: "Marketplace listings", sub: "Cars, electronics, furniture and more.", img: "https://images.pexels.com/photos/5632379/pexels-photo-5632379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "food", icon: UtensilsCrossed, eyebrow: "FOOD", title: "Restaurants and menus", sub: "Browse food listings and prices.", img: "https://images.pexels.com/photos/9461653/pexels-photo-9461653.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "logistics", icon: Truck, eyebrow: "CARGO", title: "Cargo companies", sub: "Browse Saudi cargo and transport companies and contact them directly.", img: "https://images.pexels.com/photos/11040957/pexels-photo-11040957.jpeg?auto=compress&cs=tinysrgb&w=900" },
-  { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse driver jobs across Saudi Arabia. Never pay a fee to apply.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
+  { id: "jobs", icon: Briefcase, eyebrow: "JOBS", title: "Find your next opportunity", sub: "Browse driver jobs across Gulf countries. Never pay a fee to apply.", img: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=900" },
   { id: "register_driver", icon: Navigation, eyebrow: "BECOME A DRIVER", title: "Driver registration", sub: "Register your interest. Ride booking coming soon.", img: "https://images.pexels.com/photos/5835344/pexels-photo-5835344.jpeg?auto=compress&cs=tinysrgb&w=900" },
 ];
 
@@ -6215,7 +6215,7 @@ function FoodDelivery({ goBack, navigate }) { const country=useCountry();
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Food listings</span>
         </div>
         <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Restaurants & menus</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Saudi Arabia.</p>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Browse restaurants, locations and menu prices in Gulf countries.</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           <button onClick={() => navigate("register_food")} className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold" style={{ background: GOLD, color: BG }}>
             <UtensilsCrossed size={13} /> List your restaurant
@@ -6681,7 +6681,7 @@ function Logistics({ goBack, navigate, currentDriver }) {
           <h1 className="text-[30px] font-bold leading-[1.1] text-white" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             Cargo<br /><span style={{ color: LUX_GOLD }}>Companies</span>
           </h1>
-          <p className="text-xs font-semibold mt-3" style={{ color: "rgba(255,255,255,0.9)" }}>Saudi Arabia cargo & transport listings</p>
+          <p className="text-xs font-semibold mt-3" style={{ color: "rgba(255,255,255,0.9)" }}>Gulf cargo & transport listings</p>
           <p className="text-xs mt-1 max-w-[220px]" style={{ color: "rgba(255,255,255,0.7)" }}>Browse companies, locations and services, then contact the company directly.</p>
 
           <div className="flex gap-5 mt-6 border-t" style={{ borderColor: "rgba(255,255,255,0.12)" }}>
@@ -6869,7 +6869,7 @@ function firstUrlIn(text) { const m = String(text || "").match(/https?:\/\/[^\s)
 const JOB_CATEGORIES = ["All", "General", "Driving", "Delivery", "Support", "Operations"];
 const EXTERNAL_JOB_SITES = [
   { name: "LinkedIn", url: "https://www.linkedin.com/jobs/search/?keywords=driver%20saudi%20arabia", icon: Link, tag: "Global", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #2C4EA8, #1B2F6B)", description: "World's largest professional network. Find driver and logistics roles across KSA." },
-  { name: "Bayt", url: "https://www.bayt.com/en/saudi-arabia/jobs/driver-jobs/", icon: Briefcase, tag: "Job site", tagColor: "#E05C7A", gradient: "linear-gradient(135deg, #C0447A, #7A2050)", description: "Middle East's leading job site. Transport & driving jobs in Saudi Arabia." },
+  { name: "Bayt", url: "https://www.bayt.com/en/saudi-arabia/jobs/driver-jobs/", icon: Briefcase, tag: "Job site", tagColor: "#E05C7A", gradient: "linear-gradient(135deg, #C0447A, #7A2050)", description: "Middle East's leading job site. Transport & driving jobs in Gulf countries." },
   { name: "GulfTalent", url: "https://www.gulftalent.com/saudi-arabia/jobs", icon: Globe, tag: "Gulf Jobs", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #14453F, #0B2320)" , description: "Premier Gulf region job board. Driver, chauffeur, and fleet positions in KSA." },
   { name: "Indeed KSA", url: "https://sa.indeed.com/jobs?q=driver", icon: Search, tag: "Job site", tagColor: "#5B8FD4", gradient: "linear-gradient(135deg, #1E3A72, #12234A)", description: "Search millions of jobs. Driving, delivery, and logistics across all Saudi cities." },
   { name: "Tanqeeb", url: "https://sa.tanqeeb.com/", icon: MapPinned, tag: "Saudi Platform", tagColor: "#3FBFA6", gradient: "linear-gradient(135deg, #15505B, #0C2E35)", description: "Saudi Arabia's national employment platform. Local driver & logistics jobs." },
@@ -8297,7 +8297,7 @@ function BottomNav({ screen, navigate, t, currentDriver }) {
 function LegalScreen({ goBack, type }) {
   const pages = {
     terms: { title: "Terms", body: [
-      "SayyaraDrive currently provides listings and information for driver jobs, car rentals, cargo companies, restaurants and marketplace items in Saudi Arabia.",
+      "SayyaraDrive currently provides listings and information for driver jobs, car rentals, cargo companies, restaurants and marketplace items in Gulf countries.",
       "SayyaraDrive does not arrange rides, food delivery, parcel delivery or shopping checkout at this time. Ride booking and shopping are coming soon.",
       "Listings, prices, salaries, menus and availability are provided by third parties or public sources and can change. Verify details directly with the company, employer, restaurant or seller before paying or travelling.",
       "Never pay a fee to apply for a job. Report suspicious listings to " + SUPPORT_EMAIL + ".",
@@ -8321,7 +8321,7 @@ function LegalScreen({ goBack, type }) {
     <div style={{ color: TEXT }}>
       <Header title={page.title} onBack={goBack} />
       <div className="px-5 pb-10 max-w-2xl mx-auto">
-        <p className="text-xs mb-4" style={{ color: FAINT }}>SayyaraDrive · Saudi Arabia · {SUPPORT_EMAIL}</p>
+        <p className="text-xs mb-4" style={{ color: FAINT }}>SayyaraDrive · Gulf countries · {SUPPORT_EMAIL}</p>
         {page.body.map((line, i) => <p key={i} className="text-sm leading-relaxed mb-4" style={{ color: MUTE }}>{line}</p>)}
         <p className="text-sm leading-relaxed" dir="rtl" style={{ color: MUTE }}>حجز الرحلات والتسوق قريباً. تحقق دائماً من السعر والتفاصيل مباشرة مع الشركة أو البائع.</p>
       </div>
@@ -8350,7 +8350,7 @@ function WelcomeScreen({ navigate, lang, setLang }) {
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-5" style={{ background: "rgba(217,166,83,0.14)", border: `1px solid rgba(217,166,83,0.3)` }}>
           <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
-          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>{ar ? "السعودية · قوائم ومعلومات" : ur ? "سعودی عرب · فہرست اور معلومات" : "Saudi Arabia · Listings & information"}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>{ar ? "السعودية · قوائم ومعلومات" : ur ? "سعودی عرب · فہرست اور معلومات" : "Gulf countries · Listings & information"}</span>
         </div>
         <div className="flex items-center gap-2.5 mb-3">
           <img loading="lazy" decoding="async" src={LOGO_URI} alt="SayyaraDrive" className="h-16 w-auto" style={{ filter: "drop-shadow(0 6px 18px rgba(217,166,83,0.4))" }} />
@@ -8359,7 +8359,7 @@ function WelcomeScreen({ navigate, lang, setLang }) {
           {ar ? "وظائف سائقين وتأجير سيارات وشحن وطعام وسوق" : ur ? "ڈرائیور نوکریاں، گاڑی کرایہ، کارگو، کھانا اور مارکیٹ" : "Driver jobs, car rentals, cargo, food & marketplace"}
         </h2>
         <p className="text-sm mt-2 mb-5 max-w-xs" style={{ color: MUTE }}>
-          {ar ? "تصفح القوائم في السعودية وتواصل مباشرة مع الشركة. حجز الرحلات والتسوق قريباً." : ur ? "سعودی عرب میں فہرست دیکھیں اور کمپنی سے براہ راست رابطہ کریں۔ رائیڈ بکنگ اور شاپنگ جلد آ رہی ہے۔" : "Browse listings in Saudi Arabia and contact companies directly. Ride booking & shopping coming soon."}
+          {ar ? "تصفح القوائم في السعودية وتواصل مباشرة مع الشركة. حجز الرحلات والتسوق قريباً." : ur ? "سعودی عرب میں فہرست دیکھیں اور کمپنی سے براہ راست رابطہ کریں۔ رائیڈ بکنگ اور شاپنگ جلد آ رہی ہے۔" : "Browse listings in Gulf countries and contact companies directly. Ride booking & shopping coming soon."}
         </p>
         <div className="grid grid-cols-5 gap-2 mb-6 w-full max-w-sm">
           {tiles.map(({ icon: Icon, label, route }) => (
