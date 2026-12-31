@@ -476,6 +476,33 @@ const SAUDI_PLACES = SAUDI_CITY_LIST.flatMap((city) =>
   SAUDI_CITIES[city].map((district) => ({ label: `${district}, ${city}`, district, city }))
 );
 
+/* ---------- Gulf (Khaleej) countries: user sees only selected country, admin sees all ---------- */
+const GULF_COUNTRIES = [
+  { id: "SA", name: "Saudi Arabia", currency: "SAR", cities: SAUDI_CITY_LIST },
+  { id: "QA", name: "Qatar", currency: "QAR", cities: ["Doha","Al Rayyan","Al Wakrah","Al Khor","Lusail","Umm Salal","Al Daayen","Mesaieed","Dukhan"] },
+  { id: "KW", name: "Kuwait", currency: "KWD", cities: ["Kuwait City","Hawalli","Salmiya","Farwaniya","Ahmadi","Jahra","Mangaf","Fahaheel","Sabah Al Salem"] },
+  { id: "BH", name: "Bahrain", currency: "BHD", cities: ["Manama","Muharraq","Riffa","Hamad Town","Isa Town","Sitra","Budaiya","Jidhafs"] },
+  { id: "AE", name: "UAE", currency: "AED", cities: ["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","Al Ain"] },
+  { id: "OM", name: "Oman", currency: "OMR", cities: ["Muscat","Salalah","Sohar","Nizwa","Sur","Ibri","Barka","Seeb"] },
+];
+function getSelectedCountry(){ try{ const v=localStorage.getItem("sd_country"); return GULF_COUNTRIES.some(c=>c.id===v)?v:"SA"; }catch(e){ return "SA"; } }
+function setSelectedCountry(id){ try{ localStorage.setItem("sd_country",id); }catch(e){} window.dispatchEvent(new CustomEvent("sd-country-change",{detail:id})); }
+function useCountry(){ const [c,setC]=useState(getSelectedCountry()); useEffect(()=>{ const h=(e)=>setC(e.detail||getSelectedCountry()); window.addEventListener("sd-country-change",h); return ()=>window.removeEventListener("sd-country-change",h); },[]); return c; }
+function countryName(id){ return (GULF_COUNTRIES.find(c=>c.id===id)||GULF_COUNTRIES[0]).name; }
+function inferCountry(text){ const t=String(text||"").toLowerCase(); if(!t) return null;
+  for(const c of GULF_COUNTRIES){ if(t.includes(c.name.toLowerCase())) return c.id; }
+  if(/\bksa\b|saudi/.test(t)) return "SA"; if(/emirates/.test(t)) return "AE";
+  for(const c of GULF_COUNTRIES){ for(const city of c.cities){ if(city.length>3 && t.includes(city.toLowerCase())) return c.id; } }
+  return null; }
+/* Existing listings have no country column and are Saudi; unknown = Saudi only, never leaks to other countries. */
+function inCountry(countryId, ...texts){ const inferred=inferCountry(texts.filter(Boolean).join(" ")); return (inferred||"SA")===countryId; }
+function CountrySelector({ compact }){ const country=useCountry();
+  return (<label className="flex items-center gap-1.5 rounded-full px-3 h-9 shrink-0" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
+    <MapPin size={13} color={GOLD} />
+    <select aria-label="Country" value={country} onChange={(e)=>setSelectedCountry(e.target.value)} className="bg-transparent outline-none text-[11px] font-semibold" style={{ color: TEXT }}>
+      {GULF_COUNTRIES.map(c=><option key={c.id} value={c.id} style={{ background: CARD }}>{compact?c.id:c.name}</option>)}
+    </select></label>); }
+
 /* ---------- geolocation helper ---------- */
 function detectLocation({ onStart, onSuccess, onError, _retriesLeft = 2 }) {
   if (!navigator.geolocation) {
@@ -1208,7 +1235,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
             <img loading="lazy" decoding="async" src={LOGO_URI} alt="SayyaraDrive" className="h-8 w-auto" style={{ filter: "drop-shadow(0 3px 10px rgba(217,166,83,0.35))" }} />
             <MoreVertical size={18} color={TEXT} />
           </button>
-          <div className="flex-1 min-w-0 text-center text-[9px] uppercase truncate hidden sm:block" style={{ color: GREEN, letterSpacing: "0.12em" }}>Saudi Arabia</div>
+          <div className="flex-1 min-w-0 hidden sm:flex justify-center"><CountrySelector /></div>
           <div className="flex items-center gap-2 shrink-0">
             {showInstallButton && (
               <button onClick={handleInstallClick} aria-label="Install app" className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: GOLD }}>
@@ -1236,7 +1263,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
         {showLangPicker && <LanguagePicker lang={lang} setLang={setLang} onClose={() => setShowLangPicker(false)} />}
 
         <div className="relative px-5 pt-4 pb-1 flex items-center justify-between sm:hidden">
-          <span className="text-[9px] uppercase" style={{ color: GREEN, letterSpacing: "0.12em" }}>Saudi Arabia</span>
+          <CountrySelector />
           <span className="text-xs font-semibold truncate max-w-[140px]" style={{ color: MUTE }}>{identity.name}</span>
         </div>
 
@@ -1264,7 +1291,7 @@ function Home({ navigate, lang, setLang, t, currentDriver, driverLogout }) {
                   <p className="text-[10px] uppercase tracking-widest" style={{ color: GOLD }}>Welcome, {identity.name?.split(" ")[0] || "there"}</p>
                   <p className="text-[10px] uppercase tracking-widest mt-2.5" style={{ color: GOLD }}>{t("whereTo")}</p>
                   <p className="text-xl font-semibold mt-1.5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t("bookRideNow")}</p>
-                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Driver jobs, rentals, cargo, food & marketplace in Saudi Arabia</p>
+                  <p className="text-[11px] mt-1.5" style={{ color: FAINT }}>Driver jobs, rentals, cargo, food & marketplace in {countryName(useCountry())}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ background: `linear-gradient(135deg, ${GOLD}, #B8863B)`, boxShadow: "0 6px 16px rgba(217,166,83,0.4)" }}>
                   <ChevronRight size={22} color={BG} style={{ transform: RTL_LANGS.includes(lang) ? "rotate(180deg)" : "none" }} />
@@ -3455,11 +3482,11 @@ function FleetCompaniesList({ navigate }) {
     let cancelled = false;
     async function load() {
       const { data } = await supabase.from("companies").select("*").order("created_at", { ascending: false });
-      if (!cancelled) { setCompanies(data || []); setLoading(false); }
+      if (!cancelled) { setCompanies((data || []).filter(c=>inCountry(country,c.city,c.address,c.service_area))); setLoading(false); }
     }
     load();
     return () => { cancelled = true; };
-  }, []);
+  }, [country]);
 
   return (
     <div className="px-5">
@@ -3684,7 +3711,7 @@ const SEARCH_SYN={car:["car","vehicle","sedan","suv"],gari:["car"],khana:["food"
 function smartMatch(text,q){if(!q)return true;const t=String(text).toLowerCase();return q.toLowerCase().trim().split(/\s+/).every(w=>t.includes(w)||(SEARCH_SYN[w]||[]).some(syn=>t.includes(syn)));}
 function useMyCity(){const [c,setC]=useState(localStorage.getItem("sd_food_city")||"");useEffect(()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async(p)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const d=await r.json();const city=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(city){setC(city);localStorage.setItem("sd_food_city",city);}}catch(e){}},()=>{});},[]);return c;}
 function isLocal(loc,my){if(!my||!loc)return true;const a=String(loc).toLowerCase(),b=my.toLowerCase();return a.includes(b)||b.includes(a.split(",")[0].trim());}
-function CarRental({ goBack, navigate }) {
+function CarRental({ goBack, navigate }) { const country=useCountry();
   const [view, setView] = useState("search");
   const [companyFilter, setCompanyFilter] = useState(null);
   const myCity=useMyCity(); const [city, setCity] = useState(localStorage.getItem("sd_food_city")||"Riyadh"); useEffect(()=>{if(myCity&&SAUDI_CITIES[myCity]){setCity(myCity);setDistrict(SAUDI_CITIES[myCity][0]);}},[myCity]);
@@ -3707,7 +3734,7 @@ function CarRental({ goBack, navigate }) {
     loadRentalListings();
   }, []);
 
-  const allCars = dbCars;
+  const allCars = dbCars.filter(c=>inCountry(country,c.city,c.locationLabel,c.provider));
   const realCompanies = Array.from(new Set(allCars.map((c) => c.provider))).map((name) => {
     const rows = allCars.filter((c) => c.provider === name);
     return { name, count: rows.length, cities: Array.from(new Set(rows.map((c) => c.city).filter(Boolean))) };
@@ -5675,7 +5702,7 @@ function StoreProfileModal({ store, onClose }) {
   );
 }
 
-function Marketplace({ goBack, navigate }) {
+function Marketplace({ goBack, navigate }) { const country=useCountry();
   const [view, setView] = useState("browse");
   const [category, setCategory] = useState("All"); const [query, setQuery] = useState("");
   const [dbListings, setDbListings] = useState([]);
@@ -5703,7 +5730,7 @@ function Marketplace({ goBack, navigate }) {
           title: r.title || "Listing",
           price: Number(r.price) > 0 ? Number(r.price) : null,
           category: r.category || "Other",
-          location: cleanListingText(r.location) || "Saudi Arabia — contact seller for city",
+          location: cleanListingText(r.location) || "Contact seller for city",
           description: cleanListingText(r.description),
           sourceUrl: r.source_url || r.external_url || r.website || firstUrlIn(r.description),
           tag: r.tag || null,
@@ -5721,7 +5748,7 @@ function Marketplace({ goBack, navigate }) {
     loadListings();
   }, []);
 
-  const allListings = dbListings; const myCity=useMyCity();
+  const allListings = dbListings.filter(l=>inCountry(country,l.location)); const myCity=useMyCity();
   const localFiltered = allListings.filter((l) => (category === "All" || l.category === category) && (query.trim() ? smartMatch([l.title,l.seller,l.location,l.category,l.description].join(" "),query) : isLocal(l.location,myCity))); const filtered = localFiltered.length ? localFiltered : allListings.filter((l)=>category==="All"||l.category===category);
   return (
     <div style={{ color: TEXT }}>
@@ -5912,7 +5939,7 @@ function FoodPhoto({ category, className, style, label }) {
   );
 }
 
-function FoodDelivery({ goBack, navigate }) {
+function FoodDelivery({ goBack, navigate }) { const country=useCountry();
   const [openRestaurant, setOpenRestaurant] = useState(null);
   const [cart, setCart] = useState({}); const [stage, setStage] = useState("browse");
   const [query, setQuery] = useState("");
@@ -5941,7 +5968,7 @@ function FoodDelivery({ goBack, navigate }) {
           website: r.website || r.website_url || r.source_url || null,
           rating: r.rating || null,
           eta: r.eta || null,
-          city: r.city || "Saudi Arabia",
+          city: r.city || countryName(getSelectedCountry()),
           hours: r.hours || null,
           foodCategory: r.food_category || "food",
           logoUrl: r.logo_url || null,
@@ -5957,7 +5984,7 @@ function FoodDelivery({ goBack, navigate }) {
     if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async(pos)=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`);const d=await r.json();const c=(d.city||d.locality||"").replace(" Governorate","").replace("Al Jubayl","Jubail").replace("Al-Jubail","Jubail");if(c){setMyCity(c);setCity(prev=>prev||c);localStorage.setItem("sd_food_city",c);}}catch(e){}},()=>{});}
   }, []);
 
-  const allRestaurants = dbRestaurants;
+  const allRestaurants = dbRestaurants.filter(r=>inCountry(country,r.city,r.address,r.name));
   const [realMenu, setRealMenu] = useState([]);
   const [menuLoading, setMenuLoading] = useState(false);
   useEffect(() => {
@@ -6308,7 +6335,7 @@ function CargoLogo({ company, info, size = 44 }) {
   );
 }
 
-function CargoCompaniesStrip({ navigate, setView }) {
+function CargoCompaniesStrip({ navigate, setView }) { const country=useCountry();
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -6316,11 +6343,11 @@ function CargoCompaniesStrip({ navigate, setView }) {
     let cancelled = false;
     async function load() {
       const { data } = await supabase.from("logistics_companies").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(10);
-      if (!cancelled) { setCompanies(data || []); setLoading(false); }
+      if (!cancelled) { setCompanies((data || []).filter(c=>inCountry(country,c.city,c.address,c.service_area))); setLoading(false); }
     }
     load();
     return () => { cancelled = true; };
-  }, []);
+  }, [country]);
 
   if (loading) return null;
 
@@ -6350,7 +6377,7 @@ function CargoCompaniesStrip({ navigate, setView }) {
 }
 
 /* ---------- CARGO COMPANIES DIRECTORY ---------- */
-function CargoCompaniesList({ navigate, onSelectCompany }) {
+function CargoCompaniesList({ navigate, onSelectCompany }) { const country=useCountry();
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openCompany, setOpenCompany] = useState(null);
@@ -6877,7 +6904,7 @@ function JobDescription({ text }) {
   );
 }
 
-function JobsPortal({ goBack, navigate }) {
+function JobsPortal({ goBack, navigate }) { const country=useCountry();
   const [tab, setTab] = useState("openings");
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
@@ -6999,7 +7026,7 @@ function JobsPortal({ goBack, navigate }) {
     return () => { cancelled = true; };
   }, [tab]);
 
-  const allJobs = dbJobs;
+  const allJobs = dbJobs.filter(j=>inCountry(country,j.location,j.company));
   const [showCount,setShowCount]=useState(20); const filteredAll = [...allJobs].sort((a,b)=>(/driver/i.test(b.title+" "+b.category)?1:0)-(/driver/i.test(a.title+" "+a.category)?1:0)).filter((j) =>
     (category === "All" || j.category === category) &&
     smartMatch([j.title,j.company,j.location,j.description,j.category].join(" "),query)
@@ -7038,7 +7065,7 @@ function JobsPortal({ goBack, navigate }) {
     const { error } = await supabase.from("jobs").insert({
       title: postForm.title,
       company: postForm.company,
-      location: "Saudi Arabia",
+      location: countryName(country),
       pay: "Salary on request",
       job_type: "Full-time",
       category: "Driving",
@@ -7069,10 +7096,10 @@ function JobsPortal({ goBack, navigate }) {
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: GOLD }}>Jobs portal</span>
         </div>
         <h2 className="text-2xl font-bold leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Driver Jobs Portal</h2>
-        <p className="text-xs mt-2" style={{ color: MUTE }}>Driver openings in Saudi Arabia. Verify with the employer — never pay a fee to apply.</p>
+        <p className="text-xs mt-2" style={{ color: MUTE }}>Driver openings in {countryName(country)}. Verify with the employer — never pay a fee to apply.</p>
         <div className="flex flex-wrap justify-center gap-3 mt-4 text-[10px]" style={{ color: FAINT }}>
           <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GREEN }} /> {allJobs.length} active openings</span>
-          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} /> Saudi Arabia</span>
+          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} /> {countryName(country)}</span>
           <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full" style={{ background: GREEN }} /> Multiple cities</span>
         </div>
       </div>
@@ -12765,7 +12792,7 @@ function AdminOverview({ navigate, goBack, onLogout }) {
   const [counts, setCounts] = useState({});
   const [loading, setLoading] = useState(true);
   const [traffic, setTraffic] = useState(null);
-  const [trafficLoading, setTrafficLoading] = useState(true);
+  const [trafficLoading, setTrafficLoading] = useState(true); const [byCountry,setByCountry]=useState(null);
 
   useEffect(() => {
     async function loadCounts() {
@@ -12802,6 +12829,11 @@ function AdminOverview({ navigate, goBack, onLogout }) {
     loadTraffic();
   }, []);
 
+  useEffect(()=>{ (async()=>{ const tables=[["jobs","location"],["restaurants","city"],["marketplace_listings","location"],["rental_listings","city"],["logistics_companies","city"]];
+    const out={}; GULF_COUNTRIES.forEach(c=>out[c.id]={name:c.name,total:0});
+    for(const [t,col] of tables){ const {data}=await supabase.from(t).select(col).eq("status","active").limit(1000);
+      (data||[]).forEach(r=>{ const id=inferCountry(r[col])||"SA"; if(out[id]) out[id].total++; }); }
+    setByCountry(Object.values(out)); })(); },[]);
   return (
     <div style={{ color: TEXT }}>
       <div className="flex items-center justify-between px-5 sm:px-8 pt-6 pb-4">
@@ -12864,6 +12896,18 @@ function AdminOverview({ navigate, goBack, onLogout }) {
         })}
       </div>
 
+      <div className="px-5 sm:px-8 mt-8 mb-3">
+        <p className="text-sm font-semibold mb-1">All Gulf countries — admin only</p>
+        <p className="text-[11px]" style={{ color: FAINT }}>Users see only their selected country. Admin sees every country.</p>
+      </div>
+      <div className="px-5 sm:px-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {(byCountry||GULF_COUNTRIES.map(c=>({name:c.name,total:"…"}))).map(c=>(
+          <div key={c.name} className="rounded-2xl px-4 py-4" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
+            <p className="text-xs" style={{ color: FAINT }}>{c.name}</p>
+            <p className="text-2xl font-semibold mt-1" style={{ color: GOLD }}>{c.total}</p>
+            <p className="text-[10px]" style={{ color: FAINT }}>active listings</p>
+          </div>))}
+      </div>
       <div className="px-5 sm:px-8 mt-8 mb-3">
         <p className="text-sm font-semibold mb-1">Analytics</p>
         <p className="text-[11px]" style={{ color: FAINT }}>App traffic, last 7 days</p>
